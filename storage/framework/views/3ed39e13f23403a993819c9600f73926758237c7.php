@@ -23,7 +23,7 @@
 <body class="page-login <?php echo $__env->yieldContent('body_class'); ?>">
 	<?php echo $__env->yieldContent('content'); ?>
 
-	<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+	<script src="<?php echo e(asset('assets/js/jquery-3.3.1.min.js')); ?>"></script>
 	<script src="<?php echo e(asset('assets/js/bootstrap.min.js')); ?>"></script>
 	<?php echo $__env->yieldContent('scripts'); ?>
 </body>

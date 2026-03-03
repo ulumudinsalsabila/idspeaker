@@ -86,8 +86,7 @@
 	<?php echo $__env->make('partials.footer', \Illuminate\Support\Arr::except(get_defined_vars(), ['__data', '__path']))->render(); ?>
 
 	<!-- Js Plugins -->
-	<!-- <script src="<?php echo e(asset('assets/js/jquery-3.3.1.min.js')); ?>"></script> -->
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+	<script src="<?php echo e(asset('assets/js/jquery-3.3.1.min.js')); ?>"></script>
 	<script src="<?php echo e(asset('assets/js/bootstrap.min.js')); ?>"></script>
 	<script src="<?php echo e(asset('assets/js/jquery.magnific-popup.min.js')); ?>"></script>
 	<script src="<?php echo e(asset('assets/js/jquery.countdown.min.js')); ?>"></script>

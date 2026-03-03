@@ -1,6 +1,6 @@
 @font-face {
     font-family: PublicSans;
-    src: url("{{ public_path('fonts/PublicSans-Medium.tff') }}");
+    src: url("../fonts/PublicSans-Medium.ttf") format("truetype");
 }
 
 h1,

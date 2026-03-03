@@ -2,8 +2,8 @@
 
 @section('Dashboard')
 
-<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+<script src="{{ asset('Dashboard/assets/plugins/jquery/jquery-3.2.1.min.js') }}"></script>
+<script src="{{ asset('Dashboard/assets/plugins/bootstrap/js/bootstrap.min.js') }}"></script>
 <script>
     $(document).ready(function() {
         $('.btn-review').on('click', function() {

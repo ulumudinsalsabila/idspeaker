@@ -29,7 +29,7 @@
     <style type="text/css">
         @font-face {
             font-family: OptimusPrinceps;
-            src: url("{{ public_path('fonts/PublicSans-Medium.tff') }}");
+            src: url("{{ asset('assets/fonts/PublicSans-Medium.ttf') }}");
         }
 
         h1,
