@@ -73,6 +73,7 @@
         <table class="table table-hover demo-table-search table-responsive-block" id="tableWithSearch">
           <thead>
             <tr>
+              <th>{{ __('No.') }}</th>
               <th>{{ __('Avatar')}}</th>
               <th>{{ __('Name')}}</th>
               <th>{{ __('Role')}}</th>
@@ -85,6 +86,7 @@
             <!-- ================================ Users Content Start ======================== -->
             @foreach($Users as $User)
             <tr>
+              <td class="v-align-middle">{{ $Users->firstItem() + $loop->index }}</td>
               <td class="v-align-middle semi-bold">
                 <span class="thumbnail-wrapper d48 circul2 inline">
                 @if(isset($User->ImageUpload->filename))
@@ -121,11 +123,12 @@
             <!-- ================================ Users Content Start ======================== -->
           </tbody>
         </table>
-        <div class="pull-right">
-          <!-- ====================== links Content Start ============================ -->
-           {{ $Users->links() }}
-          <!-- ====================== links Content Start ============================ -->
-        </div>
+        @include('Dashboard.partials.pagination', [
+          'paginator' => $Users,
+          'routeName' => 'Users.index',
+          'perPageOptions' => $perPageOptions ?? [10, 25, 50, 100],
+          'perPage' => $perPage ?? 10,
+        ])
       </div>
     </div>
     <!-- END card -->

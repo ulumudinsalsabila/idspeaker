@@ -32,11 +32,16 @@ class Clients extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function index()
+    public function index(Request $request)
     {
-        // GET Clients
-        $Clients = Client::simplePaginate(10);
-        return view('Dashboard.Clients.index',compact('Clients'));
+        $perPage = (int) $request->get('per_page', 10);
+        $allowed = [10, 25, 50, 100];
+        if (!in_array($perPage, $allowed, true)) {
+            $perPage = 10;
+        }
+        $Clients = Client::paginate($perPage)->withQueryString();
+        $perPageOptions = $allowed;
+        return view('Dashboard.Clients.index', compact('Clients', 'perPageOptions', 'perPage'));
     }
 
     /**

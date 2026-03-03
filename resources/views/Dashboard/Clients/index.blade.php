@@ -77,6 +77,7 @@
         <table class="table table-hover table-responsive" id="tableWithSearch">
             <thead>
                 <tr>
+                    <th>{{ __('No.') }}</th>
                     <th>{{ __('Image') }}</th>
                     <th>{{ __('Name') }}</th>
                     <th>{{ __('Profession') }}</th>
@@ -94,6 +95,7 @@
                 <!-- ================================ Client Content Start ======================== -->
                 @foreach($Clients as $Client)
                 <tr>
+                    <td class="v-align-middle">{{ $Clients->firstItem() + $loop->index }}</td>
                     <td class="v-align-middle semi-bold">
                         <span class="thumbnail-wrapper d48 circul2 inline">
                         @if(isset($Client->ImageUpload->filename))
@@ -132,11 +134,12 @@
                 <!-- ================================ Clients Content End ======================== -->
             </tbody>
         </table>
-        <div class="float-right">
-          <!-- ====================== links Content Start ============================ -->
-          {{ $Clients->links() }}
-          <!-- ====================== links Content End ============================ -->
-        </div>
+        @include('Dashboard.partials.pagination', [
+          'paginator' => $Clients,
+          'routeName' => 'Clients.index',
+          'perPageOptions' => $perPageOptions ?? [10, 25, 50, 100],
+          'perPage' => $perPage ?? 10,
+        ])
       </div>
     </div>
     <!-- END card -->

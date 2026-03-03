@@ -74,6 +74,7 @@
         <table class="table table-hover demo-table-search table-responsive-block" id="tableWithSearch">
           <thead>
             <tr>
+              <th>{{ __('No.') }}</th>
               <th>{{ __('Title')}}</th>
               <th>{{ __('Type')}}</th>
               <th>{{ __('Location')}}</th>
@@ -85,6 +86,7 @@
             <!-- ================================ AdSenses Content Start ======================== -->
             @foreach($AdSenses as $AdSense)
             <tr>
+              <td class="v-align-middle">{{ $AdSenses->firstItem() + $loop->index }}</td>
               <td class="v-align-middle semi-bold">
                 <p>{{ $AdSense->name  }}</p>
               </td>
@@ -111,11 +113,12 @@
             <!-- ================================ AdSenses Content Start ======================== -->
           </tbody>
         </table>
-        <div class="pull-right">
-          <!-- ====================== links Content Start ================== -->
-           {{ $AdSenses->links() }}
-          <!-- ====================== links Content end ================== -->
-        </div>
+        @include('Dashboard.partials.pagination', [
+          'paginator' => $AdSenses,
+          'routeName' => 'AdSenses.index',
+          'perPageOptions' => $perPageOptions ?? [10, 25, 50, 100],
+          'perPage' => $perPage ?? 10,
+        ])
       </div>
     </div>
     <!-- END card -->

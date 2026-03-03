@@ -32,11 +32,16 @@ class Reservations extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function index()
+    public function index(Request $request)
     {
-        // GET Reservations
-        $Reservations = Event::with('eventCategory')->with('status')->paginate(10);
-        return view('Dashboard.Reservations.index',compact('Reservations'));
+        $perPage = (int) $request->get('per_page', 10);
+        $allowed = [10, 25, 50, 100];
+        if (!in_array($perPage, $allowed, true)) {
+            $perPage = 10;
+        }
+        $Reservations = Event::with('eventCategory')->with('status')->paginate($perPage)->withQueryString();
+        $perPageOptions = $allowed;
+        return view('Dashboard.Reservations.index', compact('Reservations', 'perPageOptions', 'perPage'));
     }
 
     /**

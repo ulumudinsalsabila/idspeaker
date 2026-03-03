@@ -12,23 +12,29 @@
 	</div>
 	<div class="container">
 		<div class="row member-row">
-			@foreach($speakers as $speaker)
+			@forelse($speakers as $speaker)
 			<div class="member-item set-bg"
-				data-setbg="{{ asset('assets/images/'. $speaker['image'] .'') }}">
+				data-setbg="{{ asset($speaker['image']) }}">
 				<div class="mi-social">
 					<div class="mi-social-inner bg-gradient">
-						<a href="{{ $speaker['facebook'] }}"><i class="fa fa-facebook"></i></a>
-						<a href="{{ $speaker['instagram'] }}"><i class="fa fa-instagram"></i></a>
-						<a href="{{ $speaker['twitter'] }}"><i class="fa fa-twitter"></i></a>
-						<a href="{{ $speaker['linkedin'] }}"><i class="fa fa-linkedin"></i></a>
+						<a href="{{ $speaker['facebook'] ?? '#' }}" target="_blank" rel="noopener"><i class="fa fa-facebook"></i></a>
+						<a href="{{ $speaker['instagram'] ?? '#' }}" target="_blank" rel="noopener"><i class="fa fa-instagram"></i></a>
+						<a href="{{ $speaker['twitter'] ?? '#' }}" target="_blank" rel="noopener"><i class="fa fa-twitter"></i></a>
+						<a href="{{ $speaker['linkedin'] ?? '#' }}" target="_blank" rel="noopener"><i class="fa fa-linkedin"></i></a>
 					</div>
 				</div>
 				<div class="mi-text">
-					<h5>{{ $speaker['name'] }}</h5>
-					<span>{{ $speaker['role'] }}</span>
+					@if(!empty($speaker['slug']))
+						<h5><a href="{{ route('speakers.show', $speaker['slug']) }}" class="text-white">{{ $speaker['name'] }}</a></h5>
+					@else
+						<h5>{{ $speaker['name'] }}</h5>
+					@endif
+					<span>{{ $speaker['role'] ?? 'Speaker' }}</span>
 				</div>
 			</div>
-			@endforeach
+			@empty
+			<div class="col-12 text-center py-4 text-muted">{{ __('main.No_Speakers_Yet') ?? 'No speakers yet. Add speakers in Dashboard.' }}</div>
+			@endforelse
 		</div>
 	</div>
 	<div class="row mt-4">

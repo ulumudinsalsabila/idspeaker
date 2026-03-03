@@ -107,6 +107,7 @@
           <table class="table table-hover demo-table-search mb-0 w-100" id="tableWithSearch" style="table-layout: auto; width: 100%;">
             <thead>
               <tr>
+                <th>{{ __('No.') }}</th>
                 <th>{{ __('Event Name') }}</th>
                 <th>{{ __('Category') }}</th>
                 <th>{{ __('Description') }}</th>
@@ -117,6 +118,7 @@
             <tbody>
             @foreach($Reservations as $Reservation)
             <tr>
+              <td class="v-align-middle">{{ $Reservations->firstItem() + $loop->index }}</td>
               <td class="v-align-middle semi-bold">
                 <p>{{ $Reservation->event_name }}</p>
               </td>
@@ -190,9 +192,12 @@
           </tbody>
         </table>
         </div>
-        <div class="d-flex justify-content-end py-3 px-3">
-          {{ $Reservations->links() }}
-        </div>
+        @include('Dashboard.partials.pagination', [
+          'paginator' => $Reservations,
+          'routeName' => 'Reservations.index',
+          'perPageOptions' => $perPageOptions ?? [10, 25, 50, 100],
+          'perPage' => $perPage ?? 10,
+        ])
       </div>
     </div>
   </div>

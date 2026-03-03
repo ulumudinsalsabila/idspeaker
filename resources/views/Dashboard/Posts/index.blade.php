@@ -76,6 +76,7 @@
         <table class="table table-hover demo-table-search table-responsive-block" id="tableWithSearch">
           <thead>
             <tr>
+              <th>{{ __('No.') }}</th>
               <th>{{ __('Events Image')}}</th>
               <th>{{ __('Title')}}</th>
               <th>{{ __('Category')}}</th>
@@ -88,6 +89,7 @@
             <!-- ================================ Posts Content Start ======================== -->
             @foreach($Posts as $Post)
             <tr>
+              <td class="v-align-middle">{{ $Posts->firstItem() + $loop->index }}</td>
               <td class="v-align-middle semi-bold">
                 <span class="thumbnail-wrapper d48 circul2 inline">
                 @if(isset($Post->ImageUpload->filename))
@@ -125,11 +127,12 @@
             <!-- ================================ Posts Content Start ======================== -->
           </tbody>
         </table>
-        <div class="pull-right">
-           <!-- ====================== links Posts Content Start =============================================== -->
-            {{ $Posts->links() }}
-           <!-- ====================== links Posts Content Start =============================================== -->
-        </div>
+        @include('Dashboard.partials.pagination', [
+          'paginator' => $Posts,
+          'routeName' => 'Posts.index',
+          'perPageOptions' => $perPageOptions ?? [10, 25, 50, 100],
+          'perPage' => $perPage ?? 10,
+        ])
       </div>
     </div>
     <!-- END card -->

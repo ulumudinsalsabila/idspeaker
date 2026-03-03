@@ -31,11 +31,16 @@ class CategoryControllers extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function index()
+    public function index(Request $request)
     {
-        // GET CategoryControllers
-        $CategoryControllers = Category::simplePaginate(10);
-        return view('Dashboard.CategoryControllers.index',compact('CategoryControllers'));
+        $perPage = (int) $request->get('per_page', 10);
+        $allowed = [10, 25, 50, 100];
+        if (!in_array($perPage, $allowed, true)) {
+            $perPage = 10;
+        }
+        $CategoryControllers = Category::paginate($perPage)->withQueryString();
+        $perPageOptions = $allowed;
+        return view('Dashboard.CategoryControllers.index', compact('CategoryControllers', 'perPageOptions', 'perPage'));
     }
 
     /**

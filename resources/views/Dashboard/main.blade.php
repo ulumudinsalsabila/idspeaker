@@ -67,7 +67,7 @@
 <nav class="page-sidebar" data-pages="sidebar">
 <!-- BEGIN SIDEBAR MENU HEADER-->
 <div class="sidebar-header">
-<img src="{{ asset('images/logo-idspeaker.png') }}" class="brand width-60" data-src="{{ asset('images/logo.png') }}">
+<img src="{{ asset('images/logo-idspeaker.png') }}" class="brand width-60" data-src="{{ asset('images/logo.png') }}" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22120%22 height=%2240%22%3E%3Crect fill=%22%23f0f0f0%22 width=%22120%22 height=%2240%22/%3E%3Ctext fill=%22%23999%22 x=%2260%22 y=%2225%22 text-anchor=%22middle%22 font-size=%2212%22%3ELogo%3C/text%3E%3C/svg%3E';" alt="Logo">
 <div class="sidebar-header-controls">
 </div>
 </div>
@@ -235,7 +235,7 @@
     @if(isset(Auth::user()->user_img))
     <img src="{{ asset('images/' . Auth::user()->user_img) }}" data-src="{{ asset('images/' . Auth::user()->user_img) }}" width="32" height="32">
 @else
-    <img src="{{ asset('images/default-avatar.png') }}" width="32" height="32">
+    <img src="{{ asset('images/default-avatar.png') }}" width="32" height="32" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2232%22 height=%2232%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2216%22 fill=%22%23ddd%22/%3E%3Ctext x=%2216%22 y=%2220%22 text-anchor=%22middle%22 font-size=%2214%22 fill=%22%23999%22%3E%3F%3C/text%3E%3C/svg%3E';" alt="Avatar">
 @endif
 
     </span>

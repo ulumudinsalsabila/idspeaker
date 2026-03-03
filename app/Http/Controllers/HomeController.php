@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Event;
+use App\Models\Speaker;
 use App\Models\TrendingTopics;
 use App\Models\ViewEvents;
 use App\Models\ViewSpeaker;
@@ -19,41 +20,24 @@ class HomeController extends Controller
      */
     public function index()
     {
-        $speakers = [
-            [
-                'name' => 'Yogi Indra Gunawan',
-                'role' => 'Speaker',
-                'image' => 'team-member/member-1.jpg',
-                'facebook' => '#',
-                'instagram' => '#',
-                'twitter' => '#',
-                'linkedin' => '#'
-            ],[
-                'name' => 'Fadli H',
-                'role' => 'Speaker',
-                'image' => 'team-member/member-2.jpg',
-                'facebook' => '#',
-                'instagram' => '#',
-                'twitter' => '#',
-                'linkedin' => '#'
-            ],[
-                'name' => 'Jaka Purwanto',
-                'role' => 'Speaker',
-                'image' => 'team-member/member-3.jpg',
-                'facebook' => '#',
-                'instagram' => '#',
-                'twitter' => '#',
-                'linkedin' => '#'
-            ],[
-                'name' => 'Muhajir Shiddiq',
-                'role' => 'Speaker',
-                'image' => 'team-member/member-4.jpg',
-                'facebook' => '#',
-                'instagram' => '#',
-                'twitter' => '#',
-                'linkedin' => '#'
-            ]
-        ];
+        $speakersFromDb = Speaker::inRandomOrder()->limit(4)->get();
+        $speakers = $speakersFromDb->map(function ($s) {
+            $img = $s->img_speaker && trim($s->img_speaker) !== '' ? $s->img_speaker : 'images/default-avatar.png';
+            $link = function ($url) {
+                if (!$url || trim($url) === '') return '#';
+                return preg_match('#^https?://#i', $url) ? $url : 'https://' . ltrim($url, '/');
+            };
+            return [
+                'name' => $s->speaker_name,
+                'role' => $s->profession ?? 'Speaker',
+                'image' => $img,
+                'slug' => $s->slug,
+                'facebook' => $link($s->facebook),
+                'instagram' => $link($s->instagram),
+                'twitter' => $link($s->twitter),
+                'linkedin' => $link($s->linkedin),
+            ];
+        })->toArray();
 
         $trendingTopics = ViewTrendingTopics::orderBy('views', 'desc')
             ->limit(3)

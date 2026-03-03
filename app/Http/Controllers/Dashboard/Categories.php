@@ -30,11 +30,16 @@ class Categories extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function index()
+    public function index(Request $request)
     {
-          // GET Categories
-          $Categories = Category::simplePaginate(10);
-          return view('Dashboard.Categories.index',compact('Categories'));
+        $perPage = (int) $request->get('per_page', 10);
+        $allowed = [10, 25, 50, 100];
+        if (!in_array($perPage, $allowed, true)) {
+            $perPage = 10;
+        }
+        $Categories = Category::paginate($perPage)->withQueryString();
+        $perPageOptions = $allowed;
+        return view('Dashboard.Categories.index', compact('Categories', 'perPageOptions', 'perPage'));
     }
 
     /**

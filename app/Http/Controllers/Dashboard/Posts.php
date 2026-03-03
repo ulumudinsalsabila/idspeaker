@@ -34,13 +34,16 @@ class Posts extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function index()
+    public function index(Request $request)
     {
-
-      // GET Posts
-      $Posts = Post::latest()->with('Category')->with('User')->simplePaginate(10);
-      return view('Dashboard.Posts.index',compact('Posts'));
-
+        $perPage = (int) $request->get('per_page', 10);
+        $allowed = [10, 25, 50, 100];
+        if (!in_array($perPage, $allowed, true)) {
+            $perPage = 10;
+        }
+        $Posts = Post::latest()->with('Category')->with('User')->paginate($perPage)->withQueryString();
+        $perPageOptions = $allowed;
+        return view('Dashboard.Posts.index', compact('Posts', 'perPageOptions', 'perPage'));
     }
 
     /**

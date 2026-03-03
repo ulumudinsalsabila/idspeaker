@@ -32,11 +32,19 @@ class EventControllers extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function index()
+    public function index(Request $request)
     {
-        // GET EventControllers
-        $EventControllers = Event::where('user_reservation_id', Auth::user()->user_id)->simplePaginate(10);
-        return view('Dashboard.EventControllers.index',compact('EventControllers'));
+        $perPage = (int) $request->get('per_page', 10);
+        $allowed = [10, 25, 50, 100];
+        if (!in_array($perPage, $allowed, true)) {
+            $perPage = 10;
+        }
+        $EventControllers = Event::with('eventCategory')
+            ->where('user_reservation_id', Auth::user()->user_id)
+            ->orderByDesc('event_id')
+            ->paginate($perPage)->withQueryString();
+        $perPageOptions = $allowed;
+        return view('Dashboard.EventControllers.index', compact('EventControllers', 'perPageOptions', 'perPage'));
     }
 
     /**
@@ -44,91 +52,114 @@ class EventControllers extends Controller
      *
      * @return \Illuminate\Http\Response
      */
+    /** Normalize price to digits only for storage */
+    private function normalizePrice($value)
+    {
+        if ($value === null || $value === '') {
+            return '0';
+        }
+        $digits = preg_replace('/\D/', '', $value);
+        return $digits !== '' ? $digits : '0';
+    }
+
     public function create()
     {
-        // GET dashboardRoles create
-        $categories = EventCategory::all();
-        return view('Dashboard.EventControllers.create', compact('categories'));
+        $categories = EventCategory::orderBy('event_category_name')->get();
+        return view('Dashboard.EventControllers.form', compact('categories'));
     }
 
     /**
      * Store a newly created resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @return \Illuminate\Http\Response
      */
     public function store(Request $request)
     {
-        // GET validate
         $request->validate([
-        'event_name' => 'required',
-        'price' => 'required|numeric|min:0',
+            'event_name' => 'required|string|max:255',
+            'event_category_id' => 'required|exists:tbl_event_category,event_category_id',
+            'description' => 'required|string',
+            'price' => 'required|numeric|min:0',
+            'short_description' => 'nullable|string|max:500',
+            'location_type' => 'nullable|in:online,offline,hybrid',
+            'duration_days' => 'nullable|integer|min:0|max:365',
+            'duration_sessions' => 'nullable|integer|min:0|max:99',
         ]);
+
+        $posterPath = '';
+        if ($request->hasFile('event_poster') && $request->file('event_poster')->isValid()) {
+            $dir = public_path('images/event-posters');
+            if (!File::isDirectory($dir)) {
+                File::makeDirectory($dir, 0755, true);
+            }
+            $file = $request->file('event_poster');
+            $name = uniqid() . '_' . preg_replace('/[^a-zA-Z0-9._-]/', '', $file->getClientOriginalName());
+            $file->move($dir, $name);
+            $posterPath = 'images/event-posters/' . $name;
+        }
 
         Event::create([
             'event_name' => $request->event_name,
             'event_category_id' => $request->event_category_id,
             'description' => $request->description,
-            'status_id' => $request->status_id,
-            'payment_id' => $request->payment_id,
-            'is_package_program' => $request->is_package_program,
-            'price' => $request->price,
-            'user_reservation_id' => $request->user_reservation_id,
-            'event_poster' => $request->event_poster,
+            'short_description' => $request->short_description,
+            'location_type' => $request->location_type,
+            'duration_days' => $request->duration_days ?: null,
+            'duration_sessions' => $request->duration_sessions ?: null,
+            'is_package_program' => true,
+            'price' => $this->normalizePrice($request->price),
+            'user_reservation_id' => Auth::user()->user_id,
+            'event_poster' => $posterPath,
         ]);
-            return redirect()->route('EventControllers.index')
-                        ->with('success','Events Store successfully.');
+
+        return redirect()->route('EventControllers.index')
+            ->with('success', __('Package program created successfully.'));
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     *
-     * @param  int  $slug
-     * @return \Illuminate\Http\Response
-     */
     public function edit($slug)
     {
-        //To Get All Events
         $Event = Event::where('slug', '=', $slug)->firstOrFail();
-        //To Get All ImageUpload
-        $ImageUpload = ImageUpload::max('id') + 1;
-        // GET Cities
-        $Cities = Instagram::all();
-        $categories = EventCategory::all();
-        return view('Dashboard.EventControllers.edit',compact('Event','ImageUpload','Cities','categories'));
+        $categories = EventCategory::orderBy('event_category_name')->get();
+        return view('Dashboard.EventControllers.form', compact('Event', 'categories'));
     }
-
-    /**
-     * Update the specified resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  int  $Title_en
-     * @return \Illuminate\Http\Response
-     */
 
     public function update(Request $request, $slug)
     {
-        // GET Event
         $Event = Event::where('slug', '=', $slug)->firstOrFail();
-        // GET request
+
         $request->validate([
-        'event_name' => 'required',
-        'price' => 'required|numeric|min:0',
+            'event_name' => 'required|string|max:255',
+            'event_category_id' => 'required|exists:tbl_event_category,event_category_id',
+            'description' => 'required|string',
+            'price' => 'required|numeric|min:0',
+            'short_description' => 'nullable|string|max:500',
+            'location_type' => 'nullable|in:online,offline,hybrid',
+            'duration_days' => 'nullable|integer|min:0|max:365',
+            'duration_sessions' => 'nullable|integer|min:0|max:99',
         ]);
 
-        $Event->event_name = $request->input('event_name');
-        $Event->event_category_id = $request->input('event_category_id');
-        $Event->description = $request->input('description');
-        $Event->status_id = $request->input('status_id');
-        $Event->payment_id = $request->input('payment_id');
-        $Event->is_package_program = $request->input('is_package_program');
-        $Event->price = $request->input('price');
-        $Event->user_reservation_id = $request->input('user_reservation_id');
-        $Event->event_poster = $request->input('event_poster');
-        $Event->save();
-        return redirect()->route('EventControllers.index')
+        $Event->event_name = $request->event_name;
+        $Event->event_category_id = $request->event_category_id;
+        $Event->description = $request->description;
+        $Event->short_description = $request->short_description;
+        $Event->location_type = $request->location_type;
+        $Event->duration_days = $request->duration_days ?: null;
+        $Event->duration_sessions = $request->duration_sessions ?: null;
+        $Event->price = $this->normalizePrice($request->price);
 
-                        ->with('success','Events Updated successfully.');
+        if ($request->hasFile('event_poster') && $request->file('event_poster')->isValid()) {
+            $dir = public_path('images/event-posters');
+            if (!File::isDirectory($dir)) {
+                File::makeDirectory($dir, 0755, true);
+            }
+            $file = $request->file('event_poster');
+            $name = uniqid() . '_' . preg_replace('/[^a-zA-Z0-9._-]/', '', $file->getClientOriginalName());
+            $file->move($dir, $name);
+            $Event->event_poster = 'images/event-posters/' . $name;
+        }
+
+        $Event->save();
+
+        return redirect()->route('EventControllers.index')
+            ->with('success', __('Package program updated successfully.'));
     }
 
     /**

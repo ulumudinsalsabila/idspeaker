@@ -31,11 +31,16 @@ class Users extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function index()
+    public function index(Request $request)
     {
-       // GET Users
-       $Users = User::simplePaginate(10); 
-       return view('Dashboard.Users.index',compact('Users')); 
+        $perPage = (int) $request->get('per_page', 10);
+        $allowed = [10, 25, 50, 100];
+        if (!in_array($perPage, $allowed, true)) {
+            $perPage = 10;
+        }
+        $Users = User::paginate($perPage)->withQueryString();
+        $perPageOptions = $allowed;
+        return view('Dashboard.Users.index', compact('Users', 'perPageOptions', 'perPage'));
     }
 
     /**

@@ -30,11 +30,16 @@ class Topics extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function index()
+    public function index(Request $request)
     {
-        // GET Topics
-        $Topics = Topic::simplePaginate(10);
-        return view('Dashboard.Topics.index',compact('Topics'));
+        $perPage = (int) $request->get('per_page', 10);
+        $allowed = [10, 25, 50, 100];
+        if (!in_array($perPage, $allowed, true)) {
+            $perPage = 10;
+        }
+        $Topics = Topic::paginate($perPage)->withQueryString();
+        $perPageOptions = $allowed;
+        return view('Dashboard.Topics.index', compact('Topics', 'perPageOptions', 'perPage'));
     }
 
     /**

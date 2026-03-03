@@ -78,6 +78,7 @@
         <table class="table table-hover demo-table-search table-responsive-block" id="tableWithSearch">
           <thead>
             <tr>
+              <th>{{ __('No.') }}</th>
               <th>{{ __('Image')}}</th>
               <th>{{ __('Tiltle')}}</th>
               <th>{{ __('Content')}}</th>
@@ -89,6 +90,7 @@
             <!-- ================================ Instagrams Content Start ======================== -->
             @foreach($Instagrams as $Instagram)
             <tr>
+              <td class="v-align-middle">{{ $Instagrams->firstItem() + $loop->index }}</td>
               <td class="v-align-middle semi-bold">
                 <span class="thumbnail-wrapper d48 circul2 inline">
                 @if(isset($Instagram->ImageUpload->filename))
@@ -127,11 +129,12 @@
             <!-- ================================ Instagrams Content Start ======================== -->
           </tbody>
         </table>
-          <div class="pull-right">
-            <!-- ====================== links Instagrams Content Start =============================================== -->
-         {{ $Instagrams->links() }}
-        <!-- ====================== links Instagrams Content Start =============================================== -->
-        </div>
+        @include('Dashboard.partials.pagination', [
+          'paginator' => $Instagrams,
+          'routeName' => 'Instagrams.index',
+          'perPageOptions' => $perPageOptions ?? [10, 25, 50, 100],
+          'perPage' => $perPage ?? 10,
+        ])
       </div>
     </div>
     <!-- END card -->

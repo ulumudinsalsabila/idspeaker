@@ -237,9 +237,9 @@
                     <label for="base_price">{{ __('Harga Dasar (Fee)') }}</label>
                     @php
                       $basePriceRaw = old('base_price', $speaker->base_price ?? '');
-                      $basePriceFormatted = $basePriceRaw !== '' && $basePriceRaw !== null ? number_format((int) preg_replace('/\D/', '', $basePriceRaw), 0, ',', '.') : '';
+                      $basePriceFormatted = $basePriceRaw !== '' && $basePriceRaw !== null ? 'Rp ' . number_format((int) preg_replace('/\D/', '', $basePriceRaw), 0, ',', '.') : '';
                     @endphp
-                    <input type="text" class="form-control input-nominal" name="base_price" id="base_price" placeholder="Contoh: 5.000.000" value="{{ $basePriceFormatted }}" data-a-sep="." data-a-dec="," data-a-sign="Rp " autocomplete="off">
+                    <input type="text" class="form-control input-nominal" name="base_price" id="base_price" placeholder="Contoh: 5.000.000" value="{{ $basePriceFormatted }}" autocomplete="off">
                     <small class="text-muted">{{ __('Format: Rp 5.000.000') }}</small>
                   </div>
                 </div>
@@ -259,22 +259,29 @@
   </div>
 </div>
 <script>
-jQuery(function($) {
-  if (typeof AutoNumeric !== 'undefined') {
-    new AutoNumeric('#base_price', {
-      digitGroupSeparator: '.',
-      decimalCharacter: ',',
-      decimalPlaces: 0,
-      minimumValue: '0',
-      prefix: 'Rp ',
-      unformatOnSubmit: true
-    });
-  } else {
-    $('#base_price').on('blur', function() {
-      var v = $(this).val().replace(/\D/g, '');
-      if (v) $(this).val('Rp ' + parseInt(v, 10).toLocaleString('id-ID'));
+(function() {
+  function initBasePriceFormat() {
+    var el = document.getElementById('base_price');
+    if (!el) return;
+    function formatNominal() {
+      var v = el.value.replace(/\D/g, '');
+      if (v === '') { el.value = ''; return; }
+      var n = parseInt(v, 10);
+      if (isNaN(n)) { el.value = ''; return; }
+      el.value = 'Rp ' + n.toLocaleString('id-ID');
+    }
+    el.addEventListener('blur', formatNominal);
+    el.addEventListener('keyup', function() {
+      var v = el.value;
+      if (v === '' || /^[\d\s.,Rp]+$/.test(v)) return;
+      el.value = v.replace(/\D/g, '');
     });
   }
-});
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initBasePriceFormat);
+  } else {
+    initBasePriceFormat();
+  }
+})();
 </script>
 @endsection

@@ -30,11 +30,16 @@ class Galleries extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function index()
+    public function index(Request $request)
     {
-         // GET Galleries
-        $Galleries = Gallery::simplePaginate(10);
-        return view('Dashboard.Galleries.index',compact('Galleries'));
+        $perPage = (int) $request->get('per_page', 10);
+        $allowed = [10, 25, 50, 100];
+        if (!in_array($perPage, $allowed, true)) {
+            $perPage = 10;
+        }
+        $Galleries = Gallery::paginate($perPage)->withQueryString();
+        $perPageOptions = $allowed;
+        return view('Dashboard.Galleries.index', compact('Galleries', 'perPageOptions', 'perPage'));
     }
 
     /**

@@ -64,7 +64,7 @@
           <div class="overlayer-wrapper item-info ">
             <div class="gradient-grey p-l-20 p-r-20 p-t-20 p-b-5">
               <div class="">
-                <p class="pull-left bold text-white fs-14 p-t-10">{{ $Media->filename }}</p>
+                <p class="pull-left bold text-white fs-14 p-t-10"><span class="badge badge-default">{{ __('No.') }} {{ $Medias->firstItem() + $loop->index }}</span> {{ $Media->filename }}</p>
                 <div class="clearfix"></div>
               </div>
               <div class="m-t-10">
@@ -87,6 +87,12 @@
       @endforeach
     </div>
     <!-- END CATEGORY -->
+    @include('Dashboard.partials.pagination', [
+      'paginator' => $Medias,
+      'routeName' => 'Media.index',
+      'perPageOptions' => $perPageOptions ?? [10, 25, 50, 100],
+      'perPage' => $perPage ?? 10,
+    ])
   </div>
   <!-- START DIALOG -->
 </div>

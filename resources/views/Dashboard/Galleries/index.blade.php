@@ -74,6 +74,7 @@
         <table class="table table-hover demo-table-search table-responsive-block" id="tableWithSearch">
           <thead>
             <tr>
+              <th>{{ __('No.') }}</th>
               <th>{{ __('Image')}}</th>
               <th>{{ __('Tiltle')}}</th>
               <th>{{ __('Content')}}</th>
@@ -85,6 +86,7 @@
             <!-- ================================ Galleries Content Start ======================== -->
             @foreach($Galleries as $Gallery)
             <tr>
+              <td class="v-align-middle">{{ $Galleries->firstItem() + $loop->index }}</td>
               <td class="v-align-middle semi-bold">
                 <span class="thumbnail-wrapper d48 circul2 inline">
                 @if(isset($Gallery->ImageUpload->filename))
@@ -120,9 +122,12 @@
             <!-- ================================ Galleries Content Start ======================== -->
           </tbody>
         </table>
-        <!-- ====================== links Galleries Content Start =============================================== -->
-         {{ $Galleries->links() }}
-        <!-- ====================== links Galleries Content Start =============================================== -->
+        @include('Dashboard.partials.pagination', [
+          'paginator' => $Galleries,
+          'routeName' => 'Galleries.index',
+          'perPageOptions' => $perPageOptions ?? [10, 25, 50, 100],
+          'perPage' => $perPage ?? 10,
+        ])
       </div>
     </div>
     <!-- END card -->

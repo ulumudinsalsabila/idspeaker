@@ -73,6 +73,7 @@
         <table class="table table-hover demo-table-search table-responsive-block" id="tableWithSearch">
           <thead>
             <tr>
+              <th>{{ __('No.') }}</th>
               <th>{{ __('Name')}}</th>
               <th>{{ __('Display Name')}}</th>
               <th>{{ __('Created at')}}</th>
@@ -83,6 +84,7 @@
             <!-- ================================ Roles Content Start ======================== -->
             @foreach($Roles as $Role)
             <tr>
+              <td class="v-align-middle">{{ $Roles->firstItem() + $loop->index }}</td>
               <td class="v-align-middle semi-bold">
                 <p>{{ $Role->name  }}</p>
               </td>

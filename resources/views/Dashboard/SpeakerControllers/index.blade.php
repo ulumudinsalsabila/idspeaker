@@ -71,6 +71,7 @@
         <table class="table table-hover table-responsive" id="tableWithSearch">
             <thead>
                 <tr>
+                    <th>{{ __('No.') }}</th>
                     <th>{{ __('Image') }}</th>
                     <th>{{ __('Name') }}</th>
                     <th>{{ __('Profession') }}</th>
@@ -88,12 +89,13 @@
                 <!-- ================================ Speaker Content Start ======================== -->
                 @foreach($SpeakerControllers as $Speaker)
                 <tr>
+                    <td class="v-align-middle">{{ $SpeakerControllers->firstItem() + $loop->index }}</td>
                     <td class="v-align-middle semi-bold">
                         <span class="thumbnail-wrapper d48 circul2 inline">
                         @if(isset($Speaker->img_speaker))
                             <img src="{{ asset($Speaker->img_speaker) }}" alt="{{ $Speaker->speaker_name }}" class="img-fluid" width="32" height="32">
                         @else
-                            <img src="{{ asset('default-image.jpg') }}" alt="{{ __('No image available') }}" class="img-fluid" width="32" height="32">
+                            <img src="{{ asset('images/default-avatar.png') }}" alt="{{ __('No image available') }}" class="img-fluid" width="32" height="32" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2232%22 height=%2232%22%3E%3Crect fill=%22%23eee%22 width=%2232%22 height=%2232%22/%3E%3Ctext x=%2216%22 y=%2220%22 text-anchor=%22middle%22 font-size=%2210%22 fill=%22%23999%22%3E%3F%3C/text%3E%3C/svg%3E';">
                         @endif
                         </span>
                     </td>
@@ -118,9 +120,7 @@
                             @method('DELETE')
                             <button type="button" class="btn btn-danger btn-cons btn-animated from-top fa fa-remove btn-delete-speaker"
                                     data-form-id="delete-form-{{ $Speaker->speaker_id }}"
-                                    data-speaker-name="{{ e($Speaker->speaker_name) }}"
-                                    data-toggle="modal"
-                                    data-target="#deleteSpeakerModal">
+                                    data-speaker-name="{{ e($Speaker->speaker_name) }}">
                                 <span>{{ __('Delete') }}</span>
                             </button>
                         </form>
@@ -130,11 +130,12 @@
                 <!-- ================================ SpeakerControllers Content End ======================== -->
             </tbody>
         </table>
-        <div class="float-right">
-          <!-- ====================== links Content Start ============================ -->
-          {{ $SpeakerControllers->links() }}
-          <!-- ====================== links Content End ============================ -->
-        </div>
+        @include('Dashboard.partials.pagination', [
+          'paginator' => $SpeakerControllers,
+          'routeName' => 'SpeakerControllers.index',
+          'perPageOptions' => $perPageOptions ?? [10, 25, 50, 100],
+          'perPage' => $perPage ?? 10,
+        ])
       </div>
     </div>
     <!-- END card -->
@@ -143,28 +144,28 @@
 </div>
 <!-- END PAGE CONTENT -->
 
-<!-- Modal Konfirmasi Hapus Speaker (tengah layar) -->
+<!-- Delete confirmation modal (centered, English) -->
 <style>
 #deleteSpeakerModal .modal-dialog { margin: 15% auto; }
 </style>
-<div class="modal fade" id="deleteSpeakerModal" tabindex="-1" role="dialog" aria-labelledby="deleteSpeakerModalLabel" aria-hidden="true">
+<div class="modal fade" id="deleteSpeakerModal" tabindex="-1" role="dialog" aria-labelledby="deleteSpeakerModalLabel" aria-hidden="true" data-form-id="">
   <div class="modal-dialog" role="document">
     <div class="modal-content">
       <div class="modal-header">
         <h5 class="modal-title" id="deleteSpeakerModalLabel">
-          <i class="fa fa-exclamation-triangle text-warning"></i> {{ __('Konfirmasi Hapus') }}
+          <i class="fa fa-exclamation-triangle text-warning"></i> Confirm Delete
         </h5>
         <button type="button" class="close" data-dismiss="modal" aria-label="Close">
           <span aria-hidden="true">&times;</span>
         </button>
       </div>
       <div class="modal-body text-center">
-        <p class="mb-0" id="deleteSpeakerModalBody">{{ __('Yakin ingin menghapus speaker ini?') }}</p>
+        <p class="mb-0" id="deleteSpeakerModalBody">Are you sure you want to delete this speaker?</p>
       </div>
       <div class="modal-footer justify-content-center">
-        <button type="button" class="btn btn-default" data-dismiss="modal">{{ __('Batal') }}</button>
+        <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
         <button type="button" class="btn btn-danger" id="deleteSpeakerModalConfirm">
-          <i class="fa fa-trash"></i> {{ __('Ya, Hapus') }}
+          <i class="fa fa-trash"></i> Yes, Delete
         </button>
       </div>
     </div>
@@ -172,21 +173,68 @@
 </div>
 
 <script>
-jQuery(function($) {
-  var formIdToSubmit = null;
-  $('#deleteSpeakerModal').on('show.bs.modal', function(event) {
-    var btn = $(event.relatedTarget);
-    formIdToSubmit = btn.data('form-id');
-    var name = btn.data('speaker-name') || '';
-    var msg = '{{ __("Yakin ingin menghapus speaker") }}: <strong>' + name + '</strong>?';
-    $('#deleteSpeakerModalBody').html(msg);
-  });
-  $('#deleteSpeakerModalConfirm').on('click', function() {
-    if (formIdToSubmit && document.getElementById(formIdToSubmit)) {
-      document.getElementById(formIdToSubmit).submit();
+(function() {
+  function initDeleteModal() {
+    var modal = document.getElementById('deleteSpeakerModal');
+    var bodyEl = document.getElementById('deleteSpeakerModalBody');
+    var confirmBtn = document.getElementById('deleteSpeakerModalConfirm');
+    var backdrop = null;
+    if (!modal || !bodyEl || !confirmBtn) return;
+
+    function showModal(formId, speakerName) {
+      modal.setAttribute('data-form-id', formId || '');
+      bodyEl.innerHTML = 'Are you sure you want to delete <strong>' + (speakerName || 'this speaker') + '</strong>?';
+      modal.classList.add('in');
+      modal.style.display = 'block';
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('modal-open');
+      if (!backdrop) {
+        backdrop = document.createElement('div');
+        backdrop.className = 'modal-backdrop fade in';
+        backdrop.style.position = 'fixed';
+        backdrop.style.top = backdrop.style.left = backdrop.style.right = backdrop.style.bottom = '0';
+        backdrop.style.zIndex = '1040';
+        backdrop.style.backgroundColor = '#000';
+        backdrop.style.opacity = '0.5';
+        document.body.appendChild(backdrop);
+      }
     }
-    $('#deleteSpeakerModal').modal('hide');
-  });
-});
+
+    function hideModal() {
+      modal.classList.remove('in');
+      modal.style.display = 'none';
+      modal.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('modal-open');
+      if (backdrop && backdrop.parentNode) backdrop.parentNode.removeChild(backdrop);
+    }
+
+    document.addEventListener('click', function(e) {
+      var btn = e.target.closest('.btn-delete-speaker');
+      if (btn) {
+        e.preventDefault();
+        e.stopPropagation();
+        showModal(btn.getAttribute('data-form-id'), btn.getAttribute('data-speaker-name'));
+        return;
+      }
+      if (e.target === confirmBtn || e.target.closest('#deleteSpeakerModalConfirm')) {
+        var formId = modal.getAttribute('data-form-id');
+        hideModal();
+        if (formId) {
+          var form = document.getElementById(formId);
+          if (form) form.submit();
+        }
+        return;
+      }
+      if (e.target === modal || e.target.classList.contains('close') || e.target.closest('[data-dismiss="modal"]')) {
+        hideModal();
+      }
+    });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initDeleteModal);
+  } else {
+    initDeleteModal();
+  }
+})();
 </script>
 @endsection

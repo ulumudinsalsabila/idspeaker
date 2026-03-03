@@ -66,6 +66,7 @@
           <table class="table table-hover mb-0 w-100" id="tableWithSearch" style="table-layout: auto; width: 100%;">
             <thead>
               <tr>
+                <th>{{ __('No.') }}</th>
                 <th>{{ __('Key') }}</th>
                 <th>{{ __('Value') }}</th>
                 <th class="text-center" style="width: 1%; white-space: nowrap;">{{ __('Action') }}</th>
@@ -74,6 +75,7 @@
             <tbody>
               @foreach($Settings as $Setting)
               <tr>
+                <td class="v-align-middle">{{ $loop->iteration }}</td>
                 <td class="v-align-middle semi-bold">{{ $Setting->key }}</td>
                 <td class="v-align-middle">
                   @if(is_string($Setting->value))

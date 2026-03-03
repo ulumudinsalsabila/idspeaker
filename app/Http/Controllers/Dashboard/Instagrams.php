@@ -31,11 +31,16 @@ class Instagrams extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function index()
+    public function index(Request $request)
     {
-        // GET Instagrams
-        $Instagrams = Instagram::simplePaginate(10);
-        return view('Dashboard.Instagrams.index',compact('Instagrams'));
+        $perPage = (int) $request->get('per_page', 10);
+        $allowed = [10, 25, 50, 100];
+        if (!in_array($perPage, $allowed, true)) {
+            $perPage = 10;
+        }
+        $Instagrams = Instagram::paginate($perPage)->withQueryString();
+        $perPageOptions = $allowed;
+        return view('Dashboard.Instagrams.index', compact('Instagrams', 'perPageOptions', 'perPage'));
     }
 
     /**

@@ -58,6 +58,7 @@
             <div class="card social-card share col2 m-t-30 m-b-30 m-r-30" data-social="item">
               <div class="circle" data-toggle="tooltip" title="Label" data-container="body"></div>
               <div class="card-header clearfix">
+                <span class="badge badge-default pull-right">{{ __('No.') }} {{ $Messages->firstItem() + $loop->index }}</span>
                 <div class="user-pic">
                   @if(isset($Message->User->ImageUpload->filename))
                   <img width="33" height="33" 
@@ -86,6 +87,12 @@
               @endforeach
               <!-- ================================ Message Content Start ======================== -->
             </div>
+            @include('Dashboard.partials.pagination', [
+              'paginator' => $Messages,
+              'routeName' => 'Messages.index',
+              'perPageOptions' => $perPageOptions ?? [10, 25, 50, 100],
+              'perPage' => $perPage ?? 10,
+            ])
             <!-- END DAY -->
           </div>
           <!-- END FEED -->

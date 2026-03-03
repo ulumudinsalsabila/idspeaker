@@ -30,12 +30,16 @@ class Media extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function index()
+    public function index(Request $request)
     {
-
-       // GET 
-       $Medias = ImageUpload::simplePaginate(100); 
-       return view('Dashboard.Media.index',compact('Medias'));
+        $perPage = (int) $request->get('per_page', 10);
+        $allowed = [10, 25, 50, 100];
+        if (!in_array($perPage, $allowed, true)) {
+            $perPage = 10;
+        }
+        $Medias = ImageUpload::paginate($perPage)->withQueryString();
+        $perPageOptions = $allowed;
+        return view('Dashboard.Media.index', compact('Medias', 'perPageOptions', 'perPage'));
     }
 
     /**

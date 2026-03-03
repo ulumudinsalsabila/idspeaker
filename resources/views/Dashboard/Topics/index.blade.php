@@ -42,6 +42,7 @@
         <table class="table table-hover demo-table-search table-responsive-block" id="tableWithSearch">
           <thead>
             <tr>
+              <th>{{ __('No.') }}</th>
               <th>{{ __('Title') }}</th>
               <th>{{ __('Description') }}</th>
               <th>{{ __('Category') }}</th>
@@ -51,6 +52,7 @@
           <tbody>
             @foreach($Topics as $Topic)
             <tr>
+              <td class="v-align-middle">{{ $Topics->firstItem() + $loop->index }}</td>
               <td class="v-align-middle semi-bold">
                 <p>{{ $Topic->Title_en }}</p>
               </td>
@@ -92,9 +94,12 @@
             @endforeach
           </tbody>
         </table>
-        <div class="pull-right">
-          {{ $Topics->links() }}
-        </div>
+        @include('Dashboard.partials.pagination', [
+          'paginator' => $Topics,
+          'routeName' => 'Topics.index',
+          'perPageOptions' => $perPageOptions ?? [10, 25, 50, 100],
+          'perPage' => $perPage ?? 10,
+        ])
       </div>
     </div>
   </div>

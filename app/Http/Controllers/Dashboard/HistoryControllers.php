@@ -30,11 +30,17 @@ class HistoryControllers extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function index()
+    public function index(Request $request)
     {
-        // GET HistoryControllers
-        $HistoryControllers = Event::where('user_reservation_id', Auth::user()->user_id)->simplePaginate(10);
-        return view('Dashboard.HistoryControllers.index',compact('HistoryControllers'));
+        $perPage = (int) $request->get('per_page', 10);
+        $allowed = [10, 25, 50, 100];
+        if (!in_array($perPage, $allowed, true)) {
+            $perPage = 10;
+        }
+        $HistoryControllers = Event::where('user_reservation_id', Auth::user()->user_id)
+            ->paginate($perPage)->withQueryString();
+        $perPageOptions = $allowed;
+        return view('Dashboard.HistoryControllers.index', compact('HistoryControllers', 'perPageOptions', 'perPage'));
     }
 
     /**

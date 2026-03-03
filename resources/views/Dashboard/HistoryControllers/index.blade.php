@@ -132,6 +132,7 @@
         <table class="table table-hover table-responsive" id="tableWithSearch">
             <thead>
                 <tr>
+                    <th>{{ __('No.') }}</th>
                     <th>{{ __('Event Name') }}</th>
                     <th>{{ __('Category') }}</th>
                     <th>{{ __('Description') }}</th>
@@ -145,6 +146,7 @@
                 <!-- ================================ History Content Start ======================== -->
                     @foreach($HistoryControllers as $Event)
                     <tr>
+                      <td class="v-align-middle">{{ $HistoryControllers->firstItem() + $loop->index }}</td>
                       <td class="v-align-middle semi-bold">{{ Str::limit($Event->event_name, 50) }}</td>
                       <td class="v-align-middle">{{ Str::limit($Event->eventCategory->event_category_name ?? '', 50) }}</td>
                       <td class="v-align-middle">{{ Str::limit($Event->description, 50) }}</td>
@@ -216,11 +218,12 @@
                 <!-- ================================ Historys Content End ======================== -->
             </tbody>
         </table>
-        <div class="float-right">
-          <!-- ====================== links Content Start ============================ -->
-          {{ $HistoryControllers->links() }}
-          <!-- ====================== links Content End ============================ -->
-        </div>
+        @include('Dashboard.partials.pagination', [
+          'paginator' => $HistoryControllers,
+          'routeName' => 'HistoryControllers.index',
+          'perPageOptions' => $perPageOptions ?? [10, 25, 50, 100],
+          'perPage' => $perPage ?? 10,
+        ])
       </div>
     </div>
     <!-- END card -->

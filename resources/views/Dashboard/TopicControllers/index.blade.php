@@ -67,6 +67,7 @@
           <table class="table table-hover mb-0 w-100" id="tableWithSearch" style="table-layout: auto; width: 100%;">
             <thead>
               <tr>
+                <th>{{ __('No.') }}</th>
                 <th>{{ __('Topic Name') }}</th>
                 <th>{{ __('Category') }}</th>
                 <th class="text-center" style="width: 1%; white-space: nowrap;">{{ __('Action') }}</th>
@@ -75,6 +76,7 @@
             <tbody>
             @foreach($TopicControllers as $Topic)
             <tr>
+              <td class="v-align-middle">{{ $TopicControllers->firstItem() + $loop->index }}</td>
               <td class="v-align-middle semi-bold">{{ Str::limit($Topic->topic_name, 50) }}</td>
               <td class="v-align-middle">{{ Str::limit($Topic->category->category_name ?? '', 50) }}</td>
               <td class="v-align-middle text-center">
@@ -96,9 +98,12 @@
           </tbody>
         </table>
         </div>
-        <div class="d-flex justify-content-end py-3 px-3">
-          {{ $TopicControllers->links() }}
-        </div>
+        @include('Dashboard.partials.pagination', [
+          'paginator' => $TopicControllers,
+          'routeName' => 'TopicControllers.index',
+          'perPageOptions' => $perPageOptions ?? [10, 25, 50, 100],
+          'perPage' => $perPage ?? 10,
+        ])
       </div>
     </div>
   </div>

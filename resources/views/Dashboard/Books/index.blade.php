@@ -58,6 +58,7 @@
             <div class="card social-card share col2 m-t-30 m-b-30 m-r-30" data-social="item">
               <div class="circle" data-toggle="tooltip" title="Label" data-container="body"></div>
               <div class="card-header clearfix">
+                <span class="badge badge-default pull-right">{{ __('No.') }} {{ $Books->firstItem() + $loop->index }}</span>
                 <h5>{{ $Book->Name }}</h5>
               </div>
               <div class="card-description">
@@ -72,7 +73,13 @@
             </div>
             <!-- END ITEM -->
             @endforeach
-            <!-- ================================ Message Content Start ======================== -->
+            <!-- ================================ Books Content End ======================== -->
+            @include('Dashboard.partials.pagination', [
+              'paginator' => $Books,
+              'routeName' => 'Books.index',
+              'perPageOptions' => $perPageOptions ?? [10, 25, 50, 100],
+              'perPage' => $perPage ?? 10,
+            ])
           </div>
           <!-- END DAY -->
         </div>

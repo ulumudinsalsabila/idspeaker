@@ -32,11 +32,16 @@ class TopicControllers extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function index()
+    public function index(Request $request)
     {
-        // GET TopicControllers
-        $TopicControllers = Topic::with('category')->simplePaginate(10);
-        return view('Dashboard.TopicControllers.index',compact('TopicControllers'));
+        $perPage = (int) $request->get('per_page', 10);
+        $allowed = [10, 25, 50, 100];
+        if (!in_array($perPage, $allowed, true)) {
+            $perPage = 10;
+        }
+        $TopicControllers = Topic::with('category')->paginate($perPage)->withQueryString();
+        $perPageOptions = $allowed;
+        return view('Dashboard.TopicControllers.index', compact('TopicControllers', 'perPageOptions', 'perPage'));
     }
 
     /**

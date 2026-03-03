@@ -205,7 +205,7 @@
             <!-- ================================ Menus Content Start ======================== -->
             @foreach($Menus as $Menu)
             <li class="nav-item">
-              <a href="#" data-toggle="tab" role="tab" data-target="#{{ $Menu->id }}">{{ $Menu->Title }}</a>
+              <a href="#" data-toggle="tab" role="tab" data-target="#{{ $Menu->id }}">{{ __('No.') }} {{ $Menus->firstItem() + $loop->index }}. {{ $Menu->Title }}</a>
             </li>
             @endforeach
             <!-- ================================ Menus Content Start ======================== -->
@@ -228,7 +228,7 @@
             <div class="tab-pane" id="{{ $Menu->id }}">
               <div class="row">
                 <div class="col-lg-12">
-                  <h3>{{ $Menu->Title }} <form action="{{ route('Menus.destroy',$Menu->id) }}" method="POST" class="displayinline-block">
+                  <h3>{{ __('No.') }} {{ $Menus->firstItem() + $loop->index }}. {{ $Menu->Title }} <form action="{{ route('Menus.destroy',$Menu->id) }}" method="POST" class="displayinline-block">
                   @csrf
                   @method('DELETE')
                   <button type="submit" class="btn btn-danger btn-cons btn-animated from-top fa  fa-remove">
@@ -271,6 +271,12 @@
             </div>
             @endforeach
             <!-- ================================ Menus Content Start ======================== -->
+            @include('Dashboard.partials.pagination', [
+              'paginator' => $Menus,
+              'routeName' => 'Menus.index',
+              'perPageOptions' => $perPageOptions ?? [10, 25, 50, 100],
+              'perPage' => $perPage ?? 10,
+            ])
             <div class="tab-pane" id="tab2Inspire">
               <div class="row">
                 <div class="col-lg-12">

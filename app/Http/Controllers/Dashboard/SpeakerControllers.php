@@ -17,6 +17,13 @@ use App\Instagram;
 
 class SpeakerControllers extends Controller
 {
+    /** Apakah user saat ini admin (bisa lihat/edit/hapus semua speaker) */
+    private function isAdmin()
+    {
+        $role = Auth::user()->role ?? null;
+        return $role && $role->group_role === 'superadmin';
+    }
+
     /** Normalisasi nominal: hanya angka, untuk disimpan ke base_price */
     private function normalizeBasePrice($value)
     {
@@ -41,11 +48,21 @@ class SpeakerControllers extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function index()
+    public function index(Request $request)
     {
-        // GET SpeakerControllers
-        $SpeakerControllers = Speaker::where('user_id', Auth::user()->user_id)->simplePaginate(10);
-        return view('Dashboard.SpeakerControllers.index',compact('SpeakerControllers'));
+        // GET SpeakerControllers — admin lihat semua, non-admin hanya yang dibuat sendiri
+        $query = Speaker::query();
+        if (!$this->isAdmin()) {
+            $query->where('user_id', Auth::user()->user_id);
+        }
+        $perPage = (int) $request->get('per_page', 10);
+        $allowed = [10, 25, 50, 100];
+        if (!in_array($perPage, $allowed, true)) {
+            $perPage = 10;
+        }
+        $SpeakerControllers = $query->paginate($perPage)->withQueryString();
+        $perPageOptions = $allowed;
+        return view('Dashboard.SpeakerControllers.index', compact('SpeakerControllers', 'perPageOptions', 'perPage'));
     }
 
     /**
@@ -134,10 +151,11 @@ class SpeakerControllers extends Controller
         $ImageUpload = ImageUpload::max('id') + 1;
         $Cities = Instagram::all();
         $topics = Topic::with('category')->orderBy('topic_name')->get();
-        $user_id = Auth::user()->user_id;
-        if ($Speaker->user_id != $user_id) {
-            return redirect()->route('SpeakerControllers.index')
-                        ->with('error','You are not authorized to edit this speaker.');
+        if (!$this->isAdmin()) {
+            if ($Speaker->user_id != Auth::user()->user_id) {
+                return redirect()->route('SpeakerControllers.index')
+                            ->with('error','You are not authorized to edit this speaker.');
+            }
         }
         return view('Dashboard.SpeakerControllers.form', compact('Speaker', 'topics'));
     }
@@ -213,12 +231,8 @@ class SpeakerControllers extends Controller
      */
     public function destroy($speaker_id)
     {
-        $user_id = auth()->user()->user_id;
-        // Speaker Delete
         $Speaker = Speaker::findOrFail($speaker_id);
-        
-        // check ownership of speaker
-        if ($Speaker->user_id != $user_id) {
+        if (!$this->isAdmin() && $Speaker->user_id != auth()->user()->user_id) {
             return redirect()->route('SpeakerControllers.index')
                         ->with('error','You are not authorized to delete this speaker.');
         }
