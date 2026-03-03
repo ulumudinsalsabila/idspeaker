@@ -38,7 +38,7 @@ class Speaker extends Model
 
     protected $fillable = [
         'speaker_name', 'email', 'phone', 'description', 'short_bio', 'profession',
-        'instagram', 'facebook', 'twitter', 'linkedin', 'website',
+        'instagram', 'facebook', 'twitter', 'linkedin', 'youtube', 'website',
         'img_speaker', 'cv_path', 'location', 'experience_years',
         'slug', 'user_id', 'base_price'
     ];

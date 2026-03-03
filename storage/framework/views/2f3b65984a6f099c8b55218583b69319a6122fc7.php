@@ -1,32 +1,26 @@
 <?php $__env->startSection('Dashboard'); ?>
 <!-- START PAGE CONTENT -->
-<!-- ====================== links Roles Content Start =============================================== -->
   <?php if($message = Session::get('success')): ?>
-  <div class="pgn-wrapper" data-position="top-right">
-    <div class="pgn push-on-sidebar-open pgn-flip">
-      <div class="alert alert-success alert-dismissible fade show" role="alert">
-        <button type="button" class="close" data-dismiss="alert" aria-label="<?php echo e(__('Close')); ?>">
-          <span aria-hidden="true">&times;</span>
-        </button>
-        <span><?php echo e($message); ?></span>
-      </div>
+  <div class="container-fluid container-fixed-lg">
+    <div class="alert alert-success alert-dismissible fade show text-center" role="alert" style="margin-top: 15px;">
+      <button type="button" class="close" data-dismiss="alert" aria-label="<?php echo e(__('Close')); ?>">
+        <span aria-hidden="true">&times;</span>
+      </button>
+      <span><?php echo e($message); ?></span>
     </div>
   </div>
   <?php endif; ?>
 
   <?php if($message = Session::get('Delete')): ?>
-  <div class="pgn-wrapper" data-position="bottom-right">
-    <div class="pgn push-on-sidebar-open pgn-flip">
-      <div class="alert alert-danger alert-dismissible fade show" role="alert">
-        <button type="button" class="close" data-dismiss="alert" aria-label="<?php echo e(__('Close')); ?>">
-          <span aria-hidden="true">&times;</span>
-        </button>
-        <span><?php echo e($message); ?></span>
-      </div>
+  <div class="container-fluid container-fixed-lg">
+    <div class="alert alert-success alert-dismissible fade show text-center" role="alert" style="margin-top: 15px;">
+      <button type="button" class="close" data-dismiss="alert" aria-label="<?php echo e(__('Close')); ?>">
+        <span aria-hidden="true">&times;</span>
+      </button>
+      <span><?php echo e($message); ?></span>
     </div>
   </div>
   <?php endif; ?>
-<!-- ====================== links Roles Content End =============================================== -->
 
 <div class="content">
   <!-- START PAGE COVER -->
@@ -117,10 +111,14 @@
                         </a>
                     </td>
                     <td class="v-align-middle text-right">
-                        <form action="<?php echo e(route('SpeakerControllers.destroy', $Speaker->speaker_id)); ?>" method="POST" class="d-inline">
+                        <form action="<?php echo e(route('SpeakerControllers.destroy', $Speaker->speaker_id)); ?>" method="POST" class="d-inline" id="delete-form-<?php echo e($Speaker->speaker_id); ?>">
                             <?php echo csrf_field(); ?>
                             <?php echo method_field('DELETE'); ?>
-                            <button type="submit" class="btn btn-danger btn-cons btn-animated from-top fa fa-remove" onclick="return confirm('<?php echo e(__('Are you sure you want to delete this item?')); ?>');">
+                            <button type="button" class="btn btn-danger btn-cons btn-animated from-top fa fa-remove btn-delete-speaker"
+                                    data-form-id="delete-form-<?php echo e($Speaker->speaker_id); ?>"
+                                    data-speaker-name="<?php echo e(e($Speaker->speaker_name)); ?>"
+                                    data-toggle="modal"
+                                    data-target="#deleteSpeakerModal">
                                 <span><?php echo e(__('Delete')); ?></span>
                             </button>
                         </form>
@@ -143,6 +141,55 @@
   <!-- END CONTAINER FLUID -->
 </div>
 <!-- END PAGE CONTENT -->
+
+<!-- Modal Konfirmasi Hapus Speaker (tengah layar) -->
+<style>
+#deleteSpeakerModal .modal-dialog { margin: 15% auto; }
+</style>
+<div class="modal fade" id="deleteSpeakerModal" tabindex="-1" role="dialog" aria-labelledby="deleteSpeakerModalLabel" aria-hidden="true">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="deleteSpeakerModalLabel">
+          <i class="fa fa-exclamation-triangle text-warning"></i> <?php echo e(__('Konfirmasi Hapus')); ?>
+
+        </h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body text-center">
+        <p class="mb-0" id="deleteSpeakerModalBody"><?php echo e(__('Yakin ingin menghapus speaker ini?')); ?></p>
+      </div>
+      <div class="modal-footer justify-content-center">
+        <button type="button" class="btn btn-default" data-dismiss="modal"><?php echo e(__('Batal')); ?></button>
+        <button type="button" class="btn btn-danger" id="deleteSpeakerModalConfirm">
+          <i class="fa fa-trash"></i> <?php echo e(__('Ya, Hapus')); ?>
+
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+jQuery(function($) {
+  var formIdToSubmit = null;
+  $('#deleteSpeakerModal').on('show.bs.modal', function(event) {
+    var btn = $(event.relatedTarget);
+    formIdToSubmit = btn.data('form-id');
+    var name = btn.data('speaker-name') || '';
+    var msg = '<?php echo e(__("Yakin ingin menghapus speaker")); ?>: <strong>' + name + '</strong>?';
+    $('#deleteSpeakerModalBody').html(msg);
+  });
+  $('#deleteSpeakerModalConfirm').on('click', function() {
+    if (formIdToSubmit && document.getElementById(formIdToSubmit)) {
+      document.getElementById(formIdToSubmit).submit();
+    }
+    $('#deleteSpeakerModal').modal('hide');
+  });
+});
+</script>
 <?php $__env->stopSection(); ?>
 
 <?php echo $__env->make('Dashboard.main', \Illuminate\Support\Arr::except(get_defined_vars(), ['__data', '__path']))->render(); ?><?php /**PATH /Volumes/Muhajir/Pribadi/idspeakers/well-known (1)/resources/views/Dashboard/SpeakerControllers/index.blade.php ENDPATH**/ ?>

@@ -9,6 +9,7 @@ use Spatie\Permission\Models\Permission;
 use App\ImageUpload;
 use App\User;
 use App\Models\Speaker;
+use App\Models\Topic;
 use Auth;
 use File;
 use Validator;
@@ -16,6 +17,15 @@ use App\Instagram;
 
 class SpeakerControllers extends Controller
 {
+    /** Normalisasi nominal: hanya angka, untuk disimpan ke base_price */
+    private function normalizeBasePrice($value)
+    {
+        if ($value === null || $value === '') {
+            return '';
+        }
+        $digits = preg_replace('/\D/', '', $value);
+        return $digits !== '' ? $digits : '';
+    }
 
     /**
      * Show the middleware dashboard Super-Admin.
@@ -45,8 +55,8 @@ class SpeakerControllers extends Controller
      */
     public function create()
     {
-        // GET dashboardRoles create
-        return view('Dashboard.SpeakerControllers.create');
+        $topics = Topic::with('category')->orderBy('topic_name')->get();
+        return view('Dashboard.SpeakerControllers.form', compact('topics'));
     }
 
     /**
@@ -83,7 +93,7 @@ class SpeakerControllers extends Controller
             $cvPath = 'documents/speakers/' . $cvName;
         }
 
-        Speaker::create([
+        $speaker = Speaker::create([
             'speaker_name' => $request->speaker_name,
             'email' => $request->email,
             'phone' => $request->phone,
@@ -94,14 +104,19 @@ class SpeakerControllers extends Controller
             'facebook' => $request->facebook,
             'twitter' => $request->twitter,
             'linkedin' => $request->linkedin,
+            'youtube' => $request->youtube,
             'website' => $request->website,
-            'base_price' => $request->base_price,
+            'base_price' => $this->normalizeBasePrice($request->base_price),
             'img_speaker' => $imgPath,
             'cv_path' => $cvPath,
             'location' => $request->location,
             'experience_years' => $request->experience_years,
             'user_id' => $request->user_id,
         ]);
+
+        $topicIds = is_array($request->topic_ids ?? null) ? $request->topic_ids : (array) $request->topic_ids;
+        $speaker->topics()->sync(array_map('intval', array_filter($topicIds)));
+
         return redirect()->route('SpeakerControllers.index')
             ->with('success', 'Speakers Store successfully.');
     }
@@ -115,20 +130,16 @@ class SpeakerControllers extends Controller
     public function edit($slug)
     {
         //To Get All Speakers
-        $Speaker = Speaker::where('slug', '=', $slug)->firstOrFail();
-        //To Get All ImageUpload
+        $Speaker = Speaker::with('topics')->where('slug', '=', $slug)->firstOrFail();
         $ImageUpload = ImageUpload::max('id') + 1;
-        // GET Cities
         $Cities = Instagram::all();
-        
+        $topics = Topic::with('category')->orderBy('topic_name')->get();
         $user_id = Auth::user()->user_id;
-                // check ownership of speaker
         if ($Speaker->user_id != $user_id) {
             return redirect()->route('SpeakerControllers.index')
                         ->with('error','You are not authorized to edit this speaker.');
         }
-
-        return view('Dashboard.SpeakerControllers.edit',compact('Speaker','ImageUpload','Cities'));
+        return view('Dashboard.SpeakerControllers.form', compact('Speaker', 'topics'));
     }
 
     /**
@@ -158,8 +169,9 @@ class SpeakerControllers extends Controller
         $Speaker->facebook = $request->input('facebook');
         $Speaker->twitter = $request->input('twitter');
         $Speaker->linkedin = $request->input('linkedin');
+        $Speaker->youtube = $request->input('youtube');
         $Speaker->website = $request->input('website');
-        $Speaker->base_price = $request->input('base_price');
+        $Speaker->base_price = $this->normalizeBasePrice($request->input('base_price'));
         $Speaker->location = $request->input('location');
         $Speaker->experience_years = $request->input('experience_years');
 
@@ -184,6 +196,10 @@ class SpeakerControllers extends Controller
         }
 
         $Speaker->save();
+
+        $topicIds = is_array($request->topic_ids ?? null) ? $request->topic_ids : (array) $request->topic_ids;
+        $Speaker->topics()->sync(array_map('intval', array_filter($topicIds)));
+
         return redirect()->route('SpeakerControllers.index')
 
                         ->with('success','Speakers Updated successfully.');

@@ -202,6 +202,38 @@ unset($__errorArgs, $__bag); ?>" required name="profession" id="profession" plac
             </div>
           </div>
 
+          <!-- Topik / Bidang Keahlian -->
+          <div class="card card-default mb-3">
+            <div class="card-header">
+              <div class="card-title"><?php echo e(__('Topik / Bidang Keahlian')); ?></div>
+            </div>
+            <div class="card-body">
+              <p class="text-muted small mb-3"><?php echo e(__('Pilih topik yang sesuai dengan keahlian speaker. Satu speaker bisa memiliki banyak topik.')); ?></p>
+              <?php if(isset($topics) && $topics->isNotEmpty()): ?>
+                <?php $__currentLoopData = $topics->groupBy('category_id'); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $categoryId => $categoryTopics): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+                  <?php
+                    $categoryName = $categoryTopics->first()->category->category_name ?? __('Lainnya');
+                  ?>
+                  <div class="mb-3">
+                    <strong class="d-block text-muted mb-2"><?php echo e($categoryName); ?></strong>
+                    <div class="row">
+                      <?php $__currentLoopData = $categoryTopics; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $topic): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+                        <div class="col-md-6 col-lg-4">
+                          <label class="checkbox-inline checkbox-styled mt-1">
+                            <input type="checkbox" name="topic_ids[]" value="<?php echo e($topic->topic_id); ?>" <?php echo e(in_array($topic->topic_id, old('topic_ids', [])) ? 'checked' : ''); ?>>
+                            <span><?php echo e($topic->topic_name); ?></span>
+                          </label>
+                        </div>
+                      <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+                    </div>
+                  </div>
+                <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+              <?php else: ?>
+                <p class="text-muted mb-0"><?php echo e(__('Belum ada topik.')); ?> <a href="<?php echo e(route('TopicControllers.index')); ?>"><?php echo e(__('Tambah topik di menu Topic.')); ?></a></p>
+              <?php endif; ?>
+            </div>
+          </div>
+
           <!-- Harga -->
           <div class="card card-default mb-3">
             <div class="card-header">
