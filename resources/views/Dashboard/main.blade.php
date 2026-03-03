@@ -67,7 +67,7 @@
 <nav class="page-sidebar" data-pages="sidebar">
 <!-- BEGIN SIDEBAR MENU HEADER-->
 <div class="sidebar-header">
-<img src="{{ asset('images/logo-idspeaker.png') }}" class="brand width-60" data-src="{{ asset('images/logo.png') }}" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22120%22 height=%2240%22%3E%3Crect fill=%22%23f0f0f0%22 width=%22120%22 height=%2240%22/%3E%3Ctext fill=%22%23999%22 x=%2260%22 y=%2225%22 text-anchor=%22middle%22 font-size=%2212%22%3ELogo%3C/text%3E%3C/svg%3E';" alt="Logo">
+<img src="{{ asset(option('logo', 'images/logo-idspeaker.png')) }}" class="brand width-60" data-src="{{ asset(option('logo', 'images/logo-idspeaker.png')) }}" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22120%22 height=%2240%22%3E%3Crect fill=%22%23f0f0f0%22 width=%22120%22 height=%2240%22/%3E%3Ctext fill=%22%23999%22 x=%2260%22 y=%2225%22 text-anchor=%22middle%22 font-size=%2212%22%3ELogo%3C/text%3E%3C/svg%3E';" alt="Logo">
 <div class="sidebar-header-controls">
 </div>
 </div>
@@ -90,14 +90,18 @@
         {{-- Menu Reservation: Hanya untuk Admin --}}
         @if(auth()->user()->role->role_name == 'Admin')
         <li>
-            <a href="{{ url('Dashboard/Reservations') }}"><span class="title">{{ __('Reservations') }}</span>
-            <span class=""></span></a>
+            <a href="{{ route('Reservations.index') }}"><span class="title">{{ __('Reservations') }}</span>
+            @if(isset($dashboardPendingReservations) && $dashboardPendingReservations > 0)
+            <span class="badge badge-danger pull-right">{{ $dashboardPendingReservations }}</span>
+            @endif
+            </a>
             <span class="bg-complete icon-thumbnail"><i class="far fa-calendar-alt"></i></span>
         </li>
+        {{-- Site Content: Settings, Messages, AdSense, Instagram, About Us --}}
         <li>
-            <a href="javascript:;"><span class="title">{{ __('Options') }}</span>
+            <a href="javascript:;"><span class="title">{{ __('Site Content') }}</span>
             <span class="arrow"></span></a>
-            <span class="bg-complete icon-thumbnail"><i class="fas fa-cog"></i></span>
+            <span class="bg-complete icon-thumbnail"><i class="fas fa-globe"></i></span>
             <ul class="sub-menu">
                 <li>
                     <a href="{{ url('Dashboard/Settings') }}">{{ __('Site Options') }}</a>
@@ -105,6 +109,55 @@
                 </li>
                 <li>
                     <a href="{{ url('Dashboard/Settings/create') }}">{{ __('Add Option') }}</a>
+                    <span class="icon-thumbnail"><i class="fas fa-plus"></i></span>
+                </li>
+                <li>
+                    <a href="{{ route('About.edit') }}">{{ __('About Us') }}</a>
+                    <span class="icon-thumbnail"><i class="fas fa-info-circle"></i></span>
+                </li>
+                <li>
+                    <a href="{{ route('Messages.index') }}">{{ __('Messages') }}</a>
+                    @if(isset($dashboardMessagesCount) && $dashboardMessagesCount > 0)
+                    <span class="badge badge-danger">{{ $dashboardMessagesCount }}</span>
+                    @endif
+                    <span class="icon-thumbnail"><i class="fas fa-envelope"></i></span>
+                </li>
+                <li>
+                    <a href="{{ route('AdSense.index') }}">{{ __('AdSense') }}</a>
+                    <span class="icon-thumbnail"><i class="fas fa-ad"></i></span>
+                </li>
+                <li>
+                    <a href="{{ route('Instagrams.index') }}">{{ __('Instagram') }}</a>
+                    <span class="icon-thumbnail"><i class="fab fa-instagram"></i></span>
+                </li>
+            </ul>
+        </li>
+        <li>
+            <a href="javascript:;"><span class="title">{{ __('Testimonials') }}</span>
+            <span class="arrow"></span></a>
+            <span class="bg-complete icon-thumbnail"><i class="fas fa-quote-right"></i></span>
+            <ul class="sub-menu">
+                <li>
+                    <a href="{{ route('Testimonials.index') }}">{{ __('List Testimonials') }}</a>
+                    <span class="icon-thumbnail"><i class="fas fa-list"></i></span>
+                </li>
+                <li>
+                    <a href="{{ route('Testimonials.create') }}">{{ __('Add Testimonial') }}</a>
+                    <span class="icon-thumbnail"><i class="fas fa-plus"></i></span>
+                </li>
+            </ul>
+        </li>
+        <li>
+            <a href="javascript:;"><span class="title">{{ __('Articles') }}</span>
+            <span class="arrow"></span></a>
+            <span class="bg-complete icon-thumbnail"><i class="fas fa-newspaper"></i></span>
+            <ul class="sub-menu">
+                <li>
+                    <a href="{{ route('Articles.index') }}">{{ __('List Articles') }}</a>
+                    <span class="icon-thumbnail"><i class="fas fa-list"></i></span>
+                </li>
+                <li>
+                    <a href="{{ route('Articles.create') }}">{{ __('Add Article') }}</a>
                     <span class="icon-thumbnail"><i class="fas fa-plus"></i></span>
                 </li>
             </ul>

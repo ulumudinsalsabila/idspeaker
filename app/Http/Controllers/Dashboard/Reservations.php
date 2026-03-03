@@ -10,6 +10,7 @@ use App\User;
 use App\Models\Event;
 use App\Models\EventCategory;
 use App\Models\Status;
+use App\Models\ActivityLog;
 use Auth;
 use File;
 use Validator;
@@ -34,14 +35,55 @@ class Reservations extends Controller
      */
     public function index(Request $request)
     {
+        $query = Event::with('eventCategory', 'status');
+
+        if ($request->filled('status_id')) {
+            $query->where('status_id', $request->get('status_id'));
+        }
+        if ($request->filled('date_from')) {
+            $query->whereDate('created_at', '>=', $request->get('date_from'));
+        }
+        if ($request->filled('date_to')) {
+            $query->whereDate('created_at', '<=', $request->get('date_to'));
+        }
+
+        if ($request->get('export') === 'csv') {
+            return $this->exportReservationsCsv($query->orderBy('created_at', 'desc')->get());
+        }
+
         $perPage = (int) $request->get('per_page', 10);
         $allowed = [10, 25, 50, 100];
         if (!in_array($perPage, $allowed, true)) {
             $perPage = 10;
         }
-        $Reservations = Event::with('eventCategory')->with('status')->paginate($perPage)->withQueryString();
+        $Reservations = $query->orderBy('created_at', 'desc')->paginate($perPage)->withQueryString();
         $perPageOptions = $allowed;
-        return view('Dashboard.Reservations.index', compact('Reservations', 'perPageOptions', 'perPage'));
+        $Statuses = Status::all();
+        return view('Dashboard.Reservations.index', compact('Reservations', 'perPageOptions', 'perPage', 'Statuses'));
+    }
+
+    protected function exportReservationsCsv($items)
+    {
+        $headers = [
+            'Content-Type' => 'text/csv; charset=UTF-8',
+            'Content-Disposition' => 'attachment; filename="reservations-' . date('Y-m-d') . '.csv"',
+        ];
+        $callback = function () use ($items) {
+            $out = fopen('php://output', 'w');
+            fprintf($out, chr(0xEF) . chr(0xBB) . chr(0xBF));
+            fputcsv($out, [__('No.'), __('Event Name'), __('Category'), __('Status'), __('Created')]);
+            foreach ($items as $i => $e) {
+                fputcsv($out, [
+                    $i + 1,
+                    $e->event_name ?? '',
+                    $e->eventCategory->event_category_name ?? '',
+                    $e->status->status_name ?? '',
+                    $e->created_at ? $e->created_at->format('Y-m-d H:i') : '',
+                ]);
+            }
+            fclose($out);
+        };
+        return response()->stream($callback, 200, $headers);
     }
 
     /**
@@ -138,9 +180,9 @@ class Reservations extends Controller
      */
     public function destroy($id)
     {
-        // Reservation Delete
-        $Reservation = Reservation::findOrFail($id);
-        $Reservation->delete();
-        return back()->with('Delete','Reservation deleted successfully');
+        $item = Event::findOrFail($id);
+        ActivityLog::log('deleted', 'reservation', $item->event_id, $item->event_name);
+        $item->delete();
+        return back()->with('Delete', 'Reservation deleted successfully');
     }
 }

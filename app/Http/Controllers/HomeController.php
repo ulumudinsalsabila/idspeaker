@@ -8,6 +8,10 @@ use App\Models\TrendingTopics;
 use App\Models\ViewEvents;
 use App\Models\ViewSpeaker;
 use App\Models\ViewTrendingTopics;
+use App\Models\AboutMain;
+use App\Models\AboutStory;
+use App\Models\AboutTestimonial;
+use App\Models\Article;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -108,90 +112,28 @@ class HomeController extends Controller
      */
     public function aboutUs()
     {
-        $speakers = [
-            [
-                'name' => 'Muhajir Shiddiq',
-                'role' => 'Speaker',
-                'image' => 'team-member/member-1.jpg',
-                'facebook' => '#',
-                'instagram' => 'https://www.instagram.com/muhajir.shiddiq.af',
-                'twitter' => '#',
-                'linkedin' => 'https://www.linkedin.com/in/muhajir-shiddiq-9bb74517a'
-            ],[
-                'name' => 'Ferdian Adhi',
-                'role' => 'Speaker',
-                'image' => 'team-member/member-2.jpg',
-                'facebook' => '',
-                'instagram' => 'https://www.instagram.com/muhajir.shiddiq.af',
-                'twitter' => '#',
-                'linkedin' => 'https://www.linkedin.com/in/muhajir-shiddiq-9bb74517a'
-            ],[
-                'name' => 'Muhajir Shiddiq',
-                'role' => 'Speaker',
-                'image' => 'team-member/member-3.jpg',
-                'facebook' => '#',
-                'instagram' => '#',
-                'twitter' => '#',
-                'linkedin' => '#'
-            ],[
-                'name' => 'Muhajir Shiddiq',
-                'role' => 'Speaker',
-                'image' => 'team-member/member-4.jpg',
-                'facebook' => '#',
-                'instagram' => '#',
-                'twitter' => '#',
-                'linkedin' => '#'
-            ],[
-                'name' => 'Muhajir Shiddiq',
-                'role' => 'Speaker',
-                'image' => 'team-member/member-5.jpg',
-                'facebook' => '#',
-                'instagram' => '#',
-                'twitter' => '#',
-                'linkedin' => '#'
-            ],[
-                'name' => 'Muhajir Shiddiq',
-                'role' => 'Speaker',
-                'image' => 'team-member/member-6.jpg',
-                'facebook' => '#',
-                'instagram' => '#',
-                'twitter' => '#',
-                'linkedin' => '#'
-            ],[
-                'name' => 'Muhajir Shiddiq',
-                'role' => 'Speaker',
-                'image' => 'team-member/member-7.jpg',
-                'facebook' => '#',
-                'instagram' => '#',
-                'twitter' => '#',
-                'linkedin' => '#'
-            ],[
-                'name' => 'Muhajir Shiddiq',
-                'role' => 'Speaker',
-                'image' => 'team-member/member-8.jpg',
-                'facebook' => '#',
-                'instagram' => '#',
-                'twitter' => '#',
-                'linkedin' => '#'
-            ],[
-                'name' => 'Muhajir Shiddiq',
-                'role' => 'Speaker',
-                'image' => 'team-member/member-9.jpg',
-                'facebook' => '#',
-                'instagram' => '#',
-                'twitter' => '#',
-                'linkedin' => '#'
-            ],[
-                'name' => 'Muhajir Shiddiq',
-                'role' => 'Speaker',
-                'image' => 'team-member/member-10.jpg',
-                'facebook' => '#',
-                'instagram' => '#',
-                'twitter' => '#',
-                'linkedin' => '#'
-            ]
-        ];
-        return view('Pages/about', compact('speakers'));
+        $main = AboutMain::getContent();
+        $stories = AboutStory::ordered();
+        $testimonials = AboutTestimonial::ordered();
+        return view('Pages/about', compact('main', 'stories', 'testimonials'));
+    }
+
+    /**
+     * List published articles (public).
+     */
+    public function articles()
+    {
+        $articles = Article::published()->with('author')->latest('published_at')->paginate(9);
+        return view('Pages.articles.index', compact('articles'));
+    }
+
+    /**
+     * Single article by slug (public).
+     */
+    public function articleShow($slug)
+    {
+        $article = Article::published()->where('slug', $slug)->with('author')->firstOrFail();
+        return view('Pages.articles.show', compact('article'));
     }
 
     public function trendingDetail($slug) {

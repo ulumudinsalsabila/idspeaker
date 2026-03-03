@@ -12,7 +12,7 @@ class Settings extends Controller
     /** Key names that store image path/URL (value will be set from upload if file is sent). */
     protected function isImageKey(string $key): bool
     {
-        return Str::endsWith($key, 'Image') || in_array($key, ['logo', 'Favicon', 'coverSettings', 'coversettings', 'coveruser', 'covernew', 'covermessage', 'coveradvertisement', 'coverinstagram'], true);
+        return Str::endsWith($key, 'Image') || in_array($key, ['logo', 'SiteLogoWhite', 'Favicon', 'coverSettings', 'coversettings', 'coveruser', 'covernew', 'covermessage', 'coveradvertisement', 'coverinstagram'], true);
     }
 
     /** Upload image and return path relative to public (e.g. uploads/options/xxx.jpg). */
@@ -42,10 +42,16 @@ class Settings extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function index()
+    public function index(Request $request)
     {
-        $Settings = Option::all();
-        return view('Dashboard.Settings.index',compact('Settings')); 
+        $perPage = (int) $request->get('per_page', 10);
+        $allowed = [10, 25, 50, 100];
+        if (!in_array($perPage, $allowed, true)) {
+            $perPage = 10;
+        }
+        $Settings = Option::orderBy('key')->paginate($perPage)->withQueryString();
+        $perPageOptions = $allowed;
+        return view('Dashboard.Settings.index', compact('Settings', 'perPageOptions', 'perPage'));
     }
 
     /**

@@ -75,7 +75,7 @@
             <tbody>
               @foreach($Settings as $Setting)
               <tr>
-                <td class="v-align-middle">{{ $loop->iteration }}</td>
+                <td class="v-align-middle">{{ $Settings->firstItem() ? $Settings->firstItem() + $loop->index : $loop->iteration }}</td>
                 <td class="v-align-middle semi-bold">{{ $Setting->key }}</td>
                 <td class="v-align-middle">
                   @if(is_string($Setting->value))
@@ -103,6 +103,12 @@
             </tbody>
           </table>
         </div>
+        @include('Dashboard.partials.pagination', [
+          'paginator' => $Settings,
+          'routeName' => 'Settings.index',
+          'perPageOptions' => $perPageOptions ?? [10, 25, 50, 100],
+          'perPage' => $perPage ?? 10,
+        ])
       </div>
     </div>
   </div>

@@ -54,8 +54,8 @@
 </head>
 
 <body class="{{ (request()->is('/') || request()->is('id') || request()->is('en')) ? 'page-home' : '' }} @yield('body_class')" data-event-planner-url="{{ url('/event-planner') }}"
-	data-logo-url="{{ asset('assets/images/logo.png') }}"
-	data-logo-white-url="{{ asset('assets/images/logo-white.png') }}"
+	data-logo-url="{{ asset(option('logo', 'assets/images/logo.png')) }}"
+	data-logo-white-url="{{ asset(option('SiteLogoWhite', 'assets/images/logo-white.png')) }}"
 	data-select-placeholder="{{ __('main.Default_Select') }}">
 	<!-- Page Preloder -->
 	<div id="preloder">

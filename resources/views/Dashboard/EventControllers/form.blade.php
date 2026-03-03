@@ -95,7 +95,7 @@
               <div class="form-group">
                 <label for="summernote">{{ __('Full Description') }} <span class="text-danger">*</span></label>
                 <div class="summernote-wrapper">
-                  <textarea class="form-control @error('description') is-invalid @enderror" id="summernote" name="description" required
+                  <textarea class="form-control @error('description') is-invalid @enderror" id="summernote" name="description"
                     placeholder="{{ __('Describe what this package includes: topics, duration, who it is for, and what participants will get.') }}">{{ old('description', $event->description ?? '') }}</textarea>
                 </div>
                 @error('description') <div class="invalid-feedback d-block">{{ $message }}</div> @enderror

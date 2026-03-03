@@ -2,8 +2,8 @@
 <header class="header-section @if(last(request()->segments()) != LaravelLocalization::setLocale()) header-normal @else @endif">
     <div class="container">
         <div class="logo">
-            <a href="./">
-                <img src="{{ asset('assets/images/logo-white.png') }}" alt id="logo-header">
+            <a href="{{ url('/') }}">
+                <img src="{{ asset(option('SiteLogoWhite', 'assets/images/logo-white.png')) }}" alt="{{ option('SiteTitle', '') }}" id="logo-header">
             </a>
         </div>
         <div class="nav-menu">

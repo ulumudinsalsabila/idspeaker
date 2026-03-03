@@ -29,6 +29,7 @@ use App\Http\Controllers\Dashboard\Books;
 use App\Http\Controllers\Dashboard\Categories;
 use App\Http\Controllers\Dashboard\Clients;
 use App\Http\Controllers\Dashboard\Dashboard;
+use App\Http\Controllers\Dashboard\AboutController;
 use App\Http\Controllers\Dashboard\Galleries;
 use App\Http\Controllers\Dashboard\Instagrams;
 use App\Http\Controllers\Dashboard\Links;
@@ -86,6 +87,8 @@ Route::get('/register', [RegisterController::class, 'chooseRole'])->name('regist
 Auth::routes();
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/about-us', [HomeController::class, 'aboutUs']);
+Route::get('/articles', [HomeController::class, 'articles'])->name('articles.index');
+Route::get('/articles/{slug}', [HomeController::class, 'articleShow'])->name('articles.show');
 
 Route::get('search', [SearchController::class, 'search']);
 Route::get('speakers', [Speakers::class, 'index']);
@@ -166,13 +169,25 @@ return view('404');
 // Route untuk Admin
 Route::group(['middleware' => ['auth', 'customRole:Admin']], function () {
     Route::get('/admin', [Dashboard::class, 'index']);
-    Route::resource('Dashboard/Reservations','Dashboard\Reservations');
+    Route::resource('Dashboard/Reservations', 'Dashboard\Reservations')->names('Reservations');
     Route::resource('Dashboard/Statuses','Dashboard\Statuses');
     Route::resource('Dashboard/Settings', 'Dashboard\Settings')->names('Settings');
     Route::resource('Dashboard/Users', 'Dashboard\Users')->names('Users');
     Route::resource('Dashboard/Messages', Messages::class)->names('Messages');
     Route::resource('Dashboard/AdSense', AdSenses::class)->names('AdSense');
     Route::resource('Dashboard/Instagrams', Instagrams::class)->names('Instagrams');
+    Route::resource('Dashboard/Testimonials', 'Dashboard\Testimonials')->names('Testimonials');
+    Route::resource('Dashboard/Articles', 'Dashboard\Articles')->names('Articles');
+    Route::get('Dashboard/About', [AboutController::class, 'edit'])->name('About.edit');
+    Route::put('Dashboard/About', [AboutController::class, 'updateMain'])->name('About.updateMain');
+    Route::post('Dashboard/About/story', [AboutController::class, 'storeStory'])->name('About.storeStory');
+    Route::get('Dashboard/About/story/{id}/edit', [AboutController::class, 'editStory'])->name('About.editStory');
+    Route::put('Dashboard/About/story/{id}', [AboutController::class, 'updateStory'])->name('About.updateStory');
+    Route::delete('Dashboard/About/story/{id}', [AboutController::class, 'destroyStory'])->name('About.destroyStory');
+    Route::post('Dashboard/About/testimonial', [AboutController::class, 'storeTestimonial'])->name('About.storeTestimonial');
+    Route::get('Dashboard/About/testimonial/{id}/edit', [AboutController::class, 'editTestimonial'])->name('About.editTestimonial');
+    Route::put('Dashboard/About/testimonial/{id}', [AboutController::class, 'updateTestimonial'])->name('About.updateTestimonial');
+    Route::delete('Dashboard/About/testimonial/{id}', [AboutController::class, 'destroyTestimonial'])->name('About.destroyTestimonial');
 });
 
 // Route untuk Admin, Agent dan Company (Speakers, Package, History)

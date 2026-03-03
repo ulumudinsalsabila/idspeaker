@@ -57,6 +57,30 @@
   <!-- END PAGE COVER -->
   <!-- START CONTAINER FLUID -->
   <div class=" container-fluid   container-fixed-lg bg-white">
+    <form method="GET" action="{{ route('Users.index') }}" class="form-inline m-b-15" id="users-filter-form">
+      <div class="row">
+        <div class="col-md-3 col-sm-6 m-b-10">
+          <input type="text" name="q" class="form-control" placeholder="{{ __('Search name, email, phone') }}" value="{{ request('q') }}">
+        </div>
+        <div class="col-md-2 col-sm-4 m-b-10">
+          <select name="role" class="form-control">
+            <option value="">{{ __('All roles') }}</option>
+            @isset($Roles)
+            @foreach($Roles as $r)
+            <option value="{{ $r->id }}" {{ request('role') == $r->id ? 'selected' : '' }}>{{ $r->name }}</option>
+            @endforeach
+            @endisset
+          </select>
+        </div>
+        <div class="col-md-2 col-sm-4 m-b-10">
+          <button type="submit" class="btn btn-primary">{{ __('Filter') }}</button>
+          <a href="{{ route('Users.index') }}" class="btn btn-default">{{ __('Reset') }}</a>
+        </div>
+        <div class="col-md-2 col-sm-4 m-b-10">
+          <a href="{{ route('Users.index', array_merge(request()->only(['q','role','per_page']), ['export' => 'csv'])) }}" class="btn btn-success">{{ __('Export CSV') }}</a>
+        </div>
+      </div>
+    </form>
     <!-- START card -->
     <div class="card card-transparent">
       <div class="card-header ">

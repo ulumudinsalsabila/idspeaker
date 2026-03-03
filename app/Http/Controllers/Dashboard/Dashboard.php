@@ -4,7 +4,7 @@ namespace App\Http\Controllers\Dashboard;
 
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
-use App\User;
+use App\Models\User;
 use App\Message;
 use App\AdSense;
 use App\Instagram;
@@ -12,6 +12,7 @@ use App\Models\Speaker;
 use App\Models\Event;
 use App\Models\Topic;
 use App\Models\EventCategory;
+use App\Models\ActivityLog;
 use App\Reservation;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
@@ -81,6 +82,22 @@ class Dashboard extends Controller
         $recentMessages = Message::with('User')->latest()->take(6)->get();
         $recentSpeakers = Speaker::latest()->take(5)->get(['speaker_id', 'speaker_name', 'profession', 'slug', 'created_at']);
         $recentPackages = Event::where('is_package_program', true)->latest()->take(5)->get(['event_id', 'event_name', 'slug', 'created_at']);
+        $recentReservations = Event::with('status')->latest()->take(5)->get(['event_id', 'event_name', 'slug', 'status_id', 'created_at']);
+
+        $pendingReservationsCount = 0;
+        try {
+            $requestedId = config('system.status.requested');
+            if ($requestedId !== null) {
+                $pendingReservationsCount = Event::where('status_id', $requestedId)->count();
+            }
+        } catch (\Throwable $e) {
+        }
+
+        $recentActivity = [];
+        try {
+            $recentActivity = ActivityLog::latest()->take(10)->get();
+        } catch (\Throwable $e) {
+        }
 
         return view('Dashboard.index', compact(
             'stats',
@@ -91,7 +108,10 @@ class Dashboard extends Controller
             'packagesByCategory',
             'recentMessages',
             'recentSpeakers',
-            'recentPackages'
+            'recentPackages',
+            'recentReservations',
+            'pendingReservationsCount',
+            'recentActivity'
         ));
     }
 }

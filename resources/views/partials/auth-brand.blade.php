@@ -7,7 +7,9 @@
 				$authLogoAlt = 'IDSpeaker';
 				try { $authLogoAlt = option('SiteTitle', 'IDSpeaker'); } catch (\Throwable $e) {}
 			@endphp
-			@if(file_exists(public_path('assets/images/logo-white.png')))
+			@if(option('SiteLogoWhite') && file_exists(public_path(option('SiteLogoWhite'))))
+				<img src="{{ asset(option('SiteLogoWhite')) }}" alt="{{ $authLogoAlt }}" class="auth-split__brand-logo-img">
+			@elseif(file_exists(public_path('assets/images/logo-white.png')))
 				<img src="{{ asset('assets/images/logo-white.png') }}" alt="{{ $authLogoAlt }}" class="auth-split__brand-logo-img">
 			@else
 				<div class="auth-split__brand-logo-icon">

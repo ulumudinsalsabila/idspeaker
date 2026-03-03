@@ -8,6 +8,7 @@ use Illuminate\Support\Str;
 use App\Http\Controllers\Controller;
 use Spatie\Permission\Models\Role;
 use App\Models\User;
+use App\Models\ActivityLog;
 use Validator;
 
 
@@ -30,14 +31,63 @@ class Users extends Controller
      */
     public function index(Request $request)
     {
+        $query = User::query()->with('roles');
+
+        if ($request->filled('q')) {
+            $q = $request->get('q');
+            $query->where(function ($qry) use ($q) {
+                $qry->where('fullname', 'like', "%{$q}%")
+                    ->orWhere('user_name', 'like', "%{$q}%")
+                    ->orWhere('email', 'like', "%{$q}%")
+                    ->orWhere('phone_number', 'like', "%{$q}%");
+            });
+        }
+
+        if ($request->filled('role')) {
+            $roleId = $request->get('role');
+            $query->whereHas('roles', function ($q) use ($roleId) {
+                $q->where('id', $roleId);
+            });
+        }
+
+        if ($request->get('export') === 'csv') {
+            return $this->exportUsersCsv($query->orderBy('created_at', 'desc')->get());
+        }
+
         $perPage = (int) $request->get('per_page', 10);
         $allowed = [10, 25, 50, 100];
         if (!in_array($perPage, $allowed, true)) {
             $perPage = 10;
         }
-        $Users = User::paginate($perPage)->withQueryString();
+        $Users = $query->orderBy('created_at', 'desc')->paginate($perPage)->withQueryString();
         $perPageOptions = $allowed;
-        return view('Dashboard.Users.index', compact('Users', 'perPageOptions', 'perPage'));
+        $Roles = \Spatie\Permission\Models\Role::all();
+        return view('Dashboard.Users.index', compact('Users', 'perPageOptions', 'perPage', 'Roles'));
+    }
+
+    protected function exportUsersCsv($users)
+    {
+        $headers = [
+            'Content-Type' => 'text/csv; charset=UTF-8',
+            'Content-Disposition' => 'attachment; filename="users-' . date('Y-m-d') . '.csv"',
+        ];
+        $callback = function () use ($users) {
+            $out = fopen('php://output', 'w');
+            fprintf($out, chr(0xEF) . chr(0xBB) . chr(0xBF));
+            fputcsv($out, [__('No.'), __('Name'), __('Email'), __('Phone'), __('Roles'), __('Created')]);
+            foreach ($users as $i => $u) {
+                fputcsv($out, [
+                    $i + 1,
+                    $u->fullname ?? $u->user_name,
+                    $u->email,
+                    $u->phone_number ?? '',
+                    $u->roles->pluck('name')->implode(', '),
+                    $u->created_at ? $u->created_at->format('Y-m-d H:i') : '',
+                ]);
+            }
+            fclose($out);
+        };
+        return response()->stream($callback, 200, $headers);
     }
 
     /**
@@ -92,6 +142,7 @@ class Users extends Controller
             }
         }
 
+        ActivityLog::log('created', 'user', $user->user_id, $user->fullname ?? $user->user_name);
         return redirect()->route('Users.index')
             ->with('success', 'User Store successfully.');
     }
@@ -148,6 +199,7 @@ class Users extends Controller
             $User->roles()->detach();
         }
 
+        ActivityLog::log('updated', 'user', $User->user_id, $User->fullname ?? $User->user_name);
         return redirect()->route('Users.index')
             ->with('success', 'User Updated successfully.');
     }
@@ -161,6 +213,8 @@ class Users extends Controller
     public function destroy($id)
     {
         $User = User::findOrFail($id);
+        $name = $User->fullname ?? $User->user_name;
+        ActivityLog::log('deleted', 'user', $User->user_id, $name);
         $User->delete();
         return back()->with('Delete', 'User deleted successfully');
     }

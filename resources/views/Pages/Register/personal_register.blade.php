@@ -13,7 +13,7 @@
         <div class="col-md-5 d-flex flex-column align-items-center justify-content-center text-center">
             <h4>Selamat datang di</h4>
             <div class="mb-4">
-                <img src="{{ asset('assets/images/logo.png') }}" alt="Lifeguru" class="img-fluid" style="width: 300px;">
+                <img src="{{ asset(option('logo', 'assets/images/logo.png')) }}" alt="{{ option('SiteTitle', 'IDSpeaker') }}" class="img-fluid" style="width: 300px;">
             </div>
         </div>
 

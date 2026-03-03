@@ -28,7 +28,7 @@
  <!-- START Login Right Container-->
  <div class="login-container bg-white">
   <div class="p-l-50 m-l-20 p-r-50 m-r-20 p-t-50 m-t-30 sm-p-l-15 sm-p-r-15 sm-p-t-40">
-    <img src="{{ asset(option('logo')) }}" alt="logo" width="30%" data-src="{{ asset(option('logo')) }}" data-src-retina="{{ asset(option('logo')) }}">
+    <img src="{{ asset(option('logo', 'images/logo-idspeaker.png')) }}" alt="logo" width="30%" data-src="{{ asset(option('logo', 'images/logo-idspeaker.png')) }}" data-src-retina="{{ asset(option('logo', 'images/logo-idspeaker.png')) }}">
     <p class="p-t-35">{{ __('main.Sign_Up')}}</p>
     <!-- START Login Form -->
     <form method="POST" class="p-t-15" role="form" action="{{ route('register') }}">

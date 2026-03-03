@@ -37,7 +37,7 @@
             <div class="col-lg-12">
                 <div class="footer-text">
                     <div class="ft-logo">
-                        <a href="#" class="footer-logo"><img src="{{ asset('assets/images/logo-white.png') }}" alt></a>
+                        <a href="{{ url('/') }}" class="footer-logo"><img src="{{ asset(option('SiteLogoWhite', 'assets/images/logo-white.png')) }}" alt="{{ option('SiteTitle', '') }}"></a>
                     </div>
                     <ul>
 

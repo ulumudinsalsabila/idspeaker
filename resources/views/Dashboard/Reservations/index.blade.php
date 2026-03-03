@@ -94,6 +94,36 @@
   <!-- END PAGE COVER -->
 
   <div class="container-fluid bg-white px-4 pb-4">
+    <form method="GET" action="{{ route('Reservations.index') }}" class="m-b-15">
+      <div class="row align-items-end">
+        <div class="col-md-2 col-sm-4 m-b-10">
+          <label class="control-label">{{ __('Status') }}</label>
+          <select name="status_id" class="form-control">
+            <option value="">{{ __('All') }}</option>
+            @isset($Statuses)
+            @foreach($Statuses as $s)
+            <option value="{{ $s->status_id }}" {{ request('status_id') == $s->status_id ? 'selected' : '' }}>{{ $s->status_name }}</option>
+            @endforeach
+            @endisset
+          </select>
+        </div>
+        <div class="col-md-2 col-sm-4 m-b-10">
+          <label class="control-label">{{ __('From date') }}</label>
+          <input type="date" name="date_from" class="form-control" value="{{ request('date_from') }}">
+        </div>
+        <div class="col-md-2 col-sm-4 m-b-10">
+          <label class="control-label">{{ __('To date') }}</label>
+          <input type="date" name="date_to" class="form-control" value="{{ request('date_to') }}">
+        </div>
+        <div class="col-md-2 col-sm-4 m-b-10">
+          <button type="submit" class="btn btn-primary">{{ __('Filter') }}</button>
+          <a href="{{ route('Reservations.index') }}" class="btn btn-default">{{ __('Reset') }}</a>
+        </div>
+        <div class="col-md-2 col-sm-4 m-b-10">
+          <a href="{{ route('Reservations.index', array_merge(request()->only(['status_id','date_from','date_to','per_page']), ['export' => 'csv'])) }}" class="btn btn-success">{{ __('Export CSV') }}</a>
+        </div>
+      </div>
+    </form>
     <div class="card card-transparent">
       <div class="card-header d-flex flex-wrap align-items-center justify-content-between gap-2 py-3">
         <h5 class="card-title mb-0">{{ __('Table Reservations') }}</h5>

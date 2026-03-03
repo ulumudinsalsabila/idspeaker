@@ -33,6 +33,7 @@ class Event extends Model
      * @var array
      */
     protected $fillable = [
+        'event_id',
         'event_name',
         'event_category_id',
         'description',

@@ -132,7 +132,7 @@
         </a>
       </div>
       <div class="col-6 col-md-4 col-lg-3 m-b-15">
-        <a href="{{ url('Dashboard/Reservations') }}" class="dash-stat" style="background: linear-gradient(135deg, #0f766e 0%, #14b8a6 100%);">
+        <a href="{{ route('Reservations.index') }}" class="dash-stat" style="background: linear-gradient(135deg, #0f766e 0%, #14b8a6 100%);">
           <div class="dash-stat-icon"><i class="fa fa-bookmark"></i></div>
           <div class="dash-stat-content">
             <div class="dash-stat-value">{{ number_format($stats['reservations'] ?? 0) }}</div>
@@ -213,9 +213,9 @@
       </div>
     </div>
 
-    <!-- Recent data: Speakers, Packages, Messages -->
+    <!-- Recent data: Speakers, Packages, Messages, Reservations -->
     <div class="row">
-      <div class="col-lg-4 m-b-20">
+      <div class="col-lg-3 col-md-6 m-b-20">
         <div class="dash-card">
           <div class="dash-card-header d-flex justify-content-between align-items-center">
             <span>{{ __('Recent Speakers') }}</span>
@@ -238,7 +238,7 @@
           </div>
         </div>
       </div>
-      <div class="col-lg-4 m-b-20">
+      <div class="col-lg-3 col-md-6 m-b-20">
         <div class="dash-card">
           <div class="dash-card-header d-flex justify-content-between align-items-center">
             <span>{{ __('Recent Packages') }}</span>
@@ -258,7 +258,30 @@
           </div>
         </div>
       </div>
-      <div class="col-lg-4 m-b-20">
+      <div class="col-lg-3 col-md-6 m-b-20">
+        <div class="dash-card">
+          <div class="dash-card-header d-flex justify-content-between align-items-center">
+            <span>{{ __('Recent Reservations') }}</span>
+            <a href="{{ route('Reservations.index') }}" class="btn btn-sm btn-default">{{ __('View all') }}</a>
+          </div>
+          <div class="dash-card-body p-0 dash-list-wrap">
+            @if(isset($recentReservations) && $recentReservations->isNotEmpty())
+              @foreach($recentReservations as $r)
+              <a href="{{ route('Reservations.edit', $r->slug) }}" class="dash-list-item" style="text-decoration: none; color: inherit;">
+                <div class="flex-grow-1">
+                  <strong>{{ Str::limit($r->event_name, 28) }}</strong>
+                  <div class="text-muted small">{{ $r->status->status_name ?? '-' }}</div>
+                </div>
+                <span class="text-muted small">{{ $r->created_at ? $r->created_at->diffForHumans() : '' }}</span>
+              </a>
+              @endforeach
+            @else
+              <div class="dash-empty">{{ __('No reservations yet.') }}</div>
+            @endif
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6 m-b-20">
         <div class="dash-card">
           <div class="dash-card-header d-flex justify-content-between align-items-center">
             <span>{{ __('Recent Messages') }}</span>
@@ -282,6 +305,29 @@
         </div>
       </div>
     </div>
+
+    @if(isset($recentActivity) && $recentActivity->isNotEmpty())
+    <div class="row">
+      <div class="col-12 m-b-20">
+        <div class="dash-card">
+          <div class="dash-card-header">{{ __('Recent Activity') }}</div>
+          <div class="dash-card-body p-0 dash-list-wrap">
+            @foreach($recentActivity as $log)
+            <div class="dash-list-item">
+              <div class="flex-grow-1">
+                <strong>{{ ucfirst($log->action) }}</strong> {{ $log->subject_type }}
+                @if($log->description)
+                <span class="text-muted">— {{ Str::limit($log->description, 40) }}</span>
+                @endif
+              </div>
+              <span class="text-muted small">{{ $log->created_at ? $log->created_at->diffForHumans() : '' }}</span>
+            </div>
+            @endforeach
+          </div>
+        </div>
+      </div>
+    </div>
+    @endif
   </div>
 </div>
 

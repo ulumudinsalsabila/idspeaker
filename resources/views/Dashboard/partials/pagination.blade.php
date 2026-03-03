@@ -10,9 +10,16 @@
     @if($routeName)
     <label class="mb-0 text-nowrap">{{ __('Per page') }}:</label>
     <form method="GET" action="{{ route($routeName) }}" class="d-inline" id="per-page-form">
-      @if(request('page'))
-        <input type="hidden" name="page" value="1">
-      @endif
+      @foreach(request()->except(['page', 'per_page']) as $key => $val)
+        @if(is_array($val))
+          @foreach($val as $v)
+            <input type="hidden" name="{{ $key }}[]" value="{{ $v }}">
+          @endforeach
+        @else
+          <input type="hidden" name="{{ $key }}" value="{{ $val }}">
+        @endif
+      @endforeach
+      <input type="hidden" name="page" value="1">
       <select name="per_page" class="form-control form-control-sm d-inline-block" style="width: auto;" onchange="this.form.submit()">
         @foreach($perPageOptions as $opt)
           <option value="{{ $opt }}" {{ $perPage == $opt ? 'selected' : '' }}>{{ $opt }}</option>

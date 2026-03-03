@@ -74,6 +74,7 @@ class EventControllers extends Controller
      */
     public function store(Request $request)
     {
+        $request->merge(['price' => $this->normalizePrice($request->input('price'))]);
         $request->validate([
             'event_name' => 'required|string|max:255',
             'event_category_id' => 'required|exists:tbl_event_category,event_category_id',
@@ -97,7 +98,9 @@ class EventControllers extends Controller
             $posterPath = 'images/event-posters/' . $name;
         }
 
+        $nextEventId = (int) Event::max('event_id') + 1;
         $event = Event::create([
+            'event_id' => $nextEventId,
             'event_name' => $request->event_name,
             'event_category_id' => $request->event_category_id,
             'description' => $request->description,
@@ -127,7 +130,7 @@ class EventControllers extends Controller
     public function update(Request $request, $slug)
     {
         $Event = Event::where('slug', '=', $slug)->firstOrFail();
-
+        $request->merge(['price' => $this->normalizePrice($request->input('price'))]);
         $request->validate([
             'event_name' => 'required|string|max:255',
             'event_category_id' => 'required|exists:tbl_event_category,event_category_id',
