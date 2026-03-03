@@ -1,10 +1,21 @@
 /* Home page specific styles - no inline CSS in blade */
 
-/* Hero */
+/* Hero: blok konten (container > row > col > hero-text) center vertical */
 .hero-section.hero-home {
   background-position-y: 38%;
   padding-bottom: 100px;
   margin-top: -90px;
+  height: 100vh !important;
+  height: 100dvh !important;
+  min-height: 100vh !important;
+  min-height: 100dvh !important;
+}
+.hero-section.hero-home .container {
+  flex: 0 0 auto;
+}
+.hero-section.hero-home .row {
+  margin-top: 50px !important;
+  align-items: center;
 }
 
 .hero-text .hero-title {

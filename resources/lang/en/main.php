@@ -236,5 +236,6 @@ return [
     'Find_Program_Package_desc' => 'Choose a program package tailored to your goals—with structured support to help you grow with clarity and confidence.',
     'Find_Mentor_desc' => 'Find the right speaker to guide your personal or professional growth—so you don\'t have to do it alone.',
     'Discover_All' => 'Discover Speakers',
+    'No_Event_Poster' => 'No event poster yet',
 
 ];

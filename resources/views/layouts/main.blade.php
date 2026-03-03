@@ -53,7 +53,7 @@
     @yield('css')
 </head>
 
-<body data-event-planner-url="{{ url('/event-planner') }}"
+<body class="{{ (request()->is('/') || request()->is('id') || request()->is('en')) ? 'page-home' : '' }}" data-event-planner-url="{{ url('/event-planner') }}"
 	data-logo-url="{{ asset('assets/images/logo.png') }}"
 	data-logo-white-url="{{ asset('assets/images/logo-white.png') }}"
 	data-select-placeholder="{{ __('main.Default_Select') }}">
@@ -64,7 +64,7 @@
 
 	<!-- Floating WhatsApp icon -->
 	 
-	<a href="https://wa.me/+62895411149046" class="whatsapp-float hidden" target="_blank" id="whatsappFloat" >
+	<a href="{{ option('WhatsApp', 'https://wa.me/62895411149046') }}" class="whatsapp-float hidden" target="_blank" id="whatsappFloat" rel="noopener">
 		<img src="{{ asset('assets/images/contact_whatsapp.png') }}" alt="WhatsApp" />
 		<span class="whatsapp-text">{{ __('main.Contact_WhatsApp') }}</span>
 	</a>

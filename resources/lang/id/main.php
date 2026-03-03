@@ -236,5 +236,6 @@ return [
     'Find_Program_Package_desc' => 'Pilih paket program yang dirancang sesuai tujuan Anda—dengan dukungan terstruktur agar Anda berkembang dengan percaya diri.',
     'Find_Mentor_desc' => 'Temukan speaker yang tepat untuk mendampingi pengembangan diri atau karier Anda—karena Anda tidak harus menjalaninya sendiri.',
     'Discover_All' => 'Temukan Speaker',
+    'No_Event_Poster' => 'Belum ada poster acara',
 
 ];

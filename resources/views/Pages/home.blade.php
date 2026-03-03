@@ -3,17 +3,16 @@
 @section('content')
 <!-- Hero Section Begin -->
 <section class="hero-section set-bg hero-home"
-	data-setbg="https://html.themegenix.com/evente/assets/img/hero/hero-3/slider-2.jpg">
+	data-setbg="{{ option('HeroImage', 'https://html.themegenix.com/evente/assets/img/hero/hero-3/slider-2.jpg') }}">
 	<div class="container header-trigger">
-		<div class="row">
-			<div class="col-lg-10 d-flex align-items-center">
+		<div class="row align-items-center">
+			<div class="col-10">
 				<div class="hero-text" data-aos="fade-up" data-aos-delay="400" data-aos-duration="2000">
 					<h2 class="hero-title">{{ __('main.Website_Caption')}}</h2>
 					<p class="hero-subtitle">{{ __('main.Lifeguru_Welcome') }}</p>
-					<a href="https://wa.me/+62895411149046" class="primary-btn hero-cta" target="_blank">{{ __('main.Contact_WA') }}</a>
+					<a href="{{ option('WhatsApp', 'https://wa.me/62895411149046') }}" class="primary-btn hero-cta" target="_blank">{{ __('main.Contact_WA') }}</a>
 				</div>
 			</div>
-			<div class="col-lg-4"></div>
 		</div>
 	</div>
 </section>
@@ -58,7 +57,7 @@
 		<div class="row">
 			<div class="col-lg-6">
 				<div class="ha-pic">
-					<img src="{{ asset('assets/images/h-about.jpg') }}" alt>
+					<img src="{{ asset(option('AboutImage', 'assets/images/h-about.jpg')) }}" alt>
 				</div>
 			</div>
 			<div class="col-lg-6">
@@ -125,7 +124,7 @@
 														src="{{ $data['event_poster'] ? asset('assets/images/event-poster/' . $data['event_poster']) : '' }}"
 														alt="Preview Poster">
 													<div class="placeholder-text {{ $data['event_poster'] ? 'has-poster' : '' }}">
-														Belum ada poster acara
+														{{ __('main.No_Event_Poster') }}
 													</div>
 												</div>
 											</div>
