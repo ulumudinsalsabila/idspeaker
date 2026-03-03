@@ -1,29 +1,42 @@
 <?php
 
 namespace App\Http\Controllers\Dashboard;
+
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
-use Spatie\Permission\Models\Role;
-use Spatie\Permission\Models\Permission;
-use App\User; 
-use Option;
-use App\ImageUpload;
-use Auth;
-use File;
-use Validator; 
+use Appstract\Options\Option;
+use Illuminate\Support\Str;
 
 class Settings extends Controller
 {
-
-    /**
-     * Show the middleware dashboard Super-Admin.
-     *
-     * @return \Illuminate\Contracts\Support\Renderable
-     */
-    public function __construct()
+    /** Key names that store image path/URL (value will be set from upload if file is sent). */
+    protected function isImageKey(string $key): bool
     {
-        $this->middleware(['auth','role_or_permission:Super-Admin|edit articles']);
+        return Str::endsWith($key, 'Image') || in_array($key, ['logo', 'Favicon', 'coverSettings', 'coversettings', 'coveruser', 'covernew', 'covermessage', 'coveradvertisement', 'coverinstagram'], true);
     }
+
+    /** Upload image and return path relative to public (e.g. uploads/options/xxx.jpg). */
+    protected function uploadOptionImage(Request $request): ?string
+    {
+        $file = $request->file('image_upload');
+        if (!$file || !$file->isValid()) {
+            return null;
+        }
+        $request->validate([
+            'image_upload' => 'image|mimes:jpeg,png,jpg,gif,webp,svg|max:5120',
+        ]);
+        $dir = 'uploads/options';
+        $path = public_path($dir);
+        if (!is_dir($path)) {
+            mkdir($path, 0755, true);
+        }
+        $name = Str::random(16) . '.' . $file->getClientOriginalExtension();
+        $file->move($path, $name);
+        return $dir . '/' . $name;
+    }
+    /**
+     * Display a listing of options (site settings).
+     */
     /**
      * Display a listing of the resource.
      *
@@ -54,19 +67,27 @@ class Settings extends Controller
      */
     public function store(Request $request)
     {
-
         $request->validate([
-        'key' => 'required|unique:options|max:255',
-        'value' => 'required',
+            'key' => 'required|unique:options|max:255',
         ]);
-  
+
+        $value = $request->input('value');
+        if ($request->hasFile('image_upload')) {
+            $path = $this->uploadOptionImage($request);
+            if ($path) {
+                $value = $path;
+            }
+        }
+        if ($value === null || $value === '') {
+            return back()->withErrors(['value' => __('Value or image upload is required.')])->withInput();
+        }
+
         Option::create([
-            'key' => $request->key,  
-            'value' => $request->value,  
+            'key'   => $request->key,
+            'value' => $value,
         ]);
         return redirect()->route('Settings.index')
-
-                        ->with('success','Client Store successfully.');
+            ->with('success', __('Option created successfully.'));
     }
 
     /**
@@ -91,14 +112,27 @@ class Settings extends Controller
      */
     public function update(Request $request, $id)
     {
-        //To Get All Option 
         $Option = Option::where('id', '=', $id)->firstOrFail();
+        $request->validate([
+            'key' => 'required|max:255|unique:options,key,' . $id,
+        ]);
+
+        $value = $request->input('value');
+        if ($request->hasFile('image_upload')) {
+            $path = $this->uploadOptionImage($request);
+            if ($path) {
+                $value = $path;
+            }
+        }
+        if ($value === null || $value === '') {
+            return back()->withErrors(['value' => __('Value or image upload is required.')])->withInput();
+        }
+
         $Option->key = $request->input('key');
-        $Option->value = $request->input('value');
+        $Option->value = $value;
         $Option->save();
         return redirect()->route('Settings.index')
-
-                        ->with('success','Settings Updated successfully.');
+            ->with('success', __('Option updated successfully.'));
     }
 
     /**
@@ -112,6 +146,6 @@ class Settings extends Controller
         // Option Delete
         $Option = Option::findOrFail($id);
         $Option->delete();
-        return back()->with('Delete','Option deleted successfully');
+        return back()->with('Delete', __('Option deleted successfully.'));
     }
 }

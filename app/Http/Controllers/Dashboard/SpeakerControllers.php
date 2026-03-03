@@ -62,20 +62,48 @@ class SpeakerControllers extends Controller
             'speaker_name' => 'required',
         ]);
 
+        $imgPath = null;
+        if ($request->hasFile('img_speaker') && $request->file('img_speaker')->isValid()) {
+            $file = $request->file('img_speaker');
+            $imageName = uniqid() . '_' . $file->getClientOriginalName();
+            $file->move(public_path('images'), $imageName);
+            $imgPath = 'images/' . $imageName;
+        }
+        $imgPath = $imgPath ?? ($request->img_speaker ?? '');
+
+        $cvPath = null;
+        if ($request->hasFile('cv_file') && $request->file('cv_file')->isValid()) {
+            $cvDir = public_path('documents/speakers');
+            if (!File::isDirectory($cvDir)) {
+                File::makeDirectory($cvDir, 0755, true);
+            }
+            $cv = $request->file('cv_file');
+            $cvName = uniqid() . '_' . preg_replace('/[^a-zA-Z0-9._-]/', '', $cv->getClientOriginalName());
+            $cv->move($cvDir, $cvName);
+            $cvPath = 'documents/speakers/' . $cvName;
+        }
+
         Speaker::create([
             'speaker_name' => $request->speaker_name,
+            'email' => $request->email,
+            'phone' => $request->phone,
             'description' => $request->description,
+            'short_bio' => $request->short_bio,
             'profession' => $request->profession,
             'instagram' => $request->instagram,
             'facebook' => $request->facebook,
             'twitter' => $request->twitter,
             'linkedin' => $request->linkedin,
+            'website' => $request->website,
             'base_price' => $request->base_price,
-            'img_speaker' => $request->img_speaker,
+            'img_speaker' => $imgPath,
+            'cv_path' => $cvPath,
+            'location' => $request->location,
+            'experience_years' => $request->experience_years,
             'user_id' => $request->user_id,
         ]);
-            return redirect()->route('SpeakerControllers.index')
-                        ->with('success','Speakers Store successfully.');
+        return redirect()->route('SpeakerControllers.index')
+            ->with('success', 'Speakers Store successfully.');
     }
 
     /**
@@ -121,14 +149,40 @@ class SpeakerControllers extends Controller
         ]);
 
         $Speaker->speaker_name = $request->input('speaker_name');
+        $Speaker->email = $request->input('email');
+        $Speaker->phone = $request->input('phone');
         $Speaker->description = $request->input('description');
+        $Speaker->short_bio = $request->input('short_bio');
         $Speaker->profession = $request->input('profession');
         $Speaker->instagram = $request->input('instagram');
         $Speaker->facebook = $request->input('facebook');
         $Speaker->twitter = $request->input('twitter');
         $Speaker->linkedin = $request->input('linkedin');
+        $Speaker->website = $request->input('website');
         $Speaker->base_price = $request->input('base_price');
-        $Speaker->img_speaker = $request->input('img_speaker');
+        $Speaker->location = $request->input('location');
+        $Speaker->experience_years = $request->input('experience_years');
+
+        if ($request->hasFile('img_speaker') && $request->file('img_speaker')->isValid()) {
+            $file = $request->file('img_speaker');
+            $imageName = uniqid() . '_' . $file->getClientOriginalName();
+            $file->move(public_path('images'), $imageName);
+            $Speaker->img_speaker = 'images/' . $imageName;
+        } elseif ($request->filled('img_speaker')) {
+            $Speaker->img_speaker = $request->input('img_speaker');
+        }
+
+        if ($request->hasFile('cv_file') && $request->file('cv_file')->isValid()) {
+            $cvDir = public_path('documents/speakers');
+            if (!File::isDirectory($cvDir)) {
+                File::makeDirectory($cvDir, 0755, true);
+            }
+            $cv = $request->file('cv_file');
+            $cvName = uniqid() . '_' . preg_replace('/[^a-zA-Z0-9._-]/', '', $cv->getClientOriginalName());
+            $cv->move($cvDir, $cvName);
+            $Speaker->cv_path = 'documents/speakers/' . $cvName;
+        }
+
         $Speaker->save();
         return redirect()->route('SpeakerControllers.index')
 

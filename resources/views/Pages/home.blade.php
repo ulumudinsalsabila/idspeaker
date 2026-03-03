@@ -60,19 +60,24 @@
 
 @include('partials.options')
 
-<!-- Home About Section Begin -->
+<!-- Home About Section Begin (Tentang IDSpeaker - editable via Dashboard > Options) -->
+@php
+	$aboutLocale = in_array(app()->getLocale(), ['en', 'id']) ? app()->getLocale() : 'en';
+	$aboutTitle = option('AboutTitle_' . $aboutLocale) ?? option('AboutTitle_en') ?? __('main.About_Lifeguru');
+	$aboutDesc  = option('AboutDescription_' . $aboutLocale) ?? option('AboutDescription_en') ?? __('main.Description_About');
+@endphp
 <section class="spad" data-aos="fade-up" data-aos-delay="200" data-aos-duration="2000">
 	<div class="container">
 		<div class="row">
 			<div class="col-lg-6">
 				<div class="ha-pic">
-					<img src="{{ asset(option('AboutImage', 'assets/images/h-about.jpg')) }}" alt>
+					<img src="{{ asset(option('AboutImage', 'assets/images/h-about.jpg')) }}" alt="{{ $aboutTitle }}">
 				</div>
 			</div>
 			<div class="col-lg-6">
 				<div class="ha-text">
-					<h2>{{ __('main.About_Lifeguru') }}</h2>
-					<p class="about-desc">{{ __('main.Description_About') }}</p>					
+					<h2>{{ $aboutTitle }}</h2>
+					<p class="about-desc">{{ $aboutDesc }}</p>					
 					<!--<ul>-->
 					<!--	<li><span class="icon_check"></span> {{ __('main.Seminar_Workshop') }}</li>-->
 					<!--	<li><span class="icon_check"></span> {{ __('main.Training_Workshop') }}</li>-->

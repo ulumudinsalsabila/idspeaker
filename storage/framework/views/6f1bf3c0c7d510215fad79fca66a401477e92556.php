@@ -1,0 +1,119 @@
+<?php $__env->startSection('Dashboard'); ?>
+<!-- ====================== links Roles Content Start =============================================== -->
+<?php if($message = Session::get('success')): ?>
+<div class="pgn-wrapper" data-position="top-right">
+  <div class="pgn push-on-sidebar-open pgn-flip">
+    <div class="alert alert-success">
+      <button type="button" class="close" data-dismiss="alert">
+        <span aria-hidden="true">&times;</span>
+        <span class="sr-only"><?php echo e(__('Close')); ?></span>
+      </button>
+      <span><?php echo e($message); ?></span>
+    </div>
+  </div>
+</div>
+<?php endif; ?>
+
+<?php if($message = Session::get('Delete')): ?>
+<div class="pgn-wrapper" data-position="bottom-right">
+  <div class="pgn push-on-sidebar-open pgn-flip">
+    <div class="alert alert-danger">
+      <button type="button" class="close" data-dismiss="alert">
+        <span aria-hidden="true">&times;</span>
+        <span class="sr-only"><?php echo e(__('Close')); ?></span>
+      </button>
+      <span><?php echo e($message); ?></span>
+    </div>
+  </div>
+</div>
+<?php endif; ?>
+
+<div class="content">
+  <div class="jumbotron page-cover" data-pages="parallax">
+    <div class="container-fluid container-fixed-lg">
+      <div class="inner">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="<?php echo e(url('admin')); ?>"><?php echo e(__('Dashboard')); ?></a></li>
+          <li class="breadcrumb-item active"><?php echo e(__('Package')); ?></li>
+        </ol>
+        <div class="container-md-height">
+          <div class="row">
+            <div class="card card-transparent">
+              <div class="card-body">
+                <h3 class="d-flex justify-content-between align-items-center">
+                  <span><i class="fas fa-archive"></i> <?php echo e(__('Package Program')); ?></span>
+                  <a href="<?php echo e(route('EventControllers.create')); ?>" class="btn btn-success btn-tag-rounded"><?php echo e(__('Add Package')); ?></a>
+                </h3>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container-fluid container-fixed-lg bg-white">
+    <div class="card card-transparent">
+      <div class="card-header d-flex justify-content-between">
+        <div class="card-title"><?php echo e(__('Table Package')); ?></div>
+        <div class="col-xs-12">
+          <input type="text" id="search-table" class="form-control" placeholder="<?php echo e(__('Search Package')); ?>">
+        </div>
+      </div>
+      <div class="card-body">
+        <table class="table table-hover table-responsive" id="tableWithSearch">
+          <thead>
+            <tr>
+              <th><?php echo e(__('Event Name')); ?></th>
+              <th><?php echo e(__('Category')); ?></th>
+              <th><?php echo e(__('Description')); ?></th>
+              <th><?php echo e(__('Price')); ?></th>
+              <th><?php echo e(__('Poster')); ?></th>
+              <th class="text-center"><?php echo e(__('Action')); ?></th>
+            </tr>
+          </thead>
+          <tbody>
+            <?php $__currentLoopData = $EventControllers; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $Event): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+            <tr>
+              <td class="v-align-middle semi-bold"><?php echo e(Str::limit($Event->event_name, 50)); ?></td>
+              <td class="v-align-middle"><?php echo e(Str::limit($Event->eventCategory->event_category_name ?? '', 50)); ?></td>
+              <td class="v-align-middle"><?php echo e(Str::limit($Event->description, 50)); ?></td>
+              <td class="v-align-middle"><?php echo e(Str::limit($Event->price, 50)); ?></td>
+              <td class="v-align-middle semi-bold">
+                <span class="thumbnail-wrapper d48 circul2 inline">
+                <?php if(isset($Event->event_poster)): ?>
+                    <img src="<?php echo e(asset($Event->event_poster)); ?>" alt="<?php echo e($Event->event_name); ?>" class="img-fluid" width="32" height="32">
+                <?php else: ?>
+                    <img src="<?php echo e(asset('default-image.jpg')); ?>" alt="<?php echo e(__('No image available')); ?>" class="img-fluid" width="32" height="32">
+                <?php endif; ?>
+                </span>
+            </td>
+              <td class="v-align-middle text-center">
+                <div class="d-flex justify-content-center">
+                  <a href="<?php echo e(route('EventControllers.edit', $Event->slug)); ?>" class="btn btn-complete btn-cons btn-animated from-left fa fa-edit mx-2">
+                    <span><?php echo e(__('Edit')); ?></span>
+                  </a>
+                  <form action="<?php echo e(route('EventControllers.destroy', $Event->event_id)); ?>" method="POST" class="d-inline mx-2">
+                    <?php echo csrf_field(); ?>
+                    <?php echo method_field('DELETE'); ?>
+                    <button type="submit" class="btn btn-danger btn-cons btn-animated from-top fa fa-remove" onclick="return confirm('<?php echo e(__('Are you sure you want to delete this item?')); ?>');">
+                      <span><?php echo e(__('Delete')); ?></span>
+                    </button>
+                  </form>
+                </div>
+              </td>
+            </tr>
+            <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+          </tbody>
+        </table>
+        <div class="float-right">
+          <?php echo e($EventControllers->links()); ?>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<?php $__env->stopSection(); ?>
+
+<?php echo $__env->make('Dashboard.main', \Illuminate\Support\Arr::except(get_defined_vars(), ['__data', '__path']))->render(); ?><?php /**PATH /Volumes/Muhajir/Pribadi/idspeakers/well-known (1)/resources/views/Dashboard/EventControllers/index.blade.php ENDPATH**/ ?>

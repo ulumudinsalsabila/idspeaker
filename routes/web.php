@@ -169,6 +169,7 @@ Route::group(['middleware' => ['auth', 'customRole:Admin']], function () {
     Route::get('/admin', [Dashboard::class, 'index']);
     Route::resource('Dashboard/Reservations','Dashboard\Reservations');
     Route::resource('Dashboard/Statuses','Dashboard\Statuses');
+    Route::resource('Dashboard/Settings', 'Dashboard\Settings')->names('Settings');
 });
 
 // Route untuk Admin, Agent dan Company (Speakers, Package, History)

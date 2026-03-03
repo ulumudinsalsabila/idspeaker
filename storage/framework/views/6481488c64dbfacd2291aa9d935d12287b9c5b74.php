@@ -58,19 +58,24 @@
 
 <?php echo $__env->make('partials.options', \Illuminate\Support\Arr::except(get_defined_vars(), ['__data', '__path']))->render(); ?>
 
-<!-- Home About Section Begin -->
+<!-- Home About Section Begin (Tentang IDSpeaker - editable via Dashboard > Options) -->
+<?php
+	$aboutLocale = in_array(app()->getLocale(), ['en', 'id']) ? app()->getLocale() : 'en';
+	$aboutTitle = option('AboutTitle_' . $aboutLocale) ?? option('AboutTitle_en') ?? __('main.About_Lifeguru');
+	$aboutDesc  = option('AboutDescription_' . $aboutLocale) ?? option('AboutDescription_en') ?? __('main.Description_About');
+?>
 <section class="spad" data-aos="fade-up" data-aos-delay="200" data-aos-duration="2000">
 	<div class="container">
 		<div class="row">
 			<div class="col-lg-6">
 				<div class="ha-pic">
-					<img src="<?php echo e(asset(option('AboutImage', 'assets/images/h-about.jpg'))); ?>" alt>
+					<img src="<?php echo e(asset(option('AboutImage', 'assets/images/h-about.jpg'))); ?>" alt="<?php echo e($aboutTitle); ?>">
 				</div>
 			</div>
 			<div class="col-lg-6">
 				<div class="ha-text">
-					<h2><?php echo e(__('main.About_Lifeguru')); ?></h2>
-					<p class="about-desc"><?php echo e(__('main.Description_About')); ?></p>					
+					<h2><?php echo e($aboutTitle); ?></h2>
+					<p class="about-desc"><?php echo e($aboutDesc); ?></p>					
 					<!--<ul>-->
 					<!--	<li><span class="icon_check"></span> <?php echo e(__('main.Seminar_Workshop')); ?></li>-->
 					<!--	<li><span class="icon_check"></span> <?php echo e(__('main.Training_Workshop')); ?></li>-->

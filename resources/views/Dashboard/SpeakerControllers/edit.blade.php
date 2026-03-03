@@ -57,111 +57,153 @@
           @endif
 
           <div class="card-body">
-            <!-- ========================== links Content Start Setting ============================================= -->
             <form action="{{ route('SpeakerControllers.update', $Speaker->slug) }}" method="POST" role="form" enctype="multipart/form-data">
               @csrf
               @method('PATCH')
+
+              <h5 class="text-muted mb-3">{{ __('Profil Dasar') }}</h5>
               <div class="form-group form-group-default required">
-                <label for="speaker_name">{{ __('Speakers Name')}}</label>
-                <input type="text" class="form-control @error('speaker_name') is-invalid @enderror" required="" placeholder="ex: Name Speaker" id="speaker_name" name="speaker_name" value="{!! $Speaker->speaker_name !!}">
+                <label for="speaker_name">{{ __('Nama Speaker') }}</label>
+                <input type="text" class="form-control @error('speaker_name') is-invalid @enderror" required placeholder="Contoh: Dr. John Doe" id="speaker_name" name="speaker_name" value="{{ old('speaker_name', $Speaker->speaker_name) }}">
                 @error('speaker_name')
                   <div class="alert alert-danger">{{ $message }}</div>
                 @enderror
               </div>
-              <div class="form-group form-group-default required">
-                <label for="profession">{{ __('Speakers Profession')}}</label>
-                <input type="text" class="form-control @error('profession') is-invalid @enderror" required="" placeholder="ex: Profesion Speaker" id="profession" name="profession" value="{!! $Speaker->profession !!}">
-                @error('profession')
+              <div class="form-group form-group-default">
+                <label for="email">{{ __('Email') }}</label>
+                <input type="email" class="form-control @error('email') is-invalid @enderror" placeholder="email@contoh.com" id="email" name="email" value="{{ old('email', $Speaker->email) }}">
+                @error('email')
+                  <div class="alert alert-danger">{{ $message }}</div>
+                @enderror
+              </div>
+              <div class="form-group form-group-default">
+                <label for="phone">{{ __('No. Telepon / WhatsApp') }}</label>
+                <input type="text" class="form-control @error('phone') is-invalid @enderror" placeholder="08xxxxxxxxxx" id="phone" name="phone" value="{{ old('phone', $Speaker->phone) }}">
+                @error('phone')
                   <div class="alert alert-danger">{{ $message }}</div>
                 @enderror
               </div>
               <div class="form-group form-group-default required">
-                  <label for=" description">{{ __('Speakers Description')}}</label>
-                  <input type="text" class="form-control @error('description') is-invalid @enderror" required="" placeholder="ex: Description Speaker" id="description" name="description"value="{!! $Speaker->description !!}">
-                  @error('description')
-                    <div class="alert alert-danger">{{ $message }}</div>
-                  @enderror
+                <label for="profession">{{ __('Profesi') }}</label>
+                <input type="text" class="form-control @error('profession') is-invalid @enderror" required placeholder="Contoh: Motivator, Coach, Trainer" id="profession" name="profession" value="{{ old('profession', $Speaker->profession) }}">
+                @error('profession')
+                  <div class="alert alert-danger">{{ $message }}</div>
+                @enderror
               </div>
-              <div class="form-group form-group-default required">
-                  <label for="instagram">{{ __('Instagram')}}</label>
-                  <input type="text" class="form-control @error('instagram') is-invalid @enderror" required="" placeholder="ex: Instagram" id="instagram" name="instagram" value="{!! $Speaker->instagram !!}">
-                  @error('instagram')
-                    <div class="alert alert-danger">{{ $message }}</div>
-                  @enderror
+              <div class="form-group form-group-default">
+                <label for="short_bio">{{ __('Tagline / Slogan') }}</label>
+                <input type="text" class="form-control @error('short_bio') is-invalid @enderror" placeholder="Satu kalimat singkat tentang speaker" id="short_bio" name="short_bio" value="{{ old('short_bio', $Speaker->short_bio) }}">
+                @error('short_bio')
+                  <div class="alert alert-danger">{{ $message }}</div>
+                @enderror
               </div>
-              <div class="form-group form-group-default required">
-                  <label for="facebook">{{ __('Facebook')}}</label>
-                  <input type="text" class="form-control @error('facebook') is-invalid @enderror" required="" placeholder="ex: Facebook" id="facebook" name="facebook" value="{!! $Speaker->facebook !!}">
-                  @error('facebook')
-                    <div class="alert alert-danger">{{ $message }}</div>
-                  @enderror
+              <div class="row">
+                <div class="col-md-6">
+                  <div class="form-group form-group-default">
+                    <label for="location">{{ __('Kota / Domisili') }}</label>
+                    <input type="text" class="form-control" name="location" id="location" value="{{ old('location', $Speaker->location) }}">
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-group form-group-default">
+                    <label for="experience_years">{{ __('Pengalaman (tahun)') }}</label>
+                    <input type="text" class="form-control" name="experience_years" id="experience_years" value="{{ old('experience_years', $Speaker->experience_years) }}">
+                  </div>
+                </div>
               </div>
-              <div class="form-group form-group-default required">
-                  <label for="twitter">{{ __('Twitter')}}</label>
-                  <input type="text" class="form-control @error('twitter') is-invalid @enderror" required="" placeholder="ex: Twitter" id="Twitter" name="twitter" value="{!! $Speaker->twitter !!}">
-                  @error('twitter')
-                    <div class="alert alert-danger">{{ $message }}</div>
-                  @enderror
-              </div>
-              <div class="form-group form-group-default required">
-                  <label for="linkedin">{{ __('Linkedin')}}</label>
-                  <input type="text" class="form-control @error('linkedin') is-invalid @enderror" required="" placeholder="ex: Linkedin" id="linkedin" name="linkedin" value="{!! $Speaker->linkedin !!}">
-                  @error('linkedin')
-                    <div class="alert alert-danger">{{ $message }}</div>
-                  @enderror
-              </div>
-              <div class="form-group form-group-default required">
-                  <label for="base_price">{{ __('Base Price')}}</label>
-                  <input type="text" class="form-control @error('base_price') is-invalid @enderror" required="" placeholder="ex: Base Price" id="base_price" name="base_price" value="{!! $Speaker->base_price !!}">
-                  @error('base_price')
-                    <div class="alert alert-danger">{{ $message }}</div>
-                  @enderror
+              <div class="form-group form-group-default">
+                <label for="description">{{ __('Deskripsi / Bio Lengkap') }}</label>
+                <textarea class="form-control @error('description') is-invalid @enderror" rows="4" placeholder="Ceritakan pengalaman, keahlian, dan pencapaian speaker..." id="description" name="description">{{ old('description', $Speaker->description) }}</textarea>
+                @error('description')
+                  <div class="alert alert-danger">{{ $message }}</div>
+                @enderror
               </div>
 
-              <div class="form-group">
-                <span>Don't Change Image Speaker</span>
-                <input type="checkbox" id="button" onclick="myFunction()">
-                <script>
-                function myFunction() {
-                  var myobj = document.getElementById("demo");
-                  myobj.remove();
-                }
-                </script>
-                <input type="hidden" name="img_speaker" value="{{ $Speaker->img_speaker }}">
-                <input type="hidden" name="img_speaker" value="{{ $ImageUpload }}" id="demo">
+              <h5 class="text-muted mb-3 mt-4">{{ __('Media Sosial & Web') }}</h5>
+              <div class="form-group form-group-default">
+                <label for="instagram">{{ __('Instagram') }}</label>
+                <input type="text" class="form-control @error('instagram') is-invalid @enderror" placeholder="username atau link" id="instagram" name="instagram" value="{{ old('instagram', $Speaker->instagram) }}">
+                @error('instagram')
+                  <div class="alert alert-danger">{{ $message }}</div>
+                @enderror
+              </div>
+              <div class="form-group form-group-default">
+                <label for="facebook">{{ __('Facebook') }}</label>
+                <input type="text" class="form-control @error('facebook') is-invalid @enderror" placeholder="username atau link" id="facebook" name="facebook" value="{{ old('facebook', $Speaker->facebook) }}">
+                @error('facebook')
+                  <div class="alert alert-danger">{{ $message }}</div>
+                @enderror
+              </div>
+              <div class="form-group form-group-default">
+                <label for="twitter">{{ __('Twitter / X') }}</label>
+                <input type="text" class="form-control @error('twitter') is-invalid @enderror" placeholder="username atau link" id="twitter" name="twitter" value="{{ old('twitter', $Speaker->twitter) }}">
+                @error('twitter')
+                  <div class="alert alert-danger">{{ $message }}</div>
+                @enderror
+              </div>
+              <div class="form-group form-group-default">
+                <label for="linkedin">{{ __('LinkedIn') }}</label>
+                <input type="text" class="form-control @error('linkedin') is-invalid @enderror" placeholder="username atau link" id="linkedin" name="linkedin" value="{{ old('linkedin', $Speaker->linkedin) }}">
+                @error('linkedin')
+                  <div class="alert alert-danger">{{ $message }}</div>
+                @enderror
+              </div>
+              <div class="form-group form-group-default">
+                <label for="website">{{ __('Website') }}</label>
+                <input type="url" class="form-control @error('website') is-invalid @enderror" placeholder="https://..." id="website" name="website" value="{{ old('website', $Speaker->website) }}">
+                @error('website')
+                  <div class="alert alert-danger">{{ $message }}</div>
+                @enderror
+              </div>
+
+              <h5 class="text-muted mb-3 mt-4">{{ __('Harga & Lainnya') }}</h5>
+              <div class="form-group form-group-default">
+                <label for="base_price">{{ __('Harga Dasar (Fee)') }}</label>
+                <input type="text" class="form-control @error('base_price') is-invalid @enderror" placeholder="Contoh: 5000000" id="base_price" name="base_price" value="{{ old('base_price', $Speaker->base_price) }}">
+                @error('base_price')
+                  <div class="alert alert-danger">{{ $message }}</div>
+                @enderror
+              </div>
+
+              <div class="form-group form-group-default">
+                <label for="img_speaker">{{ __('Ganti foto (opsional)') }}</label>
+                <input type="file" class="form-control" id="img_speaker" name="img_speaker" accept=".jpeg,.jpg,.png,.gif">
+                <small class="text-muted">{{ __('Kosongkan jika tidak ingin mengubah foto.') }}</small>
+                @error('img_speaker')
+                  <div class="alert alert-danger mt-2">{{ $message }}</div>
+                @enderror
+              </div>
+              <div class="form-group form-group-default">
+                <label for="cv_file">{{ __('Ganti CV (opsional)') }}</label>
+                @if($Speaker->cv_path)
+                  <p class="small text-muted mb-1">CV saat ini: <a href="{{ asset($Speaker->cv_path) }}" target="_blank">{{ basename($Speaker->cv_path) }}</a></p>
+                @endif
+                <input type="file" class="form-control" id="cv_file" name="cv_file" accept=".pdf,.doc,.docx">
+                @error('cv_file')<div class="text-danger small mt-1">{{ $message }}</div>@enderror
               </div>
 
               <button class="btn btn-success btn-cons btn-animated from-left fa fa-save pull-right mb-3" type="submit">
-                <span>{{ __('Save Speakers') }}</span>
+                <span>{{ __('Save Speaker') }}</span>
               </button>
             </form>
-            <!-- END card -->
           </div>
         </div>
       </div>
 
       <div class="col-lg-6">
-        <!-- START card -->
         <div class="card card-default">
           <div class="card-header">
-            <div class="card-title">
-             {!! __('Drag and drop Image Speaker Here') !!}
-            </div>
+            <div class="card-title">{{ __('Foto Speaker') }}</div>
           </div>
-          <div class="card-body no-scroll no-padding">
-            <form method="post" action="{{ url('Dashboard/image/upload/store') }}" enctype="multipart/form-data" class="dropzone" id="dropzone">
-              {{-- <span class="thumbnail-wrapper d48 circul2 inline">
-                @if(isset($Speaker->ImageUpload->filename))
-                <img src="{{ asset($Speaker->ImageUpload->filename) }}" alt="Your Image" width="42" height="42">
-                @else
-                <img alt="Image" width="42" height="42">
-                @endif
-              </span> --}}
-              @csrf
-            </form>
+          <div class="card-body">
+            @if($Speaker->img_speaker)
+              <p class="text-muted small">{{ __('Foto saat ini:') }}</p>
+              <img src="{{ asset($Speaker->img_speaker) }}" alt="{{ $Speaker->speaker_name }}" class="img-fluid rounded" style="max-height: 180px;">
+            @else
+              <p class="text-muted small">{{ __('Belum ada foto.') }}</p>
+            @endif
           </div>
         </div>
-        <!-- END card -->
       </div>
     </div>
     <!-- END card -->

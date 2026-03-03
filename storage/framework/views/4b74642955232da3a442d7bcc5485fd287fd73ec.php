@@ -94,10 +94,25 @@
             <span class=""></span></a>
             <span class="bg-complete icon-thumbnail"><i class="far fa-calendar-alt"></i></span>
         </li>
+        <li>
+            <a href="javascript:;"><span class="title"><?php echo e(__('Options')); ?></span>
+            <span class="arrow"></span></a>
+            <span class="bg-complete icon-thumbnail"><i class="fas fa-cog"></i></span>
+            <ul class="sub-menu">
+                <li>
+                    <a href="<?php echo e(url('Dashboard/Settings')); ?>"><?php echo e(__('Site Options')); ?></a>
+                    <span class="icon-thumbnail"><i class="fas fa-list"></i></span>
+                </li>
+                <li>
+                    <a href="<?php echo e(url('Dashboard/Settings/create')); ?>"><?php echo e(__('Add Option')); ?></a>
+                    <span class="icon-thumbnail"><i class="fas fa-plus"></i></span>
+                </li>
+            </ul>
+        </li>
         <?php endif; ?>
 
         
-        <?php if(auth()->user()->role->role_name == 'Agent' || auth()->user()->role->role_name == 'Company'): ?>
+        <?php if(in_array(auth()->user()->role->role_name, ['Admin', 'Agent', 'Company'])): ?>
         <li>
             <a href="javascript:;"><span class="title"><?php echo e(__('Speakers')); ?></span>
             <span class="arrow"></span></a>
@@ -116,7 +131,7 @@
         <?php endif; ?>
 
         
-        <?php if(in_array(auth()->user()->role->role_name, ['Personal', 'Agent', 'Company'])): ?>
+        <?php if(in_array(auth()->user()->role->role_name, ['Personal', 'Agent', 'Company', 'Admin'])): ?>
         <li>
             <a href="javascript:;"><span class="title"><?php echo e(__('Package Program')); ?></span>
             <span class="arrow"></span></a>
@@ -173,7 +188,7 @@
         <?php endif; ?>
 
         
-        <?php if(in_array(auth()->user()->role->role_name, ['Personal', 'Agent', 'Company'])): ?>
+        <?php if(in_array(auth()->user()->role->role_name, ['Personal', 'Agent', 'Company', 'Admin'])): ?>
         <li>
             <a href="<?php echo e(url('Dashboard/HistoryControllers')); ?>"><span class="title"><?php echo e(__('Histories')); ?></span>
             <span class=""></span></a>

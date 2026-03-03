@@ -52,45 +52,47 @@
     </div>
   </div>
 
-  <div class="container-fluid container-fixed-lg bg-white">
+  <div class="container-fluid bg-white px-4 pb-4">
     <div class="card card-transparent">
-      <div class="card-header d-flex justify-content-between">
-        <div class="card-title"><?php echo e(__('Table Category')); ?></div>
-        <div class="col-xs-12">
+      <div class="card-header d-flex flex-wrap align-items-center justify-content-between gap-2 py-3">
+        <h5 class="card-title mb-0"><?php echo e(__('Table Category')); ?></h5>
+        <div class="search-category-wrap" style="min-width: 220px; max-width: 320px;">
           <input type="text" id="search-table" class="form-control" placeholder="<?php echo e(__('Search Category')); ?>">
         </div>
       </div>
-      <div class="card-body">
-        <table class="table table-hover table-responsive" id="tableWithSearch">
-          <thead>
-            <tr>
-              <th><?php echo e(__('Category Name')); ?></th>
-              <th class="text-center"><?php echo e(__('Action')); ?></th>
-            </tr>
-          </thead>
-          <tbody>
-            <?php $__currentLoopData = $CategoryControllers; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $Category): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
-            <tr>
-              <td class="v-align-middle semi-bold"><?php echo e(Str::limit($Category->category_name, 50)); ?></td>
-              <td class="v-align-middle text-center">
-                <div class="d-flex justify-content-center">
-                  <a href="<?php echo e(route('CategoryControllers.edit', $Category->slug)); ?>" class="btn btn-complete btn-cons btn-animated from-left fa fa-edit mx-2">
-                    <span><?php echo e(__('Edit')); ?></span>
-                  </a>
-                  <form action="<?php echo e(route('CategoryControllers.destroy', $Category->category_id)); ?>" method="POST" class="d-inline mx-2">
-                    <?php echo csrf_field(); ?>
-                    <?php echo method_field('DELETE'); ?>
-                    <button type="submit" class="btn btn-danger btn-cons btn-animated from-top fa fa-remove" onclick="return confirm('<?php echo e(__('Are you sure you want to delete this item?')); ?>');">
-                      <span><?php echo e(__('Delete')); ?></span>
-                    </button>
-                  </form>
-                </div>
-              </td>
-            </tr>
-            <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
-          </tbody>
-        </table>
-        <div class="float-right">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-hover mb-0 w-100" id="tableWithSearch" style="table-layout: auto; width: 100%;">
+            <thead>
+              <tr>
+                <th><?php echo e(__('Category Name')); ?></th>
+                <th class="text-center" style="width: 1%; white-space: nowrap;"><?php echo e(__('Action')); ?></th>
+              </tr>
+            </thead>
+            <tbody>
+              <?php $__currentLoopData = $CategoryControllers; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $Category): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+              <tr>
+                <td class="v-align-middle semi-bold"><?php echo e(Str::limit($Category->category_name, 50)); ?></td>
+                <td class="v-align-middle text-center">
+                  <div class="d-flex justify-content-center flex-nowrap align-items-center gap-2">
+                    <a href="<?php echo e(route('CategoryControllers.edit', $Category->slug)); ?>" class="btn btn-complete btn-cons btn-animated from-left fa fa-edit">
+                      <span><?php echo e(__('Edit')); ?></span>
+                    </a>
+                    <form action="<?php echo e(route('CategoryControllers.destroy', $Category->category_id)); ?>" method="POST" class="d-inline">
+                      <?php echo csrf_field(); ?>
+                      <?php echo method_field('DELETE'); ?>
+                      <button type="submit" class="btn btn-danger btn-cons btn-animated from-top fa fa-remove" onclick="return confirm('<?php echo e(__('Are you sure you want to delete this item?')); ?>');">
+                        <span><?php echo e(__('Delete')); ?></span>
+                      </button>
+                    </form>
+                  </div>
+                </td>
+              </tr>
+              <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+            </tbody>
+          </table>
+        </div>
+        <div class="d-flex justify-content-end py-3 px-3">
           <?php echo e($CategoryControllers->links()); ?>
 
         </div>

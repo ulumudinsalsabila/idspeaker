@@ -94,6 +94,21 @@
             <span class=""></span></a>
             <span class="bg-complete icon-thumbnail"><i class="far fa-calendar-alt"></i></span>
         </li>
+        <li>
+            <a href="javascript:;"><span class="title">{{ __('Options') }}</span>
+            <span class="arrow"></span></a>
+            <span class="bg-complete icon-thumbnail"><i class="fas fa-cog"></i></span>
+            <ul class="sub-menu">
+                <li>
+                    <a href="{{ url('Dashboard/Settings') }}">{{ __('Site Options') }}</a>
+                    <span class="icon-thumbnail"><i class="fas fa-list"></i></span>
+                </li>
+                <li>
+                    <a href="{{ url('Dashboard/Settings/create') }}">{{ __('Add Option') }}</a>
+                    <span class="icon-thumbnail"><i class="fas fa-plus"></i></span>
+                </li>
+            </ul>
+        </li>
         @endif
 
         {{-- Menu Speaker: Untuk Admin, Agent dan Company --}}
