@@ -1,0 +1,1101 @@
+/* Container Styling */
+.search-speaker-section,
+.update-reservation-section {
+    background-color: #f9f9f9;
+    padding: 50px 0;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.c-2panel {
+    display: flex;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+}
+
+/* Menu Styling */
+.menu {
+    flex: 0 0 220px;
+    background-color: #fcfcfc;
+    padding: 30px 0;
+    border-right: 1px solid #e0e0e0;
+}
+
+.menu ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.menu li {
+    margin-bottom: 15px;
+}
+
+.menu a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 600;
+    font-size: 12.5pt;
+    display: block;
+    padding: 12px 20px;
+    border-radius: 4px;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.menu li.active a {
+    background-color: #fc5758;
+    color: #fff;
+}
+
+.menu a:hover {
+    background-color: #f0f0f0;
+}
+
+/* Content Styling */
+.content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 50px;
+    width: 100%;
+}
+
+.profile-picture {
+    position: relative;
+    width: 130px; /* Adjust size as needed */
+    height: 130px;
+    overflow: hidden;
+    border: 3px solid #fc5758;
+    border-radius: 100%;
+}
+
+.profile-picture img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.edit-photo-overlay {
+    position: absolute;
+    font-size: 11pt;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s;
+    cursor: pointer;
+    border-radius: 100%;
+}
+
+.profile-picture:hover .edit-photo-overlay {
+    opacity: 1;
+}
+
+.profile-info {
+    text-align: center;
+    max-width: 600px;
+}
+
+.profile-info h2 {
+    font-size: 26px;
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.profile-info p {
+    color: #666;
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+.profile-details {
+    margin: 20px 0;
+}
+
+.profile-details table {
+    font-size: 11.5pt;
+    color: #333;
+}
+
+.profile-details table tr td:nth-child(2) {
+    padding: 0.5em 2em;
+}
+
+.profile-details strong {
+    font-weight: bold;
+    color: #333;
+}
+
+/* Button Styling */
+.col-button-edit {
+    padding-top: 1.5em;
+}
+
+.edit-profile-button {
+    background-color: #fff;
+    color: #fc5758;
+    border: 1px solid #fc5758;
+    padding: 8px 20px;
+    font-size: 14px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s;
+    width: 100%;
+}
+
+.edit-profile-button:hover {
+    background-color: #fc5758;
+    color: #fff;
+}
+
+.link-update-password {
+    /* display: none; */
+}
+
+#update-password-link:hover,
+#update-password-link:focus {
+    color: #fc5758;
+    vertical-align: middle;
+}
+
+@media (min-width: 768px) {
+    .c-2panel {
+        flex-direction: row;
+    }
+
+    .menu {
+        flex: 0 0 220px;
+        padding: 30px 0;
+        border-right: 1px solid #e0e0e0;
+    }
+
+    .content {
+        padding: 50px;
+    }
+
+    .profile-picture {
+        width: 130px;
+        height: 130px;
+    }
+
+    .profile-details table {
+        font-size: 14px;
+    }
+
+    .edit-profile-button {
+        font-size: 16px;
+        padding: 8px 20px;
+    }
+}
+
+@media (max-width: 767px) {
+    /* Stack Menu and Content */
+    .c-2panel {
+        flex-direction: column;
+    }
+
+    .menu {
+        width: 100%;
+        flex: 0 0 80px;
+        padding: 20px 0;
+        border-bottom: 1px solid #e0e0e0;
+        border-right: none;
+    }
+    
+    .menu ul {
+        display: flex;
+        justify-content: space-around;
+    }
+    
+    .menu li {
+        margin-bottom: 0;
+    }
+    
+    .menu a {
+        padding: 10px;
+        font-size: 14px;
+    }    
+
+    /* Profile Picture */
+    .profile-picture {
+        width: 100px;
+        height: 100px;
+    }
+
+    /* Adjust Profile Details */
+    .profile-details table {
+        font-size: 12px;
+    }
+
+    /* Adjust Button */
+    .edit-profile-button {
+        font-size: 14px;
+        padding: 10px;
+    }
+}
+
+@media only screen and (max-width: 820px) {
+    .timeline {
+        width: 100% !important;
+        display: grid !important;
+        grid-template-columns: 23.5% 10px 1fr !important;
+    }
+
+    .text-sd {
+        text-align: center;
+        padding: 0 !important;
+    }
+
+    .header-info {
+        display: flex ;
+        flex-direction: column !important;
+    }
+
+    .header-info-detail {
+        margin-left: 0 !important;
+    }
+
+    .preview-poster-container {
+        position: relative;
+        width: 100% !important;
+        height: 40vh !important;
+    }
+
+    .total-price {
+        text-align: right;
+        margin-bottom: 2em !important;
+    }
+
+    .summary-box {
+        width: 49% !important;
+        padding: 1.4em !important;
+        margin-bottom: 2% !important;
+    }
+    
+    .reservation-filter .select2-container {
+        width: 45% !important;
+    }
+
+    .reservation-item {
+        flex-flow: column !important;
+    }
+
+    .preview-container-poster {
+        width: 100% !important;
+        height: 40vh !important;
+    }
+
+    .reservation-info {
+        margin-top: 1em !important;
+        width: 100% !important;
+    }
+
+    .btn-detail, .btn-edit {
+        margin-top: 1em !important;
+        font-size: 10pt !important;
+    }
+
+    .reservation-info {
+        margin-bottom: 1em !important;
+    }
+
+    .reservation-actions div {
+        align-self: flex-start !important;
+        margin-bottom: 1em !important;
+    }
+    
+    .reservation-filter input {
+        overflow: hidden; 
+        text-overflow: ellipsis;
+        white-space: nowrap; 
+    }
+
+    .reservation-filter input::placeholder {
+        max-width: 9em;
+        text-overflow: ellipsis; 
+        white-space: nowrap; 
+        overflow: hidden; 
+    }
+
+    .reservation-filter .filter-tanggal {
+        margin-top: 2% !important;
+    }
+
+    .status-filters button.reset-filter {
+        margin-top: 2% !important;
+    }
+
+    .status-filters {
+        flex-flow: wrap !important;
+    }
+}
+
+.reservation-actions div {
+    align-self: flex-end;
+}
+
+.preview-container-poster {
+    position: relative; 
+    width: 130px; 
+    height: 180px;
+    border-radius: 5px;
+}
+
+.preview-container-poster img {
+    border-radius: 5px;
+}
+
+/** My Reservation Section */
+.my-reservation-content{
+    padding: 3em;
+    width: 100%;
+}
+
+.my-reservation {
+    font-family: Arial, sans-serif;
+}
+
+.reservation-summary {
+    display: flex;
+    flex-flow: wrap;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.summary-box {
+    width: 24%;
+    padding: 1.4em;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    background-color: #f9f9f9;
+    position: relative;
+    overflow: hidden; /* Ensures background stays within the box */
+}
+
+.summary-box::after {
+    content: "";
+    position: absolute;
+    top: 73%;
+    right: 7px;
+    transform: translateY(-50%);
+    width: 45px; /* Size of the icon */
+    height: 45px;
+    background-size: contain; /* Make the icon fit */
+    background-repeat: no-repeat;
+    opacity: 0.2; /* Faint background effect */
+}
+
+.simple-onprogress::after {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3C!--!Font Awesome Free 6.6.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.--%3E%3Cpath fill='%232c84d1' d='M448 160l-128 0 0-32 128 0 0 32zM48 64C21.5 64 0 85.5 0 112l0 64c0 26.5 21.5 48 48 48l416 0c26.5 0 48-21.5 48-48l0-64c0-26.5-21.5-48-48-48L48 64zM448 352l0 32-256 0 0-32 256 0zM48 288c-26.5 0-48 21.5-48 48l0 64c0 26.5 21.5 48 48 48l416 0c26.5 0 48-21.5 48-48l0-64c0-26.5-21.5-48-48-48L48 288z'/%3E%3C/svg%3E");
+}
+
+.simple-done::after {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3C!--!Font Awesome Free 6.6.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.--%3E%3Cpath fill='%2324b156' d='M256 48a208 208 0 1 1 0 416 208 208 0 1 1 0-416zm0 464A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM369 209c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0l-111 111-47-47c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l64 64c9.4 9.4 24.6 9.4 33.9 0L369 209z'/%3E%3C/svg%3E");
+    top: 70%;
+}
+
+.simple-cancelled::after {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3C!--!Font Awesome Free 6.6.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.--%3E%3Cpath fill='%23d53535' d='M256 48a208 208 0 1 1 0 416 208 208 0 1 1 0-416zm0 464A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM175 175c-9.4 9.4-9.4 24.6 0 33.9l47 47-47 47c-9.4 9.4-9.4 24.6 0 33.9s24.6 9.4 33.9 0l47-47 47 47c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-47-47 47-47c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0l-47 47-47-47c-9.4-9.4-24.6-9.4-33.9 0z'/%3E%3C/svg%3E");
+    top: 70%;
+}
+
+.simple-invest::after {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 576 512'%3E%3C!--!Font Awesome Free 6.6.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.--%3E%3Cpath fill='%23ca9a47' d='M312 24l0 10.5c6.4 1.2 12.6 2.7 18.2 4.2c12.8 3.4 20.4 16.6 17 29.4s-16.6 20.4-29.4 17c-10.9-2.9-21.1-4.9-30.2-5c-7.3-.1-14.7 1.7-19.4 4.4c-2.1 1.3-3.1 2.4-3.5 3c-.3 .5-.7 1.2-.7 2.8c0 .3 0 .5 0 .6c.2 .2 .9 1.2 3.3 2.6c5.8 3.5 14.4 6.2 27.4 10.1l.9 .3s0 0 0 0c11.1 3.3 25.9 7.8 37.9 15.3c13.7 8.6 26.1 22.9 26.4 44.9c.3 22.5-11.4 38.9-26.7 48.5c-6.7 4.1-13.9 7-21.3 8.8l0 10.6c0 13.3-10.7 24-24 24s-24-10.7-24-24l0-11.4c-9.5-2.3-18.2-5.3-25.6-7.8c-2.1-.7-4.1-1.4-6-2c-12.6-4.2-19.4-17.8-15.2-30.4s17.8-19.4 30.4-15.2c2.6 .9 5 1.7 7.3 2.5c13.6 4.6 23.4 7.9 33.9 8.3c8 .3 15.1-1.6 19.2-4.1c1.9-1.2 2.8-2.2 3.2-2.9c.4-.6 .9-1.8 .8-4.1l0-.2c0-1 0-2.1-4-4.6c-5.7-3.6-14.3-6.4-27.1-10.3l-1.9-.6c-10.8-3.2-25-7.5-36.4-14.4c-13.5-8.1-26.5-22-26.6-44.1c-.1-22.9 12.9-38.6 27.7-47.4c6.4-3.8 13.3-6.4 20.2-8.2L264 24c0-13.3 10.7-24 24-24s24 10.7 24 24zM568.2 336.3c13.1 17.8 9.3 42.8-8.5 55.9L433.1 485.5c-23.4 17.2-51.6 26.5-80.7 26.5L192 512 32 512c-17.7 0-32-14.3-32-32l0-64c0-17.7 14.3-32 32-32l36.8 0 44.9-36c22.7-18.2 50.9-28 80-28l78.3 0 16 0 64 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-64 0-16 0c-8.8 0-16 7.2-16 16s7.2 16 16 16l120.6 0 119.7-88.2c17.8-13.1 42.8-9.3 55.9 8.5zM193.6 384c0 0 0 0 0 0l-.9 0c.3 0 .6 0 .9 0z'/%3E%3C/svg%3E");
+}
+
+.summary-box p {
+    font-size: 10.5pt;
+    font-weight: bold;
+    color: #777;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.summary-box h2 {
+    font-size: 16pt;
+    font-weight: bold;
+    margin: 0.2em 0 0.3em 0;
+}
+
+.white-box {
+    background-color: #fff;
+}
+
+.simple-onprogress {
+    border-bottom: 5px solid #2c84d1;
+}
+
+.simple-done {
+    border-bottom: 5px solid #24b156;
+}
+
+.simple-cancelled {
+    border-bottom: 5px solid #d53535;
+}
+
+.simple-invest {
+    border-bottom: 5px solid #ca9a47;
+}
+
+.white-box p {
+    font-weight: 500;
+    color: #555;
+}
+
+.summary-icon-simple {
+    font-size: 20pt;
+}
+
+.summary-icon-simple.fa-tasks {
+    color: #2c84d1;
+}
+
+.summary-icon-simple.fa-check {
+    color: #24b156;
+}
+
+.summary-icon-simple.fa-times {
+    color: #d53535;
+}
+
+.summary-icon-simple.fa-money {
+    color: #ca9a47;
+}
+
+.title-my-reservation {
+    font-size: 14pt;
+    font-weight: bold;
+    margin-top: 2em;
+    margin-bottom: 0.5em;
+    color: #333;
+}
+
+.reservation-filter {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.reservation-filter .filter-keywords {
+    padding: 5px;
+    border: 1px solid #ddd;
+    /* width: 35%; */
+}
+
+.reservation-filter .filter-event-category {
+    border: 1px solid #ddd;
+}
+
+.reservation-filter .select2-container {
+    width: 20%;
+}
+
+.reservation-filter .filter-tanggal {
+    padding: 5px;
+    border: 1px solid #ddd;
+    /* width: 25%; */
+}
+
+.filter-keywords {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3C!--!Font Awesome Free 6.6.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.--%3E%3Cpath fill='%23c4c4c4' d='M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352a144 144 0 1 0 0-288 144 144 0 1 0 0 288z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    background-size: 1.4em; 
+    height: 3em;
+}
+
+.datepicker,
+.daterangepicker {
+    height: 3em;
+}
+
+.status-filters button:not(.reset-filter) {
+    padding: 8px 12px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    background-color: white;
+    cursor: pointer;
+}
+
+.status-filters button:not(.reset-filter).active,
+.status-filters button:not(.reset-filter):focus {
+    background-color: #fc5758;
+    border: 1px solid #fc5758;
+    color: #fff;
+}
+
+.status-filters button.reset-filter {
+    padding: 10px 0px 0px 0px;
+    color: #333;
+    background-color: #fff;
+    border: none;
+    border-bottom: 1px solid #333;
+    cursor: pointer;
+}
+
+.status-filters button.reset-filter:hover,
+.status-filters button.reset-filter:focus {
+    background-color: #fff;
+    border: none;
+    color: #fc5758;
+    border-bottom: 1px solid #fc5758;
+}
+
+.reservation-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    margin-bottom: 1em;
+    border-bottom: 3px solid #ddd;
+}
+
+.reservation-info {
+    width: 45%;
+}
+
+.reservation-info h3 {
+    font-size: 18px;
+    margin: 0 0 10px;
+}
+
+.reservation-info p {
+    font-size: 14px;
+    color: #555;
+    margin: 3px 0;
+}
+
+.reservation-info table {
+    color: #333;
+    font-size: 11pt;
+}
+
+.reservation-info table tr th {
+    color: #555;
+    font-weight: 300;
+    padding-right: 1em;
+    vertical-align: top;
+}
+
+.reservation-info table tr td {
+    padding-top: 0.4em;
+    padding-bottom: 0.4em;
+    vertical-align: top;
+}
+
+.reservation-info .title {
+    color: #333;
+    font-weight: bold;
+    font-size: 13.5pt;
+    padding-bottom: 0.5em;
+}
+
+.total-text {
+    font-size: 11pt;
+    color: #555;
+}
+
+.reservation-actions h4{
+    font-size: 13pt;
+    font-weight: bold;
+}
+
+.status {
+    padding: 5px 10px;
+    border-radius: 5px;
+    color: white;
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.status.gray {    
+    background-color: #e7e7e7;
+    color: #5c5c5c;
+}
+
+.status.orange {
+    background-color: #FFF0B3;
+    color: #FA591D;
+}
+
+.status.green {
+    background-color: #D6FFDE;
+    color: #03AC4F;
+}
+
+.status.red {
+    background-color: #ffdada;
+    color: #ed2424;
+}
+
+.details-btn,
+.edit-btn {
+    display: inline-block;
+    margin-top: 10px;
+    font-size: 14px;
+    color: #e60023;
+    text-decoration: none;
+    border: 1px solid #e60023;
+    padding: 5px 10px;
+    border-radius: 5px;
+}
+
+.edit-btn {
+    color: #333;
+    border: 1px solid #333;
+}
+
+.pagination {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.pagination a {
+    margin: 0 5px;
+    color: #888;
+    text-decoration: none;
+}
+
+.drp-calendar {
+    background-color: #fff;
+}
+
+.drp-calendar.left {
+    border-left: 1px solid #ddd;
+}
+
+.drp-calendar.right {
+    border-right: 1px solid #ddd;
+}
+
+.drp-buttons {
+    background-color: #fff;
+    border-right: 1px solid #ddd;
+    border-left: 1px solid #ddd;
+    border-bottom: 1px solid #ddd;
+    border-radius: 0px 0px 5px 5px;
+}
+
+.daterangepicker td.disabled, .daterangepicker option.disabled {
+    text-decoration: none;
+    cursor: default;
+}
+
+.select2-container .select2-selection--single {
+    height: 3em !important;
+    padding-top: 4px !important;
+}
+
+.select2-container--default .select2-selection--single, 
+.select2-container--default .select2-selection--multiple {
+    border: 1px solid #ddd !important;
+    padding-left: 7px !important;
+    padding-right: 5px !important;
+    border-radius: 5px !important;
+}
+
+.select2-container--default .select2-selection--single .select2-selection__rendered {
+    color: #000;
+}
+
+/** RESERVATION DETAIL */
+.back-link {
+    margin-bottom: 20px;
+}
+
+.back-link a,
+.back-link a:hover,
+.back-link a:focus {
+    font-size: 11.5pt;
+    color: #fc5758;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.event-title {
+    font-size: 16pt;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 0.7em;
+}
+
+.reservation-header table {
+    font-size: 11pt;
+    color: #333;
+    margin-bottom: 1em;
+}
+
+.reservation-header table tr th {
+    font-weight: 500;
+    padding-right: 2em;
+    padding-bottom: 0.7em;
+    color: #555;
+}
+
+.reservation-header table tr th,
+.reservation-header table tr td {
+    vertical-align: baseline;
+}
+
+.total-price h4 {
+    font-size: 14.5pt;
+    font-weight: bold;
+    color: #333;
+}
+
+.description h2,
+.schedule h2 {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.description p {
+    font-size: 11pt;
+    color: #333;
+    text-align: justify;
+    margin-bottom: 1.7em;
+}
+
+.schedule-session {
+    margin-bottom: 15px;
+    padding-left: 20px;
+    border-left: 3px solid #dc3545;
+}
+
+.schedule-session h3 {
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.schedule-session p {
+    margin: 5px 0;
+}
+
+.actions {
+    display: flex;
+    flex-direction: row-reverse;
+    gap: 10px;
+    margin-top: 1.5em;
+}
+
+.actions .btn {
+    font-size: 14px;
+    padding: 8px 15px;
+    border-radius: 5px;
+}
+
+/** Schedule Timeline Section */
+.timeline {
+    width: 80%;
+    display: grid;
+    grid-template-columns: 10.5% 10px 1fr;
+}
+
+.timeline p {
+    font-size: 11pt;
+    padding-bottom: 0;
+    line-height: 1.75;
+    margin-bottom: 0;
+}
+
+.timeline i {
+    width: 15px;
+}
+
+.timeline-session {
+    text-align: left;
+    margin-right: 2em;
+}
+
+.timeline-content {
+    transition: 0.4s ease;
+    overflow-wrap: break-word !important;
+    margin: 1rem;
+    margin-bottom: 20px;
+}
+
+.timeline-component {
+    margin: -3px 20px 20px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.detail-event,
+.speaker {
+    flex: 1;
+    margin-right: 20px;
+}
+
+.timeline h5 {
+    font-size: 12pt;
+    font-weight: bold;
+    color: #333;
+}
+
+.timeline-middle {
+    position: relative;
+    background-image: linear-gradient(45deg, #fc5758, #fc5758, #fc5758);
+    /* background-image: linear-gradient(45deg, #F27121, #E94057, #8A2387); */
+    width: 3px;
+}
+
+.last {
+    background-image: none;
+}
+
+.main-middle {
+    opacity: 0;
+}
+
+.timeline-circle {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background-image: linear-gradient(45deg, #fc5758, #fc5758, #fc5758);
+    /* background-image: linear-gradient(45deg, #F27121, #E94057, #8A2387); */
+    -webkit-transform: translateX(-50%);
+    transform: translateX(-50%);
+}
+
+/** UPDATE RESERVATION **/
+.update-reservation-section form {
+    display: flex;
+    flex-direction: column;
+    font-size: 11pt;
+}
+
+.update-reservation-section .form-group label {
+    display: inline-block;
+    margin-bottom: 5px;
+    text-align: left;
+}
+
+.update-reservation-section .form-group input,
+.update-reservation-section .form-group textarea,
+.update-reservation-section .form-group select {
+    width: 100%;
+    padding: 8px;
+    box-sizing: border-box;
+}
+
+.update-reservation-section .schedule-section {
+    margin-top: 20px;
+    border: 1px solid #ccc;
+    padding: 20px;
+}
+
+.update-reservation-section .schedule {
+    margin: 3.5% 0% 1% 0%;
+}
+
+.update-reservation-section .schedule-title {
+    padding-left: 0px;
+    padding-right: 0px;
+}
+
+.update-reservation-section .speakers-list {
+    margin-top: 15px;
+}
+
+.update-reservation-section .speakers-list .speaker-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px;
+    border-bottom: 1px solid #ccc;
+}
+
+.update-reservation-section #date {
+    float: left;
+    margin-right: 20px;
+}
+
+.update-reservation-section #time {
+    float: left;
+}
+
+.update-reservation-section #title-page {
+    font-weight: bold;
+    margin-bottom: 15px;
+    color: #43434c;
+}
+
+.update-reservation-section input,
+select,
+textarea#description {
+    border: 1px solid #9d9d9d;
+    border-radius: 7px;
+    padding: 8px 15px !important;
+}
+
+/* custom css select2 */
+.update-reservation-section .select2-container--default .select2-selection--single,
+.update-reservation-section .select2-container--default .select2-selection--multiple {
+    border: 1px solid #9d9d9d !important;
+    border-radius: 7px !important;
+    padding-left: 10px !important;
+    text-align: left !important;
+}
+
+.update-reservation-section .select2-container .select2-selection--single {
+    height: 40px !important;
+    padding-top: 5px !important;
+}
+
+.update-reservation-section .select2-container .select2-search--inline .select2-search__field {
+    margin-bottom: 5px !important;
+    height: 20px !important;
+}
+
+.update-reservation-section .select2-container--default .select2-selection--single .select2-selection__arrow {
+    height: 35px !important;
+    width: 35px !important;
+    top: 3px !important;
+}
+
+.update-reservation-section .select2-container--default .select2-selection--single .select2-selection__clear {
+    display: none;
+}
+
+.topic-badge-select2 {
+    display: inline-block;
+    font-size: 11px;
+    color: #171822;
+    padding: 2px 10px;
+    text-align: center;
+    line-height: 1.5;
+    background: #ebebeb;
+    border-radius: 25px;
+    margin-top: 3px;
+    margin-bottom: 5px;
+}
+
+.btn-group-toggle .btn-default {
+    border: 1px solid #9D9D9D;
+}
+
+.btn-toggle .btn-default,
+.btn-toggle .btn-primary {
+    border: 1px solid #9D9D9D;
+}
+
+.required-symbol::after {
+    content: "*";
+    color: red;
+    font-weight: bold;
+    margin-left: 2px;
+}
+
+.table-speaker a,
+.link {
+    color: #f76363;
+}
+
+.link {
+    font-size: 12pt;
+}
+
+.table-speaker {
+    font-size: 10pt;
+}
+
+.table-speaker tbody tr td {
+    vertical-align: middle;
+}
+
+.table-speaker a:hover,
+.link:hover {
+    color: #f76363;
+    text-decoration: underline;
+}
+
+.clear-speaker {
+    cursor: pointer;
+}
+
+.col-time {
+    width: 8em;
+}
+
+.col-date {
+    flex: 0 0 19%;
+    max-width: 19%;
+}
+
+.update-form .datepicker {
+    height: 2.8em;
+}
+
+input[type=radio] {
+    border: 1px solid #9d9d9d;
+}
+
+.preview-poster-container {
+    position: relative; 
+    width: 200px; 
+    height: 300px;
+}
+
+.preview-container {
+    text-align: center;
+}
+
+.preview-image {
+    max-width: 100%;
+    max-height: 300px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 10px;
+    background-color: #f8f8f8;
+}
+
+.btn-upload {
+    font-size: 9pt;
+    padding-left: 1.5em;
+    padding-right: 1.5em;    
+}
+
+.file-upload {
+    position: relative;
+    display: inline-block;
+}
+
+.form-group textarea {
+    border: 1px solid #9d9d9d;
+    border-radius: 7px;
+    padding: 8px 15px !important;
+}
+
+.text-sd {
+    padding: 0 0 1em 0;
+    text-align: center;
+}
+
+.header-info {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+}
+
+.header-info-detail {
+    margin-left: 1.5rem;
+}

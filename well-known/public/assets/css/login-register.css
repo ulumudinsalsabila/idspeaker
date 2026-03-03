@@ -1,0 +1,116 @@
+h5 {
+    color: #363636;
+}
+
+.role-selected {
+    border: none;
+    border-radius: 5px;
+}
+
+.welcome-logo {
+    display: flex;
+}
+
+/* Mobile */
+@media only screen and (max-width: 760px) {
+    .welcome-logo {
+        display: none;
+    }
+}
+
+.title-left {
+    color: #fff;
+    margin-bottom: 0.3em;
+}
+
+.tab-menu ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+}
+
+.tab-menu ul li a {
+    text-decoration: none;
+    padding-top: 15px;
+    margin-right: 2.5em;
+    font-size: 16px;
+    font-weight: bold;
+    color: #505050;
+    position: relative;
+    display: inline-block;
+    transition: color 0.3s ease;
+}
+
+.tab-menu ul li a.active,
+.tab-menu ul li a:hover {
+    color: #E74C3C;
+}
+
+.tab-menu ul li a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -10px;
+    margin: auto;
+    width: 100%;
+    height: 3px;
+    border-radius: 50px;
+    background-color: transparent;
+    transition: background-color 0.3s ease;
+}
+
+.tab-menu ul li a.active::after {
+    background-color: #E74C3C;
+}
+
+.tab-menu ul li:last-child {
+    align-content: center;
+    margin-left: auto;
+    /* Push the button to the right */
+}
+
+/* Tab Content */
+.tab-content .tab-pane {
+    display: none;
+}
+
+.tab-content .tab-pane.active {
+    display: block;
+}
+
+.invalid-feedback {
+    text-transform: capitalize;
+}
+
+#user-login,
+#user-reservation,
+.font-11 {
+    font-size: 11pt;
+}
+
+.checkbox-remember {
+    vertical-align: middle;
+}
+
+.label-remember {
+    font-size: 11pt;
+    vertical-align: middle;
+    margin-bottom: 0;
+}
+
+.login-remember {
+    display: inline;
+}
+
+.login-remember a {
+    float: right;
+    font-size: 11pt;
+}
+
+.login-remember a:hover,
+.login-remember a:focus,
+.link-register a:hover,
+.link-register a:focus {
+    color: #007bff;
+}
