@@ -1,17 +1,16 @@
 <?php $__env->startSection('content'); ?>
 <!-- Hero Section Begin -->
 <section class="hero-section set-bg hero-home"
-	data-setbg="https://html.themegenix.com/evente/assets/img/hero/hero-3/slider-2.jpg">
+	data-setbg="<?php echo e(option('HeroImage', 'https://html.themegenix.com/evente/assets/img/hero/hero-3/slider-2.jpg')); ?>">
 	<div class="container header-trigger">
-		<div class="row">
-			<div class="col-lg-10 d-flex align-items-center">
+		<div class="row align-items-center">
+			<div class="col-10">
 				<div class="hero-text" data-aos="fade-up" data-aos-delay="400" data-aos-duration="2000">
 					<h2 class="hero-title"><?php echo e(__('main.Website_Caption')); ?></h2>
 					<p class="hero-subtitle"><?php echo e(__('main.Lifeguru_Welcome')); ?></p>
-					<a href="https://wa.me/+62895411149046" class="primary-btn hero-cta" target="_blank"><?php echo e(__('main.Contact_WA')); ?></a>
+					<a href="<?php echo e(option('WhatsApp', 'https://wa.me/62895411149046')); ?>" class="primary-btn hero-cta" target="_blank"><?php echo e(__('main.Contact_WA')); ?></a>
 				</div>
 			</div>
-			<div class="col-lg-4"></div>
 		</div>
 	</div>
 </section>
@@ -19,29 +18,38 @@
 
 <!-- Search Section -->
 <section class="search-section">
-	<div class="container">
+	<div class="container-fluid px-3 px-md-4">
 		<div class="row">
-			<div class="search-section-container">
-				<div class="col-sm-4">
-					<div>
-						<h3 class="text-center"><?php echo e(__('main.Home_Quote')); ?></h3>
-					</div>
-				</div>
-
-				<div class="col-sm-8">
-					<form action="<?php echo e(route('speakers.search')); ?>" method="POST" class="margin-8px">
+			<div class="col-12">
+				<h2 class="home-search-section-title"><?php echo e(__('main.Search_Section_Title')); ?></h2>
+				<p class="home-search-section-subtitle"><?php echo e(__('main.Search_Section_Subtitle')); ?></p>
+				<div class="home-search-box">
+					<form action="<?php echo e(route('speakers.search')); ?>" method="POST" id="home-search-form">
 						<?php echo csrf_field(); ?>
-						<div class="form-group row search-box">
-							<div class="col-sm-12 col-md-9">
-								<input class="home-search home-search-input" type="text" id="keyword" name="keyword" placeholder="<?php echo e(__('main.Start_Search')); ?>">
-							</div>
-							<div class="col-sm-2 col-md-2 container-btn-search" >
-								<button type="submit" class="primary-btn search-font primary-btn-new" ><?php echo e(__('main.Search')); ?></button>
+						<div class="home-search-input-wrap">
+							<span class="home-search-icon" aria-hidden="true"><i class="fa fa-search"></i></span>
+							<input type="text" id="keyword" name="keyword" class="home-search-input" placeholder="<?php echo e(__('main.Search_Placeholder_Home')); ?>" autocomplete="off">
+						</div>
+						<button type="submit" class="home-search-btn">
+							<i class="fa fa-search"></i>
+							<span><?php echo e(__('main.Find_Speakers_Now')); ?></span>
+						</button>
+						<div class="home-search-trending">
+							<span class="home-search-trending-label"><i class="fa fa-fire"></i> <?php echo e(__('main.Trending_Label')); ?></span>
+							<div class="home-search-trending-tags">
+								<?php
+									$searchTrendingTags = $trendingTopics->pluck('topic_name')->take(5)->toArray();
+									if (empty($searchTrendingTags)) {
+										$searchTrendingTags = ['AI & Technology', 'Leadership', 'Digital Marketing', 'Startup'];
+									}
+								?>
+								<?php $__currentLoopData = $searchTrendingTags; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $tag): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+								<button type="button" class="home-search-trending-tag" data-keyword="<?php echo e($tag); ?>"><?php echo e($tag); ?></button>
+								<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
 							</div>
 						</div>
 					</form>
 				</div>
-
 			</div>
 		</div>
 	</div>
@@ -56,7 +64,7 @@
 		<div class="row">
 			<div class="col-lg-6">
 				<div class="ha-pic">
-					<img src="<?php echo e(asset('assets/images/h-about.jpg')); ?>" alt>
+					<img src="<?php echo e(asset(option('AboutImage', 'assets/images/h-about.jpg'))); ?>" alt>
 				</div>
 			</div>
 			<div class="col-lg-6">
@@ -123,7 +131,8 @@
 														src="<?php echo e($data['event_poster'] ? asset('assets/images/event-poster/' . $data['event_poster']) : ''); ?>"
 														alt="Preview Poster">
 													<div class="placeholder-text <?php echo e($data['event_poster'] ? 'has-poster' : ''); ?>">
-														Belum ada poster acara
+														<?php echo e(__('main.No_Event_Poster')); ?>
+
 													</div>
 												</div>
 											</div>

@@ -53,7 +53,7 @@
     <?php echo $__env->yieldContent('css'); ?>
 </head>
 
-<body data-event-planner-url="<?php echo e(url('/event-planner')); ?>"
+<body class="<?php echo e((request()->is('/') || request()->is('id') || request()->is('en')) ? 'page-home' : ''); ?> <?php echo $__env->yieldContent('body_class'); ?>" data-event-planner-url="<?php echo e(url('/event-planner')); ?>"
 	data-logo-url="<?php echo e(asset('assets/images/logo.png')); ?>"
 	data-logo-white-url="<?php echo e(asset('assets/images/logo-white.png')); ?>"
 	data-select-placeholder="<?php echo e(__('main.Default_Select')); ?>">
@@ -64,7 +64,7 @@
 
 	<!-- Floating WhatsApp icon -->
 	 
-	<a href="https://wa.me/+62895411149046" class="whatsapp-float hidden" target="_blank" id="whatsappFloat" >
+	<a href="<?php echo e(option('WhatsApp', 'https://wa.me/62895411149046')); ?>" class="whatsapp-float hidden" target="_blank" id="whatsappFloat" rel="noopener">
 		<img src="<?php echo e(asset('assets/images/contact_whatsapp.png')); ?>" alt="WhatsApp" />
 		<span class="whatsapp-text"><?php echo e(__('main.Contact_WhatsApp')); ?></span>
 	</a>

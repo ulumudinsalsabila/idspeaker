@@ -219,4 +219,9 @@ return [
     'Start_Search' => 'Trouvez le Conférencier Idéal pour Votre Événement',
     'Search' => 'Chercher',
     'Search_Placeholder' => 'Entrez vos mots-clés de recherche',
+    'Search_Placeholder_Home' => 'Rechercher des conférenciers IA, Leadership, Marketing...',
+    'Find_Speakers_Now' => 'Trouver des conférenciers maintenant',
+    'Trending_Label' => 'Tendances :',
+    'Search_Section_Title' => 'Trouver un conférencier',
+    'Search_Section_Subtitle' => 'Trouvez le conférencier idéal pour votre événement par thème ou expertise.',
 ];

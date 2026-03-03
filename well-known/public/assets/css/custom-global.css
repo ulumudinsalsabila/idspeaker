@@ -220,7 +220,7 @@ li {
 
 .options-section {
     /* padding-top: 8em; */
-    background-color: #F4F6F8;
+    background-color: #ffffff;
 }
 
 .opt-box {
@@ -772,7 +772,7 @@ i.fa.fa-map-marker {
 
 /* Section Wrapper */
 .search-section {
-    background-color: #f4f6f8;
+    background-color: #ffffff;
     padding: 40px 0;
     /* lebih sempit kiri-kanannya */
     display: flex;

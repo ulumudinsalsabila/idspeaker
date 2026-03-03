@@ -9,4 +9,19 @@
             duration: 3000
         });
     }
+
+    // Home search: trending tag click sets keyword and submits form
+    var form = document.getElementById('home-search-form');
+    if (form) {
+        var input = form.querySelector('#keyword');
+        form.querySelectorAll('.home-search-trending-tag').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                var keyword = this.getAttribute('data-keyword');
+                if (keyword && input) {
+                    input.value = keyword;
+                    form.submit();
+                }
+            });
+        });
+    }
 })();

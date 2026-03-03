@@ -1,36 +1,27 @@
-document.querySelectorAll('.role-btn').forEach(button => {
-    button.addEventListener('click', function () {
-        // Hapus class role-selected dari semua tombol
-        document.querySelectorAll('.role-btn').forEach(btn => btn.classList.remove('role-selected'));
-
-        // Tambahkan class role-selected pada tombol yang diklik
-        this.classList.add('role-selected');
-
-        // Set role pada input tersembunyi
-        const role = this.dataset.role;
-        document.getElementById('role').value = role;
-
-        // Aktifkan tombol "Lanjut"
-        const submitButton = document.getElementById('submit-btn');
-        submitButton.disabled = false;
-        submitButton.style.opacity = 1;
-
-        // Ganti action form berdasarkan role yang dipilih
-        const form = document.getElementById('role-form');
-        form.action = `/register/${role}`;
+var roleForm = document.getElementById('role-form');
+if (roleForm) {
+    document.querySelectorAll('.role-btn').forEach(button => {
+        button.addEventListener('click', function () {
+            document.querySelectorAll('.role-btn').forEach(btn => btn.classList.remove('role-selected'));
+            this.classList.add('role-selected');
+            var role = this.dataset.role;
+            var roleInput = document.getElementById('role') || document.getElementById('role-speaker');
+            if (roleInput) roleInput.value = role;
+            var submitButton = document.getElementById('submit-btn');
+            if (submitButton) { submitButton.disabled = false; submitButton.style.opacity = 1; }
+            roleForm.action = '/register/' + role;
+        });
     });
-});
-
-// Disable tombol "Lanjut" ketika role belum dipilih
-document.getElementById('role-form').addEventListener('submit', function (e) {
-    const role = document.getElementById('role').value;
-    if (!role) {
-        e.preventDefault();
-    }
-});
+    roleForm.addEventListener('submit', function (e) {
+        var roleInput = document.getElementById('role') || document.getElementById('role-speaker');
+        var role = roleInput ? roleInput.value : '';
+        if (!role) e.preventDefault();
+    });
+}
 
 document.addEventListener('DOMContentLoaded', function () {
-    const form = document.getElementById('register-form');
+    var form = document.getElementById('register-form');
+    if (!form) return;
 
     form.addEventListener('submit', function (e) {
         e.preventDefault(); // Prevent default form submission

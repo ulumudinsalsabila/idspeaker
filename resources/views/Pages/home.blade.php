@@ -20,29 +20,38 @@
 
 <!-- Search Section -->
 <section class="search-section">
-	<div class="container">
+	<div class="container-fluid px-3 px-md-4">
 		<div class="row">
-			<div class="search-section-container">
-				<div class="col-sm-4">
-					<div>
-						<h3 class="text-center">{{ __('main.Home_Quote') }}</h3>
-					</div>
-				</div>
-
-				<div class="col-sm-8">
-					<form action="{{ route('speakers.search') }}" method="POST" class="margin-8px">
+			<div class="col-12">
+				<h2 class="home-search-section-title">{{ __('main.Search_Section_Title') }}</h2>
+				<p class="home-search-section-subtitle">{{ __('main.Search_Section_Subtitle') }}</p>
+				<div class="home-search-box">
+					<form action="{{ route('speakers.search') }}" method="POST" id="home-search-form">
 						@csrf
-						<div class="form-group row search-box">
-							<div class="col-sm-12 col-md-9">
-								<input class="home-search home-search-input" type="text" id="keyword" name="keyword" placeholder="{{ __('main.Start_Search') }}">
-							</div>
-							<div class="col-sm-2 col-md-2 container-btn-search" >
-								<button type="submit" class="primary-btn search-font primary-btn-new" >{{ __('main.Search') }}</button>
+						<div class="home-search-input-wrap">
+							<span class="home-search-icon" aria-hidden="true"><i class="fa fa-search"></i></span>
+							<input type="text" id="keyword" name="keyword" class="home-search-input" placeholder="{{ __('main.Search_Placeholder_Home') }}" autocomplete="off">
+						</div>
+						<button type="submit" class="home-search-btn">
+							<i class="fa fa-search"></i>
+							<span>{{ __('main.Find_Speakers_Now') }}</span>
+						</button>
+						<div class="home-search-trending">
+							<span class="home-search-trending-label"><i class="fa fa-fire"></i> {{ __('main.Trending_Label') }}</span>
+							<div class="home-search-trending-tags">
+								@php
+									$searchTrendingTags = $trendingTopics->pluck('topic_name')->take(5)->toArray();
+									if (empty($searchTrendingTags)) {
+										$searchTrendingTags = ['AI & Technology', 'Leadership', 'Digital Marketing', 'Startup'];
+									}
+								@endphp
+								@foreach($searchTrendingTags as $tag)
+								<button type="button" class="home-search-trending-tag" data-keyword="{{ $tag }}">{{ $tag }}</button>
+								@endforeach
 							</div>
 						</div>
 					</form>
 				</div>
-
 			</div>
 		</div>
 	</div>

@@ -609,7 +609,7 @@ ol {
 
 .team-member-section {
     overflow: hidden;
-    background-color: #f4f6f8;
+    background-color: #ffffff;
 }
 
 .member-item {
@@ -1150,7 +1150,7 @@ ol {
 -----------------------*/
 
 .contact-section {
-    background-color: #f4f6f8;
+    background-color: #ffffff;
 }
 
 .contact-section .section-title {
@@ -1505,7 +1505,7 @@ ol {
     line-height: 50px;
     font-size: 30px;
     color: #171822;
-    background: #f4f6f8;
+    background: #ffffff;
     border-radius: 50%;
     position: absolute;
     left: -66px;
@@ -2332,7 +2332,7 @@ h5 {
 .comment-form input {
     width: 100%;
     height: 46px;
-    background: #f4f6f8;
+    background: #ffffff;
     padding-left: 20px;
     padding-right: 5px;
     border: none;
@@ -2372,7 +2372,7 @@ h5 {
 .comment-form textarea {
     width: 100%;
     height: 120px;
-    background: #f4f6f8;
+    background: #ffffff;
     padding-left: 20px;
     border: none;
     padding-top: 12px;
@@ -2416,7 +2416,7 @@ h5 {
 -----------------------*/
 
 .related-post-section {
-    background: #f4f6f8;
+    background: #ffffff;
     padding-bottom: 70px;
     padding-top: 90px;
 }
