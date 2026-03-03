@@ -102,8 +102,14 @@ class Event extends Model
         return $validator;
     }
 
-    public function schedules() {
+    public function schedules()
+    {
         return $this->hasMany(Schedule::class, 'event_id');
+    }
+
+    public function detailItems()
+    {
+        return $this->hasMany(EventDetailItem::class, 'event_id', 'event_id')->orderBy('sort_order');
     }
 
     public function eventCategory() {

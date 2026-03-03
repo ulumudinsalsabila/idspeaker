@@ -109,6 +109,21 @@
                 </li>
             </ul>
         </li>
+        <li>
+            <a href="javascript:;"><span class="title">{{ __('Users') }}</span>
+            <span class="arrow"></span></a>
+            <span class="bg-complete icon-thumbnail"><i class="fa fa-users"></i></span>
+            <ul class="sub-menu">
+                <li>
+                    <a href="{{ route('Users.index') }}">{{ __('List Users') }}</a>
+                    <span class="icon-thumbnail"><i class="fas fa-list"></i></span>
+                </li>
+                <li>
+                    <a href="{{ route('Users.create') }}">{{ __('Add User') }}</a>
+                    <span class="icon-thumbnail"><i class="fas fa-plus"></i></span>
+                </li>
+            </ul>
+        </li>
         @endif
 
         {{-- Menu Speaker: Untuk Admin, Agent dan Company --}}
@@ -242,10 +257,9 @@
     </button>
     <div class="dropdown-menu dropdown-menu-right profile-dropdown" role="menu">
     <a href="{{ url('Dashboard/Statuses/ID-Speaker/edit') }}" class="dropdown-item"><i class="pg-settings_small"></i>{{ __('Settings')}} </a>
-    @if(isset(Auth::user()->name))
-    <a href="{{ url('Dashboard/Users') }}/{{ Auth::user()->name }}/edit" class="dropdown-item"><i class="pg-outdent"></i>{{ __('Edit Profile')}} </a>
-    @else
-    @endif
+    @auth
+    <a href="{{ route('Users.edit', ['User' => Auth::user()->user_id ?? Auth::user()->id]) }}" class="dropdown-item"><i class="pg-outdent"></i>{{ __('Edit Profile')}} </a>
+    @endauth
     <a href="{{ route('logout') }}" onclick="event.preventDefault();document.getElementById('logout-form').submit();" class="clearfix bg-master-lighter dropdown-item">
         <span class="pull-left">{{ __('Logout') }}</span>
         <span class="pull-right"><i class="pg-power"></i></span>

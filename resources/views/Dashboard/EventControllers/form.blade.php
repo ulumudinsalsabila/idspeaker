@@ -46,6 +46,19 @@
 
       <div class="card card-transparent">
         <div class="card-header">
+          <ul class="nav nav-tabs nav-tabs-simple card-header-tabs" role="tablist">
+            <li class="nav-item">
+              <a class="nav-link active" data-toggle="tab" href="#tab-general" role="tab">{{ __('General') }}</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" data-toggle="tab" href="#tab-detail-items" role="tab">{{ __('Detail Items') }}</a>
+            </li>
+          </ul>
+        </div>
+        <div class="card-body tab-content">
+          <div class="tab-pane fade show active" id="tab-general" role="tabpanel">
+      <div class="card card-transparent card-header-transparent">
+        <div class="card-header">
           <h5 class="card-title">{{ __('Basic Information') }}</h5>
           <p class="text-muted small mb-0">{{ __('Name, category, and description of your package program.') }}</p>
         </div>
@@ -80,10 +93,13 @@
                 <small class="text-muted">{{ __('Optional. Shown in search results and package cards.') }}</small>
               </div>
               <div class="form-group">
-                <label for="description">{{ __('Full Description') }} <span class="text-danger">*</span></label>
-                <textarea class="form-control @error('description') is-invalid @enderror" id="description" name="description" rows="5" required
-                  placeholder="{{ __('Describe what this package includes: topics, duration, who it is for, and what participants will get.') }}">{{ old('description', $event->description ?? '') }}</textarea>
-                @error('description') <div class="invalid-feedback">{{ $message }}</div> @enderror
+                <label for="summernote">{{ __('Full Description') }} <span class="text-danger">*</span></label>
+                <div class="summernote-wrapper">
+                  <textarea class="form-control @error('description') is-invalid @enderror" id="summernote" name="description" required
+                    placeholder="{{ __('Describe what this package includes: topics, duration, who it is for, and what participants will get.') }}">{{ old('description', $event->description ?? '') }}</textarea>
+                </div>
+                @error('description') <div class="invalid-feedback d-block">{{ $message }}</div> @enderror
+                <small class="text-muted">{{ __('You can use bold, lists, and links. Content is stored as rich text.') }}</small>
               </div>
             </div>
           </div>
@@ -153,7 +169,7 @@
         </div>
       </div>
 
-      <div class="card card-transparent">
+      <div class="card card-transparent card-header-transparent">
         <div class="card-header">
           <h5 class="card-title">{{ __('Cover Image (Poster)') }}</h5>
           <p class="text-muted small mb-0">{{ __('Optional. Image that represents your package (e.g. for listing and sharing).') }}</p>
@@ -175,6 +191,74 @@
           </div>
         </div>
       </div>
+          </div>
+          <!-- Tab Detail Items -->
+          <div class="tab-pane fade" id="tab-detail-items" role="tabpanel">
+            <div class="card card-transparent card-header-transparent">
+              <div class="card-header">
+                <h5 class="card-title">{{ __('Detail Items') }}</h5>
+                <p class="text-muted small mb-0">{{ __('Optional. Add a list of items (e.g. agenda points, inclusions). Each item has a name and description.') }}</p>
+              </div>
+              <div class="card-body">
+                <div id="detail-items-container">
+                  @php
+                    $detailItems = old('detail_items', $event && $event->detailItems ? $event->detailItems->map(fn($i) => ['item_name' => $i->item_name, 'description' => $i->description])->toArray() : []);
+                    if (empty($detailItems)) $detailItems = [['item_name' => '', 'description' => '']];
+                  @endphp
+                  @foreach($detailItems as $idx => $item)
+                  <div class="detail-item-row card card-default m-b-2" data-index="{{ $idx }}">
+                    <div class="card-body">
+                      <div class="row">
+                        <div class="col-md-4">
+                          <div class="form-group">
+                            <label class="small">{{ __('Item name') }}</label>
+                            <input type="text" class="form-control form-control-sm" name="detail_items[{{ $idx }}][item_name]" placeholder="{{ __('e.g. Session 1: Introduction') }}" value="{{ $item['item_name'] ?? '' }}">
+                          </div>
+                        </div>
+                        <div class="col-md-7">
+                          <div class="form-group">
+                            <label class="small">{{ __('Description') }}</label>
+                            <textarea class="form-control form-control-sm" name="detail_items[{{ $idx }}][description]" rows="2" placeholder="{{ __('Short description for this item') }}">{{ $item['description'] ?? '' }}</textarea>
+                          </div>
+                        </div>
+                        <div class="col-md-1 d-flex align-items-end">
+                          <button type="button" class="btn btn-danger btn-sm btn-remove-detail-item" title="{{ __('Remove') }}"><i class="fa fa-trash"></i></button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  @endforeach
+                </div>
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-add-detail-item"><i class="fa fa-plus"></i> {{ __('Add item') }}</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <script type="text/template" id="detail-item-row-tpl">
+        <div class="detail-item-row card card-default m-b-2" data-index="__INDEX__">
+          <div class="card-body">
+            <div class="row">
+              <div class="col-md-4">
+                <div class="form-group">
+                  <label class="small">{{ __('Item name') }}</label>
+                  <input type="text" class="form-control form-control-sm" name="detail_items[__INDEX__][item_name]" placeholder="{{ __('e.g. Session 1: Introduction') }}" value="">
+                </div>
+              </div>
+              <div class="col-md-7">
+                <div class="form-group">
+                  <label class="small">{{ __('Description') }}</label>
+                  <textarea class="form-control form-control-sm" name="detail_items[__INDEX__][description]" rows="2" placeholder="{{ __('Short description for this item') }}"></textarea>
+                </div>
+              </div>
+              <div class="col-md-1 d-flex align-items-end">
+                <button type="button" class="btn btn-danger btn-sm btn-remove-detail-item" title="{{ __('Remove') }}"><i class="fa fa-trash"></i></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </script>
 
       <div class="card card-transparent">
         <div class="card-body">
@@ -201,12 +285,53 @@
     el.addEventListener('input', function() {
       var start = this.selectionStart, prev = this.value, len = prev.length;
       this.value = format(this.value);
-      var newLen = this.value.length;
       this.setSelectionRange(start + (this.value.length - len), start + (this.value.length - len));
     });
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initPriceFormat);
-  else initPriceFormat();
+
+  function initDetailItems() {
+    var container = document.getElementById('detail-items-container');
+    var tpl = document.getElementById('detail-item-row-tpl');
+    var addBtn = document.getElementById('btn-add-detail-item');
+    if (!container || !tpl || !addBtn) return;
+
+    function getNextIndex() {
+      var rows = container.querySelectorAll('.detail-item-row');
+      var max = -1;
+      rows.forEach(function(r) {
+        var idx = parseInt(r.getAttribute('data-index'), 10);
+        if (!isNaN(idx) && idx > max) max = idx;
+      });
+      return max + 1;
+    }
+
+    function addRow() {
+      var idx = getNextIndex();
+      var html = tpl.innerHTML.replace(/__INDEX__/g, idx);
+      container.insertAdjacentHTML('beforeend', html);
+    }
+
+    container.addEventListener('click', function(e) {
+      var btn = e.target.closest('.btn-remove-detail-item');
+      if (btn) {
+        e.preventDefault();
+        var row = btn.closest('.detail-item-row');
+        if (row) row.remove();
+      }
+    });
+
+    addBtn.addEventListener('click', function(e) {
+      e.preventDefault();
+      addRow();
+    });
+  }
+
+  function run() {
+    initPriceFormat();
+    initDetailItems();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
+  else run();
 })();
 </script>
 @endsection

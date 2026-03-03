@@ -1,18 +1,14 @@
 <?php
 
 namespace App\Http\Controllers\Dashboard;
+
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
 use App\Http\Controllers\Controller;
-use App\Http\Requests\StoreRoles;
-use App\Http\Requests\StoreUsers;
 use Spatie\Permission\Models\Role;
-use Spatie\Permission\Models\Permission;
-use App\User;   
-use Auth;
-use File;
+use App\Models\User;
 use Validator;
-use App\ImageUpload;
 
 
 class Users extends Controller
@@ -24,7 +20,8 @@ class Users extends Controller
      */
     public function __construct()
     {
-        $this->middleware(['auth','role_or_permission:Super-Admin|edit articles']);
+        // Access controlled by route middleware (customRole:Admin)
+        // $this->middleware(['auth','role_or_permission:Super-Admin|edit articles']);
     }
     /**
      * Display a listing of the resource.
@@ -63,89 +60,96 @@ class Users extends Controller
      */ 
     public function store(Request $request)
     {
-       $validator = Validator::make($request->all(), [
-       // Do not allow any shady characters
-           'name' => 'required|max:30|regex:[A-Za-z1-9 ]',
-           'email' => 'required|max:100',
-           'password' => 'required|confirmed|min:6',
-       ]);
-
-        $ImageUpload = ImageUpload::max('id');
-        $user = User::create([
-            'name' => $request->name,    
-            'email' => $request->email,  
-            'Phone' => $request->Phone,   
-            'ImageUpload_id' => $ImageUpload, 
-            'password' => Hash::make($request->password) 
-
+        $validator = Validator::make($request->all(), [
+            'name' => 'required|max:100|regex:/^[A-Za-z0-9\s]+$/',
+            'email' => 'required|email|max:100',
+            'password' => 'required|confirmed|min:6',
         ]);
-           $Roles = $request['roles']; //Retrieving the roles field
-         //Checking if a role was selected
-        if (isset($Roles)) {
 
+        if ($validator->fails()) {
+            return redirect()->route('Users.create')
+                ->withErrors($validator)
+                ->withInput();
+        }
+
+        $user_id = 'U' . strtoupper(substr(uniqid(), -8));
+        $user = User::create([
+            'user_id' => $user_id,
+            'user_name' => $request->name,
+            'fullname' => $request->name,
+            'phone_number' => $request->Phone ?? null,
+            'email' => $request->email,
+            'password' => Hash::make($request->password),
+            'slug' => Str::slug($request->name) . '-' . substr($user_id, -4),
+            'user_img' => $request->user_img ?? null,
+        ]);
+
+        $Roles = $request['roles'] ?? [];
+        if (!empty($Roles)) {
             foreach ($Roles as $role) {
-            $role_r = Role::where('id', '=', $role)->firstOrFail();            
-            $user->assignRole($role_r); //Assigning role to user
+                $role_r = Role::where('id', '=', $role)->firstOrFail();
+                $user->assignRole($role_r);
             }
-        }   
+        }
 
-
-            return redirect()->route('Users.index')
-
-                        ->with('success','User Store successfully.');
-
+        return redirect()->route('Users.index')
+            ->with('success', 'User Store successfully.');
     }
 
 
     /**
      * Show the form for editing the specified resource.
      *
-     * @param  int  $id
+     * @param  string  $id  user_id
      * @return \Illuminate\Http\Response
      */
-    public function edit($slug)
-    { 
-         //To Get All User 
-        $User = User::where('slug', '=', $slug)->firstOrFail();
-        // GET Roles
+    public function edit($id)
+    {
+        $User = User::findOrFail($id);
         $Roles = Role::all();
-         // ImageUpload
-        $ImageUpload = ImageUpload::max('id') + 1;
-        return view('Dashboard.Users.edit',compact('User','Roles','ImageUpload'));
+        return view('Dashboard.Users.edit', compact('User', 'Roles'));
     }
 
     /**
      * Update the specified resource in storage.
      *
      * @param  \Illuminate\Http\Request  $request
-     * @param  int  $id
+     * @param  string  $id  user_id
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, $slug)
+    public function update(Request $request, $id)
     {
-        // GET User
-       $User = User::where('slug', '=', $slug)->firstOrFail();
-        // GET validate
-         $validator = Validator::make($request->all(), [
-        // Do not allow any shady characters
-           'password' => 'required|confirmed|min:6',
-       ]);
-        $User->name = $request->input('name');
+        $User = User::findOrFail($id);
+
+        $validator = Validator::make($request->all(), [
+            'password' => 'required|confirmed|min:6',
+        ]);
+
+        if ($validator->fails()) {
+            return redirect()->route('Users.edit', ['User' => $id])
+                ->withErrors($validator)
+                ->withInput();
+        }
+
+        $User->user_name = $request->input('name', $User->user_name);
+        $User->fullname = $request->input('name', $User->fullname);
         $User->email = $request->input('email');
-        $User->Phone = $request->input('Phone');
-        $User->ImageUpload_id = $request->input('ImageUpload_id');
+        $User->phone_number = $request->input('Phone');
         $User->password = Hash::make($request->password);
-        $Roles = $request['roles']; //Retreive all roles
-          if (isset($Roles)) {        
-            $User->roles()->sync($Roles);  //If one or more role is selected associate user to roles          
-        }        
-        else {
-            $User->roles()->detach(); //If no role is selected remove exisiting role associated to a user
+        if ($request->filled('user_img')) {
+            $User->user_img = $request->input('user_img');
         }
         $User->save();
-        return redirect()->route('Users.index')
 
-                        ->with('success','User Updated successfully.');
+        $Roles = $request['roles'] ?? [];
+        if (!empty($Roles)) {
+            $User->roles()->sync($Roles);
+        } else {
+            $User->roles()->detach();
+        }
+
+        return redirect()->route('Users.index')
+            ->with('success', 'User Updated successfully.');
     }
 
     /**
@@ -156,9 +160,8 @@ class Users extends Controller
      */
     public function destroy($id)
     {
-        // User Delete
         $User = User::findOrFail($id);
         $User->delete();
-        return back()->with('Delete','User deleted successfully');
+        return back()->with('Delete', 'User deleted successfully');
     }
 }

@@ -56,22 +56,22 @@
           @endif
           <div class="card-body">
   <!-- ======================== links Content Start Setting ====================================== -->
-  <form action="{{ route('Users.update', [ 'User' => $User->slug ])}}" method="POST" role="form" enctype="multipart/form-data">
+  <form action="{{ route('Users.update', ['User' => $User->user_id]) }}" method="POST" role="form" enctype="multipart/form-data">
             @csrf
             @method('PATCH')
-              <input name="name"  value="{{ $User->name }}" required="" class="form-control" hidden="" placeholder="ex: example muhannad Meteors"> 
+              <input name="name" value="{{ $User->fullname ?? $User->user_name }}" required="" class="form-control" type="hidden" placeholder="ex: example muhannad Meteors">
                @error('name')
                 <div class="alert alert-danger">{{ $message }}</div>
                @enderror
             <div class='form-group'>
               @foreach ($Roles as $role)
-                  {{ Form::checkbox('roles[]',  $role->id, $User->roles ) }}
+                  {{ Form::checkbox('roles[]', $role->id, in_array($role->id, $User->roles->pluck('id')->toArray())) }}
                   {{ Form::label($role->name, ucfirst($role->name)) }}<br>
               @endforeach
             </div>
             <div class="form-group form-group-default required">
                 <label for="Phone">{{ __('Phone')}}</label>
-                <input value="{{ $User->Phone }}" type="text" class="form-control @error('Phone') is-invalid @enderror" id="Phone" name="Phone" required="" placeholder="ex:(002) 020"> 
+                <input value="{{ $User->phone_number }}" type="text" class="form-control @error('Phone') is-invalid @enderror" id="Phone" name="Phone" required="" placeholder="ex:(002) 020"> 
                 @error('Phone')
                 <div class="alert alert-danger">{{ $message }}</div>
                 @enderror
@@ -91,16 +91,13 @@
                 <div class="alert alert-danger">{{ $message }}</div>
                 @enderror
               </div>
-              <span> Dont Change Image </span>
-             <input type="checkbox" id="button"  onclick="myFunction()"> 
-             <script>  
-              function myFunction() {
-                var myobj = document.getElementById("demo");
-                myobj.remove();
-              } 
-              </script>
-               <input type="hidden"  name="ImageUpload_id" value="{{ $User->ImageUpload_id }}">
-               <input  type="hidden"  name="ImageUpload_id" value="{{ $ImageUpload }}" id="demo">
+              @if($User->user_img)
+              <div class="form-group">
+                <label>{{ __('Current avatar')}}</label>
+                <img src="{{ asset($User->user_img) }}" alt="" width="42" height="42" class="d-block">
+              </div>
+              @endif
+               <input type="hidden" name="user_img" value="{{ $User->user_img }}">
                <button class="btn btn-success btn-cons btn-animated from-left fa fa-save pull-right" type="submit">
                 <span>{{ __('save')}}</span>
                </button>
@@ -120,8 +117,8 @@
           <div class="card-body no-scroll no-padding">
           <form method="post" action="{{url('Dashboard/image/upload/store')}}" enctype="multipart/form-data" class="dropzone" id="dropzone">
             <span class="thumbnail-wrapper d48 circul2 inline">
-            @if(isset($User->ImageUpload->filename))
-             <img src="{{ asset($User->ImageUpload->filename) }}" alt="Your Image" data-src="{{ asset($User->ImageUpload->filename) }}" width="42" height="42">
+            @if(!empty($User->user_img))
+             <img src="{{ asset($User->user_img) }}" alt="Your Image" data-src="{{ asset($User->user_img) }}" width="42" height="42">
              @else
              <img alt="Image" width="42" height="42">
              @endif

@@ -89,14 +89,13 @@
               <td class="v-align-middle">{{ $Users->firstItem() + $loop->index }}</td>
               <td class="v-align-middle semi-bold">
                 <span class="thumbnail-wrapper d48 circul2 inline">
-                @if(isset($User->ImageUpload->filename))
-                 <img src="{{ asset($User->ImageUpload->filename) }}" data-src="{{ asset($User->ImageUpload->filename) }}" width="32" height="32">
-                 @else
+                @if(!empty($User->user_img))
+                 <img src="{{ asset($User->user_img) }}" data-src="{{ asset($User->user_img) }}" width="32" height="32" alt="">
                  @endif
                 </span>
               </td>
               <td class="v-align-middle semi-bold">
-                <p>{{ $User->name  }}</p>
+                <p>{{ $User->name }}</p>
               </td>
                <td class="v-align-middle semi-bold">
                 <p>{{  $User->roles()->pluck('name')->implode(' ') }}</p>
@@ -105,11 +104,11 @@
                 <p>{{ $User->email }}</p>
               </td>
               <td class="v-align-middle text-right">
-                <a href="{!! route('Users.edit', [ 'User' => $User->slug ]) !!}" class="btn btn-complete btn-cons btn-animated from-left fa fa-edit"><span>{{ __('Edit')}}</span></a>
+                <a href="{{ route('Users.edit', ['User' => $User->user_id]) }}" class="btn btn-complete btn-cons btn-animated from-left fa fa-edit"><span>{{ __('Edit')}}</span></a>
               </td> 
               <td class="v-align-middle text-right">
                 <p>
-                  <form action="{{ route('Users.destroy',$User->id) }}" method="POST" role="form">
+                  <form action="{{ route('Users.destroy', $User->user_id) }}" method="POST" role="form">
                   @csrf
                   @method('DELETE')
                   <button type="submit" class="btn btn-danger btn-cons btn-animated from-top fa  fa-remove">

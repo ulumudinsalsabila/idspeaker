@@ -70,6 +70,7 @@
               <th>{{ __('No.') }}</th>
               <th>{{ __('Package Name') }}</th>
               <th>{{ __('Category') }}</th>
+              <th>{{ __('Description') }}</th>
               <th>{{ __('Location') }}</th>
               <th>{{ __('Duration') }}</th>
               <th>{{ __('Price') }}</th>
@@ -83,6 +84,7 @@
               <td class="v-align-middle">{{ $EventControllers->firstItem() + $loop->index }}</td>
               <td class="v-align-middle semi-bold">{{ Str::limit($Event->event_name, 40) }}</td>
               <td class="v-align-middle">{{ Str::limit($Event->eventCategory->event_category_name ?? '-', 25) }}</td>
+              <td class="v-align-middle">{{ Str::limit(strip_tags($Event->description ?? ''), 50) ?: '-' }}</td>
               <td class="v-align-middle">
                 @if($Event->location_type)
                   <span class="badge badge-default">{{ ucfirst($Event->location_type) }}</span>

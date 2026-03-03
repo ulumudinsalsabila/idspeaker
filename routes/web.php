@@ -39,7 +39,6 @@ use App\Http\Controllers\Dashboard\Posts;
 use App\Http\Controllers\Dashboard\Roles;
 use App\Http\Controllers\Dashboard\Seo;
 use App\Http\Controllers\Dashboard\Settings;
-use App\Http\Controllers\Dashboard\Users;
 use App\Http\Controllers\EventPlanner;
 use App\Http\Controllers\Dashboard\Topics;
 use App\Http\Controllers\Dashboard\Reservations;
@@ -170,6 +169,10 @@ Route::group(['middleware' => ['auth', 'customRole:Admin']], function () {
     Route::resource('Dashboard/Reservations','Dashboard\Reservations');
     Route::resource('Dashboard/Statuses','Dashboard\Statuses');
     Route::resource('Dashboard/Settings', 'Dashboard\Settings')->names('Settings');
+    Route::resource('Dashboard/Users', 'Dashboard\Users')->names('Users');
+    Route::resource('Dashboard/Messages', Messages::class)->names('Messages');
+    Route::resource('Dashboard/AdSense', AdSenses::class)->names('AdSense');
+    Route::resource('Dashboard/Instagrams', Instagrams::class)->names('Instagrams');
 });
 
 // Route untuk Admin, Agent dan Company (Speakers, Package, History)

@@ -63,5 +63,29 @@ class User extends Authenticatable
     {
         return $this->belongsTo(Role::class, 'role_id');
     }
+
+    /**
+     * Alias for compatibility: name -> fullname or user_name
+     */
+    public function getNameAttribute()
+    {
+        return $this->attributes['fullname'] ?? $this->attributes['user_name'] ?? null;
+    }
+
+    /**
+     * Alias for compatibility: id -> user_id
+     */
+    public function getIdAttribute()
+    {
+        return $this->attributes['user_id'] ?? null;
+    }
+
+    /**
+     * Alias for compatibility: Phone -> phone_number
+     */
+    public function getPhoneAttribute()
+    {
+        return $this->attributes['phone_number'] ?? null;
+    }
 }
 

@@ -10,6 +10,7 @@ use App\ImageUpload;
 use App\User;
 use App\Models\Event;
 use App\Models\EventCategory;
+use App\Models\EventDetailItem;
 use Auth;
 use File;
 use Validator;
@@ -96,7 +97,7 @@ class EventControllers extends Controller
             $posterPath = 'images/event-posters/' . $name;
         }
 
-        Event::create([
+        $event = Event::create([
             'event_name' => $request->event_name,
             'event_category_id' => $request->event_category_id,
             'description' => $request->description,
@@ -110,13 +111,15 @@ class EventControllers extends Controller
             'event_poster' => $posterPath,
         ]);
 
+        $this->syncDetailItems($event, $request->input('detail_items', []));
+
         return redirect()->route('EventControllers.index')
             ->with('success', __('Package program created successfully.'));
     }
 
     public function edit($slug)
     {
-        $Event = Event::where('slug', '=', $slug)->firstOrFail();
+        $Event = Event::with('detailItems')->where('slug', '=', $slug)->firstOrFail();
         $categories = EventCategory::orderBy('event_category_name')->get();
         return view('Dashboard.EventControllers.form', compact('Event', 'categories'));
     }
@@ -158,8 +161,31 @@ class EventControllers extends Controller
 
         $Event->save();
 
+        $this->syncDetailItems($Event, $request->input('detail_items', []));
+
         return redirect()->route('EventControllers.index')
             ->with('success', __('Package program updated successfully.'));
+    }
+
+    /**
+     * Sync detail items for an event (create/update/delete).
+     */
+    private function syncDetailItems(Event $event, array $items): void
+    {
+        $event->detailItems()->delete();
+
+        $valid = array_filter($items, function ($row) {
+            return !empty(trim($row['item_name'] ?? ''));
+        });
+
+        foreach (array_values($valid) as $index => $row) {
+            EventDetailItem::create([
+                'event_id' => $event->event_id,
+                'item_name' => trim($row['item_name'] ?? ''),
+                'description' => trim($row['description'] ?? ''),
+                'sort_order' => $index,
+            ]);
+        }
     }
 
     /**
@@ -170,9 +196,9 @@ class EventControllers extends Controller
      */
     public function destroy($event_id)
     {
-        // Event Delete
         $Event = Event::findOrFail($event_id);
+        $Event->detailItems()->delete();
         $Event->delete();
-        return back()->with('Delete','Events deleted successfully');
+        return back()->with('Delete', 'Events deleted successfully');
     }
 }
