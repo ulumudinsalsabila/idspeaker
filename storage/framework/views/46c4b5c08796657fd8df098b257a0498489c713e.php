@@ -120,16 +120,72 @@ unset($__errorArgs, $__bag); ?>
 
 					
 					<div id="speaker-agen" class="tab-pane" style="display: none;">
-						<form id="role-form" method="GET" action="<?php echo e(url('/register')); ?>">
-							<input type="hidden" name="role" id="role-speaker" value="">
+						<div id="register-speaker-step1">
 							<div class="auth-split-role-grid">
 								<button type="button" class="btn auth-split__social-btn auth-split-role-btn role-btn" data-role="personal">Personal</button>
 								<button type="button" class="btn auth-split__social-btn auth-split-role-btn role-btn" data-role="agent">Agent</button>
 								<button type="button" class="btn auth-split__social-btn auth-split-role-btn role-btn" data-role="company">Company</button>
 								<button type="button" class="btn auth-split__social-btn auth-split-role-btn role-btn" data-role="admin">Admin</button>
 							</div>
-							<button type="submit" id="submit-btn" class="btn auth-split__btn-submit mt-4" disabled>Lanjut</button>
-						</form>
+							<button type="button" id="submit-btn" class="btn auth-split__btn-submit mt-4" disabled>Lanjut</button>
+						</div>
+						
+						<div id="register-speaker-step2" class="register-step2-wrap" style="display: none;">
+							<button type="button" class="auth-split__back-btn mb-3 register-step2-back">← Kembali</button>
+							<div id="register-step2-personal" class="register-step2-pane" style="display: none;">
+								<form action="<?php echo e(route('register.personal.submit')); ?>" method="POST" class="register-step2-form">
+									<?php echo csrf_field(); ?>
+									<input type="hidden" name="role" value="speaker-agent">
+									<div class="form-group"><label class="auth-split__label">Nama lengkap</label><input type="text" name="full_name" class="form-control auth-split__input" placeholder="Masukkan nama lengkap" value="<?php echo e(old('full_name')); ?>" required></div>
+									<div class="form-group"><label class="auth-split__label">Alamat</label><input type="text" name="address" class="form-control auth-split__input" placeholder="Masukkan alamat" value="<?php echo e(old('address')); ?>" required></div>
+									<div class="form-group"><label class="auth-split__label">Profesi</label><input type="text" name="profession" class="form-control auth-split__input" placeholder="Masukkan profesi" value="<?php echo e(old('profession')); ?>" required></div>
+									<div class="form-group"><label class="auth-split__label">Telepon</label><input type="text" name="phone" class="form-control auth-split__input" placeholder="Masukkan nomor telepon" value="<?php echo e(old('phone')); ?>" required></div>
+									<div class="form-group"><label class="auth-split__label">Email</label><input type="email" name="email" class="form-control auth-split__input" placeholder="Masukkan email" value="<?php echo e(old('email')); ?>" required></div>
+									<div class="form-group"><label class="auth-split__label">Kata sandi</label><input type="password" name="password" class="form-control auth-split__input" placeholder="Masukkan kata sandi" required></div>
+									<div class="form-group"><label class="auth-split__label">Konfirmasi kata sandi</label><input type="password" name="password_confirmation" class="form-control auth-split__input" placeholder="Masukkan kembali kata sandi" required></div>
+									<button type="submit" class="btn auth-split__btn-submit">Daftar</button>
+								</form>
+							</div>
+							<div id="register-step2-agent" class="register-step2-pane" style="display: none;">
+								<form action="<?php echo e(route('register.agent.submit')); ?>" method="POST" class="register-step2-form">
+									<?php echo csrf_field(); ?>
+									<input type="hidden" name="role" value="speaker-agent">
+									<div class="form-group"><label class="auth-split__label">Nama Agent</label><input type="text" name="full_name" class="form-control auth-split__input" placeholder="Masukkan nama lengkap" value="<?php echo e(old('full_name')); ?>" required></div>
+									<div class="form-group"><label class="auth-split__label">Alamat</label><input type="text" name="address" class="form-control auth-split__input" placeholder="Masukkan alamat" value="<?php echo e(old('address')); ?>" required></div>
+									<div class="form-group"><label class="auth-split__label">Telepon</label><input type="text" name="phone" class="form-control auth-split__input" placeholder="Masukkan nomor telepon" value="<?php echo e(old('phone')); ?>" required></div>
+									<div class="form-group"><label class="auth-split__label">Email</label><input type="email" name="email" class="form-control auth-split__input" placeholder="Masukkan email" value="<?php echo e(old('email')); ?>" required></div>
+									<div class="form-group"><label class="auth-split__label">Kata sandi</label><input type="password" name="password" class="form-control auth-split__input" placeholder="Masukkan kata sandi" required></div>
+									<div class="form-group"><label class="auth-split__label">Konfirmasi kata sandi</label><input type="password" name="password_confirmation" class="form-control auth-split__input" placeholder="Masukkan kembali kata sandi" required></div>
+									<button type="submit" class="btn auth-split__btn-submit">Daftar</button>
+								</form>
+							</div>
+							<div id="register-step2-company" class="register-step2-pane" style="display: none;">
+								<form action="<?php echo e(route('register.company.submit')); ?>" method="POST" class="register-step2-form">
+									<?php echo csrf_field(); ?>
+									<input type="hidden" name="role" value="speaker-agent">
+									<div class="form-group"><label class="auth-split__label">Nama Perusahaan</label><input type="text" name="full_name" class="form-control auth-split__input" placeholder="Masukkan nama perusahaan" value="<?php echo e(old('full_name')); ?>" required></div>
+									<div class="form-group"><label class="auth-split__label">Alamat</label><input type="text" name="address" class="form-control auth-split__input" placeholder="Masukkan alamat" value="<?php echo e(old('address')); ?>" required></div>
+									<div class="form-group"><label class="auth-split__label">Telepon</label><input type="text" name="phone" class="form-control auth-split__input" placeholder="Masukkan nomor telepon" value="<?php echo e(old('phone')); ?>" required></div>
+									<div class="form-group"><label class="auth-split__label">Email</label><input type="email" name="email" class="form-control auth-split__input" placeholder="Masukkan email" value="<?php echo e(old('email')); ?>" required></div>
+									<div class="form-group"><label class="auth-split__label">Kata sandi</label><input type="password" name="password" class="form-control auth-split__input" placeholder="Masukkan kata sandi" required></div>
+									<div class="form-group"><label class="auth-split__label">Konfirmasi kata sandi</label><input type="password" name="password_confirmation" class="form-control auth-split__input" placeholder="Masukkan kembali kata sandi" required></div>
+									<button type="submit" class="btn auth-split__btn-submit">Daftar</button>
+								</form>
+							</div>
+							<div id="register-step2-admin" class="register-step2-pane" style="display: none;">
+								<form action="<?php echo e(route('register.admin.submit')); ?>" method="POST" class="register-step2-form">
+									<?php echo csrf_field(); ?>
+									<input type="hidden" name="role" value="admin">
+									<div class="form-group"><label class="auth-split__label">Nama Admin</label><input type="text" name="full_name" class="form-control auth-split__input" placeholder="Masukkan nama lengkap" value="<?php echo e(old('full_name')); ?>" required></div>
+									<div class="form-group"><label class="auth-split__label">Alamat</label><input type="text" name="address" class="form-control auth-split__input" placeholder="Masukkan alamat" value="<?php echo e(old('address')); ?>" required></div>
+									<div class="form-group"><label class="auth-split__label">Telepon</label><input type="text" name="phone" class="form-control auth-split__input" placeholder="Masukkan nomor telepon" value="<?php echo e(old('phone')); ?>" required></div>
+									<div class="form-group"><label class="auth-split__label">Email</label><input type="email" name="email" class="form-control auth-split__input" placeholder="Masukkan email" value="<?php echo e(old('email')); ?>" required></div>
+									<div class="form-group"><label class="auth-split__label">Kata sandi</label><input type="password" name="password" class="form-control auth-split__input" placeholder="Masukkan kata sandi" required></div>
+									<div class="form-group"><label class="auth-split__label">Konfirmasi kata sandi</label><input type="password" name="password_confirmation" class="form-control auth-split__input" placeholder="Masukkan kembali kata sandi" required></div>
+									<button type="submit" class="btn auth-split__btn-submit">Daftar</button>
+								</form>
+							</div>
+						</div>
 					</div>
 				</div>
 
@@ -152,9 +208,7 @@ unset($__errorArgs, $__bag); ?>
 						<span></span><span></span><span></span>
 					</div>
 				<?php endif; ?>
-				<h2 class="auth-split__brand-title"><?php echo e(option('SiteTitle', 'IDSpeaker')); ?></h2>
 			</div>
-			<p class="auth-split__brand-tagline"><?php echo e(__('main.info_Contact')); ?></p>
 		</div>
 		<div class="auth-split__brand-float">
 			<a href="#" class="auth-split__brand-float-btn" aria-label="Settings"><i class="fa fa-cog"></i></a>
@@ -172,9 +226,11 @@ unset($__errorArgs, $__bag); ?>
 (function() {
 	var tabLinks = document.querySelectorAll('.auth-split-register-tabs .tab-link');
 	var panes = document.querySelectorAll('.auth-split-register-content .tab-pane');
-	var roleForm = document.getElementById('role-form');
-	var roleInput = document.getElementById('role-speaker');
+	var step1 = document.getElementById('register-speaker-step1');
+	var step2 = document.getElementById('register-speaker-step2');
 	var submitBtn = document.getElementById('submit-btn');
+	var step2Panes = document.querySelectorAll('.register-step2-pane');
+	var backBtn = document.querySelector('.register-step2-back');
 
 	if (tabLinks.length) {
 		tabLinks.forEach(function(link) {
@@ -186,33 +242,48 @@ unset($__errorArgs, $__bag); ?>
 				this.classList.add('active');
 				var pane = document.getElementById(tab);
 				if (pane) { pane.style.display = 'block'; pane.classList.add('active'); }
+				if (tab === 'speaker-agen' && step1 && step2) {
+					step2.style.display = 'none';
+					step1.style.display = 'block';
+				}
 			});
 		});
 	}
 
-	var roleBtns = document.querySelectorAll('.role-btn[data-role]');
-	if (roleBtns.length && roleInput && submitBtn) {
+	var selectedRole = '';
+	var roleBtns = document.querySelectorAll('#register-speaker-step1 .role-btn[data-role]');
+	if (roleBtns.length && submitBtn) {
 		roleBtns.forEach(function(btn) {
 			btn.addEventListener('click', function() {
 				var role = this.getAttribute('data-role');
 				roleBtns.forEach(function(b) { b.classList.remove('auth-split-role-btn--active'); });
 				this.classList.add('auth-split-role-btn--active');
-				roleInput.value = role;
+				selectedRole = role;
 				submitBtn.disabled = false;
 				submitBtn.style.opacity = '1';
 			});
 		});
 	}
 
-	if (roleForm && roleInput) {
-		roleForm.addEventListener('submit', function(e) {
-			var role = roleInput.value;
-			if (role === 'personal') window.location.href = '<?php echo e(route("register.personal")); ?>';
-			else if (role === 'agent') window.location.href = '<?php echo e(route("register.agent")); ?>';
-			else if (role === 'company') window.location.href = '<?php echo e(route("register.company")); ?>';
-			else if (role === 'admin') window.location.href = '<?php echo e(route("register.admin")); ?>';
-			else return;
-			e.preventDefault();
+	if (submitBtn && step1 && step2 && step2Panes.length) {
+		submitBtn.addEventListener('click', function() {
+			if (!selectedRole) return;
+			step1.style.display = 'none';
+			step2.style.display = 'block';
+			step2Panes.forEach(function(p) { p.style.display = 'none'; });
+			var target = document.getElementById('register-step2-' + selectedRole);
+			if (target) target.style.display = 'block';
+		});
+	}
+
+	if (backBtn && step1 && step2) {
+		backBtn.addEventListener('click', function() {
+			step2.style.display = 'none';
+			step1.style.display = 'block';
+			step2Panes.forEach(function(p) { p.style.display = 'none'; });
+			selectedRole = '';
+			if (submitBtn) { submitBtn.disabled = true; submitBtn.style.opacity = '0.5'; }
+			roleBtns.forEach(function(b) { b.classList.remove('auth-split-role-btn--active'); });
 		});
 	}
 })();

@@ -83,6 +83,7 @@ Route::group([
 'middleware' => [ 'localeSessionRedirect', 'localizationRedirect', 'localeViewPath' ]
 ],
 function () {
+Route::get('/register', [RegisterController::class, 'chooseRole'])->name('register');
 Auth::routes();
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/about-us', [HomeController::class, 'aboutUs']);
@@ -107,7 +108,6 @@ Route::get('/template-email', [EventPlanner::class, 'templateEmail']);
 Route::get('Contact_us', [HomeController::class, 'Contacts']);
 Route::get('FAQ', [HomeController::class, 'FAQ']);
 
-Route::get('/register', [RegisterController::class, 'chooseRole'])->name('register.chooseRole');
 Route::get('/register/personal', [RegisterController::class, 'showPersonalForm'])->name('register.personal');
 Route::get('/register/agent', [RegisterController::class, 'showAgentForm'])->name('register.agent');
 Route::get('/register/company', [RegisterController::class, 'showCompanyForm'])->name('register.company');
@@ -140,8 +140,8 @@ Route::get('/download/quotation/{eventId}', [Payment::class, 'downloadQuotation'
 |
 */
 Route::group(['middleware' => ['isVerified']], function () {
-    Route::get('email-verification/error', [Auth\RegisterController::class, 'getVerificationError']);
-    Route::get('email-verification/check/{token}', [Auth\RegisterController::class, 'getVerification']);
+    Route::get('email-verification/error', [\App\Http\Controllers\Auth\RegisterController::class, 'getVerificationError']);
+    Route::get('email-verification/check/{token}', [\App\Http\Controllers\Auth\RegisterController::class, 'getVerification']);
 });
 /*
 |--------------------------------------------------------------------------

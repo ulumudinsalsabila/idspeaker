@@ -122,9 +122,7 @@ unset($__errorArgs, $__bag); ?>
 						<span></span><span></span><span></span>
 					</div>
 				<?php endif; ?>
-				<h2 class="auth-split__brand-title"><?php echo e(option('SiteTitle', 'IDSpeaker')); ?></h2>
 			</div>
-			<p class="auth-split__brand-tagline"><?php echo e(__('main.info_Contact')); ?></p>
 		</div>
 		<div class="auth-split__brand-float">
 			<a href="#" class="auth-split__brand-float-btn" aria-label="Settings"><i class="fa fa-cog"></i></a>
