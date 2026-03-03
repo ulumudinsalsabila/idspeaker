@@ -15,6 +15,15 @@ use Illuminate\Support\Str;
 
 class RegisterController extends Controller
 {
+    /**
+     * Dipanggil oleh Auth::routes() untuk GET /register.
+     * Arahkan ke halaman choose role (satu halaman).
+     */
+    public function showRegistrationForm()
+    {
+        return view('Pages.Register.choose_role');
+    }
+
     // Menampilkan halaman untuk memilih role
     public function chooseRole()
     {
