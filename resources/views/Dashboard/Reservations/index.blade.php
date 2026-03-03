@@ -93,28 +93,28 @@
   </div>
   <!-- END PAGE COVER -->
 
-  <div class="container-fluid container-fixed-lg bg-white">
+  <div class="container-fluid bg-white px-4 pb-4">
     <div class="card card-transparent">
-      <div class="card-header">
-        <div class="card-title">{{ __('Table Reservations') }}</div>
-        <div class="pull-right">
-          <input type="text" id="search-table" class="form-control pull-right" placeholder="Search">
+      <div class="card-header d-flex flex-wrap align-items-center justify-content-between gap-2 py-3">
+        <h5 class="card-title mb-0">{{ __('Table Reservations') }}</h5>
+        <div style="min-width: 220px; max-width: 320px;">
+          <input type="text" id="search-table" class="form-control" placeholder="Search">
         </div>
-        <div class="clearfix"></div>
       </div>
 
-      <div class="card-body">
-        <table class="table table-hover demo-table-search table-responsive-block" id="tableWithSearch">
-          <thead>
-            <tr>
-              <th>{{ __('Event Name') }}</th>
-              <th>{{ __('Category') }}</th>
-              <th>{{ __('Description') }}</th>
-              <th>{{ __('Status') }}</th>
-              <th class="text-center">{{ __('Action') }}</th>
-            </tr>
-          </thead>
-          <tbody>
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-hover demo-table-search mb-0 w-100" id="tableWithSearch" style="table-layout: auto; width: 100%;">
+            <thead>
+              <tr>
+                <th>{{ __('Event Name') }}</th>
+                <th>{{ __('Category') }}</th>
+                <th>{{ __('Description') }}</th>
+                <th>{{ __('Status') }}</th>
+                <th class="text-center" style="width: 1%; white-space: nowrap;">{{ __('Action') }}</th>
+              </tr>
+            </thead>
+            <tbody>
             @foreach($Reservations as $Reservation)
             <tr>
               <td class="v-align-middle semi-bold">
@@ -158,11 +158,11 @@
                 @endif
              </td>
               <td class="v-align-middle text-center">
-                <div class="d-flex justify-content-center">
-                    <a href="{{ route('Reservations.edit', $Reservation->slug) }}" class="btn btn-complete btn-cons btn-animated from-left fa fa-edit mx-2">
+                <div class="d-flex justify-content-center flex-nowrap align-items-center gap-2">
+                    <a href="{{ route('Reservations.edit', $Reservation->slug) }}" class="btn btn-complete btn-cons btn-animated from-left fa fa-edit">
                         <span>{{ __('View') }}</span>
                     </a>
-                    <form action="{{ route('Reservations.destroy', $Reservation->event_id) }}" method="POST" class="d-inline mx-2">
+                    <form action="{{ route('Reservations.destroy', $Reservation->event_id) }}" method="POST" class="d-inline">
                         @csrf
                         @method('DELETE')
                         <button type="submit" class="btn btn-danger btn-cons btn-animated from-top fa fa-remove" onclick="return confirm('{{ __('Are you sure you want to delete this item?') }}');">
@@ -189,7 +189,8 @@
             @endforeach
           </tbody>
         </table>
-        <div class="pull-right">
+        </div>
+        <div class="d-flex justify-content-end py-3 px-3">
           {{ $Reservations->links() }}
         </div>
       </div>

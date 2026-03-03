@@ -96,8 +96,8 @@
         </li>
         @endif
 
-        {{-- Menu Speaker: Untuk Agent dan Company --}}
-        @if(auth()->user()->role->role_name == 'Agent' || auth()->user()->role->role_name == 'Company')
+        {{-- Menu Speaker: Untuk Admin, Agent dan Company --}}
+        @if(in_array(auth()->user()->role->role_name, ['Admin', 'Agent', 'Company']))
         <li>
             <a href="javascript:;"><span class="title">{{ __('Speakers') }}</span>
             <span class="arrow"></span></a>
@@ -115,8 +115,8 @@
         </li>
         @endif
 
-        {{-- Menu Package Program: Untuk Personal, Agent, dan Company --}}
-        @if(in_array(auth()->user()->role->role_name, ['Personal', 'Agent', 'Company']))
+        {{-- Menu Package Program: Untuk Personal, Agent, Company, dan Admin --}}
+        @if(in_array(auth()->user()->role->role_name, ['Personal', 'Agent', 'Company', 'Admin']))
         <li>
             <a href="javascript:;"><span class="title">{{ __('Package Program') }}</span>
             <span class="arrow"></span></a>
@@ -172,8 +172,8 @@
         </li>
         @endif
 
-        {{-- Menu History: Untuk Personal, Agent, dan Company --}}
-        @if(in_array(auth()->user()->role->role_name, ['Personal', 'Agent', 'Company']))
+        {{-- Menu History: Untuk Personal, Agent, Company, dan Admin --}}
+        @if(in_array(auth()->user()->role->role_name, ['Personal', 'Agent', 'Company', 'Admin']))
         <li>
             <a href="{{ url('Dashboard/HistoryControllers') }}"><span class="title">{{ __('Histories') }}</span>
             <span class=""></span></a>

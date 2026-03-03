@@ -171,14 +171,14 @@ Route::group(['middleware' => ['auth', 'customRole:Admin']], function () {
     Route::resource('Dashboard/Statuses','Dashboard\Statuses');
 });
 
-// Route untuk Agent dan Company
-Route::group(['middleware' => ['auth', 'customRole:Agent,Company']], function () {
+// Route untuk Admin, Agent dan Company (Speakers, Package, History)
+Route::group(['middleware' => ['auth', 'customRole:Agent,Company,Admin']], function () {
     Route::resource('Dashboard/SpeakerControllers','Dashboard\SpeakerControllers');
     Route::post('Dashboard/SpeakerControllers/upload-image', [\App\Http\Controllers\Dashboard\SpeakerControllers::class, 'uploadImage'])->name('speaker.upload.image');
 });
 
-// Route untuk Personal, Agent, dan Company
-Route::group(['middleware' => ['auth', 'customRole:Personal,Agent,Company']], function () {
+// Route untuk Personal, Agent, Company, dan Admin (Package Program, History)
+Route::group(['middleware' => ['auth', 'customRole:Personal,Agent,Company,Admin']], function () {
     Route::resource('Dashboard/EventControllers','Dashboard\EventControllers');
     Route::resource('Dashboard/HistoryControllers','Dashboard\HistoryControllers');
 });

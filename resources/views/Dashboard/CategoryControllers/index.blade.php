@@ -54,45 +54,47 @@
     </div>
   </div>
 
-  <div class="container-fluid container-fixed-lg bg-white">
+  <div class="container-fluid bg-white px-4 pb-4">
     <div class="card card-transparent">
-      <div class="card-header d-flex justify-content-between">
-        <div class="card-title">{{ __('Table Category') }}</div>
-        <div class="col-xs-12">
+      <div class="card-header d-flex flex-wrap align-items-center justify-content-between gap-2 py-3">
+        <h5 class="card-title mb-0">{{ __('Table Category') }}</h5>
+        <div class="search-category-wrap" style="min-width: 220px; max-width: 320px;">
           <input type="text" id="search-table" class="form-control" placeholder="{{ __('Search Category') }}">
         </div>
       </div>
-      <div class="card-body">
-        <table class="table table-hover table-responsive" id="tableWithSearch">
-          <thead>
-            <tr>
-              <th>{{ __('Category Name') }}</th>
-              <th class="text-center">{{ __('Action') }}</th>
-            </tr>
-          </thead>
-          <tbody>
-            @foreach($CategoryControllers as $Category)
-            <tr>
-              <td class="v-align-middle semi-bold">{{ Str::limit($Category->category_name, 50) }}</td>
-              <td class="v-align-middle text-center">
-                <div class="d-flex justify-content-center">
-                  <a href="{{ route('CategoryControllers.edit', $Category->slug) }}" class="btn btn-complete btn-cons btn-animated from-left fa fa-edit mx-2">
-                    <span>{{ __('Edit') }}</span>
-                  </a>
-                  <form action="{{ route('CategoryControllers.destroy', $Category->category_id) }}" method="POST" class="d-inline mx-2">
-                    @csrf
-                    @method('DELETE')
-                    <button type="submit" class="btn btn-danger btn-cons btn-animated from-top fa fa-remove" onclick="return confirm('{{ __('Are you sure you want to delete this item?') }}');">
-                      <span>{{ __('Delete') }}</span>
-                    </button>
-                  </form>
-                </div>
-              </td>
-            </tr>
-            @endforeach
-          </tbody>
-        </table>
-        <div class="float-right">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-hover mb-0 w-100" id="tableWithSearch" style="table-layout: auto; width: 100%;">
+            <thead>
+              <tr>
+                <th>{{ __('Category Name') }}</th>
+                <th class="text-center" style="width: 1%; white-space: nowrap;">{{ __('Action') }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              @foreach($CategoryControllers as $Category)
+              <tr>
+                <td class="v-align-middle semi-bold">{{ Str::limit($Category->category_name, 50) }}</td>
+                <td class="v-align-middle text-center">
+                  <div class="d-flex justify-content-center flex-nowrap align-items-center gap-2">
+                    <a href="{{ route('CategoryControllers.edit', $Category->slug) }}" class="btn btn-complete btn-cons btn-animated from-left fa fa-edit">
+                      <span>{{ __('Edit') }}</span>
+                    </a>
+                    <form action="{{ route('CategoryControllers.destroy', $Category->category_id) }}" method="POST" class="d-inline">
+                      @csrf
+                      @method('DELETE')
+                      <button type="submit" class="btn btn-danger btn-cons btn-animated from-top fa fa-remove" onclick="return confirm('{{ __('Are you sure you want to delete this item?') }}');">
+                        <span>{{ __('Delete') }}</span>
+                      </button>
+                    </form>
+                  </div>
+                </td>
+              </tr>
+              @endforeach
+            </tbody>
+          </table>
+        </div>
+        <div class="d-flex justify-content-end py-3 px-3">
           {{ $CategoryControllers->links() }}
         </div>
       </div>
