@@ -104,6 +104,25 @@ li {
     width: 180px;
 }
 
+@media (max-width: 991px) {
+    .header-section .logo {
+        padding-top: 12px;
+        padding-bottom: 10px;
+    }
+    .header-section .logo img#logo-header {
+        width: 120px;
+        max-width: 120px;
+        height: auto;
+    }
+}
+
+@media (max-width: 576px) {
+    .header-section .logo img#logo-header {
+        width: 100px;
+        max-width: 100px;
+    }
+}
+
 .footer-section .ft-logo .footer-logo img {
     width: 250px;
 }

@@ -281,6 +281,10 @@ return [
     'Find_Program_Package_desc' => 'Pilih paket program lengkap yang dirancang sesuai format acara — seminar, training, hingga talkshow.',
     'Find_Mentor_desc' => 'Temukan 500+ pembicara terverifikasi yang tepat sesuai tema dan kebutuhan acara Anda.',
 
+    'OptionsSection_Title_Before' => 'Layanan ',
+    'OptionsSection_Title_Accent' => 'Profesional',
+    'OptionsSection_Title_After' => ' Kami',
+    'OptionsSection_Description' => 'Rencanakan acara, temukan speaker, dan pilih paket program dalam satu platform.',
     'HomeCard1_CTA' => 'Rancang Acara',
     'HomeCard2_CTA' => 'Cari Speaker',
     'HomeCard3_CTA' => 'Lihat Program',

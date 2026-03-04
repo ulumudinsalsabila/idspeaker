@@ -281,6 +281,10 @@ return [
     'Find_Program_Package_desc' => 'Choose a complete program package designed for your event format—seminars, training, to talkshows.',
     'Find_Mentor_desc' => 'Find 500+ verified speakers that match your event theme and needs.',
 
+    'OptionsSection_Title_Before' => 'Our ',
+    'OptionsSection_Title_Accent' => 'Professional',
+    'OptionsSection_Title_After' => ' Services',
+    'OptionsSection_Description' => 'Plan your event, find speakers, and choose program packages—all in one platform.',
     'HomeCard1_CTA' => 'Plan Event',
     'HomeCard2_CTA' => 'Find Speaker',
     'HomeCard3_CTA' => 'View Programs',

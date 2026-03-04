@@ -112,7 +112,7 @@
 	$aboutTitle = option('AboutTitle_' . $aboutLocale) ?? option('AboutTitle_en') ?? __('main.About_Lifeguru');
 	$aboutDesc  = option('AboutDescription_' . $aboutLocale) ?? option('AboutDescription_en') ?? __('main.Description_About');
 @endphp
-<section class="spad" data-aos="fade-up" data-aos-delay="200" data-aos-duration="2000">
+<section class="spad home-about-section" data-aos="fade-up" data-aos-delay="200" data-aos-duration="2000">
 	<div class="container">
 		<div class="row">
 			<div class="col-lg-6">

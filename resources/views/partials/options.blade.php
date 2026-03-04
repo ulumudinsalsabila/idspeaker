@@ -16,6 +16,14 @@
 @endphp
 <section class="options-section set-bg spad aos-init aos-animate" data-aos="fade-up" data-aos-delay="200" data-aos-duration="2000">
 	<div class="container">
+		<div class="row">
+			<div class="col-lg-12">
+				<div class="options-section-header">
+					<h2 class="options-section-headline">{{ __('main.OptionsSection_Title_Before') }}<span class="options-section-headline-accent">{{ __('main.OptionsSection_Title_Accent') }}</span>{{ __('main.OptionsSection_Title_After') }}</h2>
+					<p class="options-section-subheadline">{{ __('main.OptionsSection_Description') }}</p>
+				</div>
+			</div>
+		</div>
 		<div class="row justify-content-center options-cards-row">
 			<div class="col-lg-4 col-md-6 mb-4 mb-lg-0">
 				<a href="{{ url('speakers') }}" class="options-card options-card-link">
