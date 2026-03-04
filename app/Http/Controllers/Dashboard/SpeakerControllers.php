@@ -34,6 +34,13 @@ class SpeakerControllers extends Controller
         return $digits !== '' ? $digits : '';
     }
 
+    /** Nilai siap simpan ke DB: integer atau null (kolom base_price BIGINT UNSIGNED) */
+    private function normalizeBasePriceForDb($value)
+    {
+        $digits = $this->normalizeBasePrice($value);
+        return $digits !== '' ? (int) $digits : null;
+    }
+
     /**
      * Show the middleware dashboard Super-Admin.
      *
@@ -123,7 +130,7 @@ class SpeakerControllers extends Controller
             'linkedin' => $request->linkedin,
             'youtube' => $request->youtube,
             'website' => $request->website,
-            'base_price' => $this->normalizeBasePrice($request->base_price),
+            'base_price' => $this->normalizeBasePriceForDb($request->base_price),
             'img_speaker' => $imgPath,
             'cv_path' => $cvPath,
             'location' => $request->location,
@@ -146,7 +153,7 @@ class SpeakerControllers extends Controller
      */
     public function edit($slug)
     {
-        //To Get All Speakers
+        // Load full speaker (semua kolom) + relasi topics agar form edit terisi lengkap
         $Speaker = Speaker::with('topics')->where('slug', '=', $slug)->firstOrFail();
         $ImageUpload = ImageUpload::max('id') + 1;
         $Cities = Instagram::all();
@@ -189,7 +196,7 @@ class SpeakerControllers extends Controller
         $Speaker->linkedin = $request->input('linkedin');
         $Speaker->youtube = $request->input('youtube');
         $Speaker->website = $request->input('website');
-        $Speaker->base_price = $this->normalizeBasePrice($request->input('base_price'));
+        $Speaker->base_price = $this->normalizeBasePriceForDb($request->input('base_price'));
         $Speaker->location = $request->input('location');
         $Speaker->experience_years = $request->input('experience_years');
 

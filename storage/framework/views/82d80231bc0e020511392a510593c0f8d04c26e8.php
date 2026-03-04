@@ -261,7 +261,12 @@ unset($__errorArgs, $__bag); ?>" required name="profession" id="profession" plac
                 <div class="col-md-6">
                   <div class="form-group form-group-default">
                     <label for="base_price"><?php echo e(__('Harga Dasar (Fee)')); ?></label>
-                    <input type="text" class="form-control" name="base_price" id="base_price" placeholder="Contoh: 5000000 atau Rp 5.000.000" value="<?php echo e(old('base_price', $speaker->base_price ?? '')); ?>">
+                    <?php
+                      $basePriceRaw = old('base_price', $speaker->base_price ?? '');
+                      $basePriceFormatted = $basePriceRaw !== '' && $basePriceRaw !== null ? 'Rp ' . number_format((int) preg_replace('/\D/', '', $basePriceRaw), 0, ',', '.') : '';
+                    ?>
+                    <input type="text" class="form-control input-nominal" name="base_price" id="base_price" placeholder="Contoh: 5.000.000" value="<?php echo e($basePriceFormatted); ?>" autocomplete="off">
+                    <small class="text-muted"><?php echo e(__('Format: Rp 5.000.000')); ?></small>
                   </div>
                 </div>
               </div>
@@ -280,6 +285,32 @@ unset($__errorArgs, $__bag); ?>" required name="profession" id="profession" plac
     </form>
   </div>
 </div>
+<script>
+(function() {
+  function initBasePriceFormat() {
+    var el = document.getElementById('base_price');
+    if (!el) return;
+    function formatNominal() {
+      var v = el.value.replace(/\D/g, '');
+      if (v === '') { el.value = ''; return; }
+      var n = parseInt(v, 10);
+      if (isNaN(n)) { el.value = ''; return; }
+      el.value = 'Rp ' + n.toLocaleString('id-ID');
+    }
+    el.addEventListener('blur', formatNominal);
+    el.addEventListener('keyup', function() {
+      var v = el.value;
+      if (v === '' || /^[\d\s.,Rp]+$/.test(v)) return;
+      el.value = v.replace(/\D/g, '');
+    });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initBasePriceFormat);
+  } else {
+    initBasePriceFormat();
+  }
+})();
+</script>
 <?php $__env->stopSection(); ?>
 
 <?php echo $__env->make('Dashboard.main', \Illuminate\Support\Arr::except(get_defined_vars(), ['__data', '__path']))->render(); ?><?php /**PATH /Volumes/Muhajir/Pribadi/idspeakers/well-known (1)/resources/views/Dashboard/SpeakerControllers/form.blade.php ENDPATH**/ ?>

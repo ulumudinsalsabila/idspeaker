@@ -128,29 +128,12 @@
                 <!-- ================================ SpeakerControllers Content End ======================== -->
             </tbody>
         </table>
-        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mt-3">
-          <div class="d-flex align-items-center gap-2">
-            <label class="mb-0 text-nowrap"><?php echo e(__('Per page')); ?>:</label>
-            <form method="GET" action="<?php echo e(route('SpeakerControllers.index')); ?>" class="d-inline" id="per-page-form">
-              <?php if(request('page')): ?>
-                <input type="hidden" name="page" value="1">
-              <?php endif; ?>
-              <select name="per_page" class="form-control form-control-sm d-inline-block" style="width: auto;" onchange="this.form.submit()">
-                <?php $__currentLoopData = $perPageOptions ?? [10, 25, 50, 100]; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $opt): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
-                  <option value="<?php echo e($opt); ?>" <?php echo e(($perPage ?? 10) == $opt ? 'selected' : ''); ?>><?php echo e($opt); ?></option>
-                <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
-              </select>
-            </form>
-            <span class="text-muted small">
-              <?php echo e(__('Showing')); ?> <?php echo e($SpeakerControllers->firstItem() ?? 0); ?>–<?php echo e($SpeakerControllers->lastItem() ?? 0); ?> <?php echo e(__('of')); ?> <?php echo e($SpeakerControllers->total()); ?>
-
-            </span>
-          </div>
-          <div class="pagination-wrap">
-            <?php echo e($SpeakerControllers->withQueryString()->links('pagination::bootstrap-4')); ?>
-
-          </div>
-        </div>
+        <?php echo $__env->make('Dashboard.partials.pagination', [
+          'paginator' => $SpeakerControllers,
+          'routeName' => 'SpeakerControllers.index',
+          'perPageOptions' => $perPageOptions ?? [10, 25, 50, 100],
+          'perPage' => $perPage ?? 10,
+        ], \Illuminate\Support\Arr::except(get_defined_vars(), ['__data', '__path']))->render(); ?>
       </div>
     </div>
     <!-- END card -->

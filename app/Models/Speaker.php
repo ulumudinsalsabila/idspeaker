@@ -43,6 +43,10 @@ class Speaker extends Model
         'slug', 'user_id', 'base_price'
     ];
 
+    protected $casts = [
+        'base_price' => 'integer',
+    ];
+
     public function user() {
         return $this->belongsTo(User::class, 'user_id');
     }
