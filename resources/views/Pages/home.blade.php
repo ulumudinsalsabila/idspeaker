@@ -22,9 +22,9 @@
 	<div class="container home-hero-search-container">
 		<div class="home-hero-search-grid">
 			<div class="home-hero-search-content">
-				<h1 class="home-hero-headline">{{ __('main.Hero_Headline') }}</h1>
-				<p class="home-hero-subheadline">{{ __('main.Hero_Subheadline') }}</p>
-				<div class="home-search-card">
+				<h1 class="home-hero-headline" data-aos="fade-up" data-aos-duration="700" data-aos-easing="ease-out" data-aos-offset="80">{{ __('main.Hero_Headline_Before') }}<span class="home-hero-headline-accent">{{ __('main.Hero_Headline_Accent') }}</span>{{ __('main.Hero_Headline_After') }}</h1>
+				<p class="home-hero-subheadline" data-aos="fade-up" data-aos-duration="700" data-aos-easing="ease-out" data-aos-delay="100" data-aos-offset="80">{{ __('main.Hero_Subheadline') }}</p>
+				<div class="home-search-card" data-aos="fade-up" data-aos-duration="700" data-aos-easing="ease-out" data-aos-delay="200" data-aos-offset="80">
 					<form action="{{ route('speakers') }}" method="GET" id="home-search-form" class="home-search-form">
 						<div class="home-search-row">
 							<div class="home-search-input-wrap">
@@ -66,7 +66,7 @@
 				</div>
 			</div>
 			<div class="home-hero-search-visual">
-				<div class="home-hero-visual-frame">
+				<div class="home-hero-visual-frame" data-aos="fade-left" data-aos-duration="700" data-aos-easing="ease-out" data-aos-delay="250" data-aos-offset="80">
 					@if(!empty($speakers) && count($speakers) >= 2)
 						<div class="home-hero-speaker-collage">
 							@foreach(array_slice($speakers, 0, 4) as $s)
@@ -88,15 +88,15 @@
 <section class="home-trust-signals">
 	<div class="container">
 		<div class="home-trust-grid">
-			<div class="home-trust-item">
+			<div class="home-trust-item" data-aos="fade-up" data-aos-duration="600" data-aos-easing="ease-out" data-aos-delay="0" data-aos-offset="60">
 				<span class="home-trust-icon"><i class="fa fa-users"></i></span>
 				<span class="home-trust-text"><span class="home-trust-number">{{ __('main.Trust_500_Number') }}</span> <span class="home-trust-label">{{ __('main.Trust_500_Label') }}</span></span>
 			</div>
-			<div class="home-trust-item">
+			<div class="home-trust-item" data-aos="fade-up" data-aos-duration="600" data-aos-easing="ease-out" data-aos-delay="100" data-aos-offset="60">
 				<span class="home-trust-icon"><i class="fa fa-calendar"></i></span>
 				<span class="home-trust-text"><span class="home-trust-number">{{ __('main.Trust_300_Number') }}</span> <span class="home-trust-label">{{ __('main.Trust_300_Label') }}</span></span>
 			</div>
-			<div class="home-trust-item">
+			<div class="home-trust-item" data-aos="fade-up" data-aos-duration="600" data-aos-easing="ease-out" data-aos-delay="200" data-aos-offset="60">
 				<span class="home-trust-icon"><i class="fa fa-building"></i></span>
 				<span class="home-trust-text"><span class="home-trust-label">{{ __('main.Trust_Corporate') }}</span></span>
 			</div>

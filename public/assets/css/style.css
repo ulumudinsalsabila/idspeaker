@@ -1477,12 +1477,13 @@ ol {
 }
 
 /*---------------------
-  Testimonial Section
+  Testimonial Section (soft pinkish-white bg)
 -----------------------*/
 
 .testimonial-section {
     padding-bottom: 40px;
     overflow: hidden;
+    background: #fdf8f8;
 }
 
 .testimonial-section .section-title {

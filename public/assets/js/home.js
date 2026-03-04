@@ -6,7 +6,10 @@
 
     if (typeof AOS !== 'undefined') {
         AOS.init({
-            duration: 3000
+            duration: 800,
+            easing: 'ease-out',
+            offset: 60,
+            once: true
         });
     }
 
