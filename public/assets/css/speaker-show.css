@@ -1,0 +1,48 @@
+/**
+ * Speaker show page (detail) styles.
+ * No inline styles in blade - all styling here.
+ */
+
+/* Profile card header with background */
+.profile-card.speaker-detail-card {
+    background: url('https://cdn.prod.website-files.com/6350fb37e2d185647cd723a2/64a18415a9833a36d27f63e7_sh-img%20default.png') no-repeat center top/100% 50%;
+    position: relative;
+    padding-top: 100px;
+}
+
+/* Main speaker photo inside profile card */
+.profile-card.speaker-detail-card .profile-img {
+    position: absolute;
+    top: 50%;
+    left: 20px;
+    transform: translateY(-50%);
+    z-index: 2;
+    border-radius: 50%;
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border: 5px solid white;
+}
+
+/* Right sidebar - recommendations */
+.speaker-recommendations-sidebar {
+    text-align: center;
+}
+
+/* Package poster: show image when poster exists */
+.preview-container-poster.has-poster .preview-image-poster {
+    display: block;
+}
+
+.preview-container-poster.has-poster .placeholder-text {
+    display: none;
+}
+
+/* Package poster: show placeholder when no poster */
+.preview-container-poster.no-poster .preview-image-poster {
+    display: none;
+}
+
+.preview-container-poster.no-poster .placeholder-text {
+    display: flex;
+}

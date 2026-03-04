@@ -1,5 +1,9 @@
 @extends('layouts.main')
 
+@section('css')
+    <link rel="stylesheet" href="{{ asset('assets/css/speaker-show.css') }}" type="text/css">
+@endsection
+
 @section('content')
 <!-- ===================================== Content Start =========================================== -->
 <span class="display-zero" hidden>{{ $Locale = LaravelLocalization::getCurrentLocale() }}</span>
@@ -15,8 +19,8 @@
 
     <div class="row">
         <div class="col-12">
-            <div class="card profile-card" style="background: url('https://cdn.prod.website-files.com/6350fb37e2d185647cd723a2/64a18415a9833a36d27f63e7_sh-img%20default.png') no-repeat center top/100% 50%; position: relative; padding-top: 100px;">
-                <img src="{{ $speaker->img_speaker ? asset($speaker->img_speaker) : asset('images/6207bf1db095b5ed03009757b35.jpg') }}" alt="" class="profile-img" style="position: absolute; top: 50%; left: 20px; transform: translateY(-50%); z-index: 2; border-radius: 50%; width: 150px; height: 150px; object-fit: cover; border: 5px solid white;">
+            <div class="card profile-card speaker-detail-card">
+                <img src="{{ $speaker->img_speaker ? asset($speaker->img_speaker) : asset('images/6207bf1db095b5ed03009757b35.jpg') }}" alt="" class="profile-img">
                 <h2 class="detail-speaker-name">{!! $speaker->speaker_name !!}</h2>
                 <p class="detail-profession">{{ $speaker->profession }}</p>
                 <div class="row">
@@ -46,30 +50,27 @@
         <div class="col-md-9">
             <!-- Topic Card -->
             <div class="card mb-4">
-            <div class="card-body">
+                <div class="card-body">
+                    <h4 class="card-title">Topik Keahlian</h4>
+                    <div class="tags">
+                        <div class="si-tag-wrapper">
+                            @php
+                                $tags = explode(',', $speaker->topic_names);
+                                $totalTags = count($tags);
+                            @endphp
 
-            <h4 class="card-title">Topik Keahlian</h4>
-                <div class="tags">
-                    <div class="si-tag-wrapper">
-                        @php
-                            // Pisahkan string 'tag' menjadi array berdasarkan koma
-                            $tags = explode(',', $speaker->topic_names);
-                            // Hitung jumlah tag
-                            $totalTags = count($tags);
-                        @endphp
-
-                        @if($totalTags > 0 && current($tags) != '')
-                            @foreach($tags as $tag)
-                                <div class="si-tag-profile">
-                                    {{ trim($tag) }} <!-- Tampilkan setiap tag, hapus spasi ekstra -->
-                                </div>
-                            @endforeach
-                        @else 
-                            <p>Belum ada topik keahlian</p>
-                        @endif
+                            @if($totalTags > 0 && current($tags) != '')
+                                @foreach($tags as $tag)
+                                    <div class="si-tag-profile">
+                                        {{ trim($tag) }}
+                                    </div>
+                                @endforeach
+                            @else
+                                <p>Belum ada topik keahlian</p>
+                            @endif
+                        </div>
                     </div>
                 </div>
-            </div>
             </div>
 
             <!-- Bio Card -->
@@ -95,15 +96,12 @@
                                 @break
                             @endif
                             <a href="{{ route('package-program', ['slug' => $packageProgram->event_name], false) }}" class="package-link">
-                                <div class="preview-container-poster mr-4" id="previewContainer"> <!-- 120x140 smallest -->
-                                    <img id="previewImagePoster" 
-                                        src="{{ $packageProgram->event_poster ? asset('assets/images/event-poster/' . $packageProgram->event_poster) : '' }}" 
-                                        alt="Preview Poster" 
-                                        class="preview-image-poster" 
-                                        style="display: {{ isset($packageProgram->event_poster) ? 'block' : 'none' }};">
-                                    <div id="placeholderText" 
-                                        class="placeholder-text" 
-                                        style="display: {{ isset($packageProgram->event_poster) ? 'none' : 'flex' }};">
+                                <div class="preview-container-poster mr-4 {{ $packageProgram->event_poster ? 'has-poster' : 'no-poster' }}" id="previewContainer">
+                                    <img id="previewImagePoster"
+                                        src="{{ $packageProgram->event_poster ? asset('assets/images/event-poster/' . $packageProgram->event_poster) : '' }}"
+                                        alt="Preview Poster"
+                                        class="preview-image-poster">
+                                    <div id="placeholderText" class="placeholder-text">
                                         Belum ada poster acara
                                     </div>
                                 </div>
@@ -149,7 +147,7 @@
         </div>
 
         <!-- Right Side (Small Cards) -->
-        <div class="col-md-3" style="text-align: center;">
+        <div class="col-md-3 speaker-recommendations-sidebar">
             <h5>Rekomendasi Lainnya</h5>
             <div class="recommendations">
                 @foreach($randomSpeakers as $randSpeaker)
