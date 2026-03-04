@@ -212,8 +212,13 @@
     color: rgba(255, 255, 255, 0.7);
 }
 
-/* ========== SEARCH BAR — floating card (analisis detail) ========== */
+/* ========== SEARCH SECTION — pakai komponen home (home-search-* dari home.css) ========== */
 .speakers-search-section {
+    --home-primary: #E63946;
+    --home-primary-dark: #c1121f;
+    --home-bg: #ffffff;
+    --home-bg-soft: #fafafa;
+    --home-border: #e2e8f0;
     position: relative;
     margin-top: -40px;
     padding: 3rem 0 2.25rem;
@@ -223,7 +228,7 @@
 .speakers-search-bg {
     position: absolute;
     inset: 0;
-    background: #F5F4F2;
+    background: #ffffff;
     z-index: 0;
     border-radius: 24px 24px 0 0;
 }
@@ -234,155 +239,55 @@
     margin: 0 48px;
 }
 
-/* Card: putih, radius 20px, shadow, padding 28px 32px */
-.speakers-search-card {
-    position: relative;
-    z-index: 10;
-    background: #FFFFFF;
-    border-radius: 20px;
-    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.10);
-    padding: 28px 32px;
-    width: 100%;
-    max-width: 960px;
-    margin: 0 auto;
+/* Row: input + tombol Filter (1fr auto, sama seperti home) */
+.page-speakers .home-search-row-speakers {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.65rem;
+    align-items: stretch;
 }
 
-/* Baris 1: search input + tombol filter, gap 12px */
-.speakers-search-row {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 16px;
+.page-speakers .home-search-row-speakers .home-search-btn {
+    align-self: center;
 }
 
-/* Search input: off-white #F5F4F2, icon absolute kiri 16px, 52–56px height */
-.speakers-search-input-wrap {
-    position: relative;
-    flex: 1;
-    min-width: 0;
-    display: flex;
-    align-items: center;
-    background: #F5F4F2;
-    border: 1px solid #E5E3DF;
-    border-radius: 12px;
-    min-height: 52px;
-    padding: 0 16px 0 44px;
-    transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+/* Chip kategori: scroll horizontal + fade kanan */
+.page-speakers .home-search-trending-tags-speakers {
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 4px;
 }
 
-.speakers-search-input-wrap:focus-within {
-    border-color: #CC0000;
-    background: #FFFFFF;
-    box-shadow: 0 0 0 3px rgba(204, 0, 0, 0.10);
-    outline: none;
+.page-speakers .home-search-trending-tags-speakers::-webkit-scrollbar {
+    display: none;
 }
 
-.speakers-search-input-wrap .fa-search {
-    position: absolute;
-    left: 16px;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 18px;
-    height: 18px;
-    font-size: 18px;
-    color: #CC0000;
-    pointer-events: none;
-}
-
-.speakers-search-input {
-    flex: 1;
-    min-width: 0;
-    border: none;
-    background: transparent;
-    font-size: 15px;
-    font-weight: 400;
-    color: #111111;
-    padding: 0.5rem 0;
-}
-
-.speakers-search-input::placeholder {
-    color: #AAAAAA;
-}
-
-.speakers-search-input:focus {
-    outline: none;
-}
-
-/* Tombol Filter: 52–56px, #CC0000, icon 16px, hover #A30D24 + lift */
-.speakers-btn-filter {
+.page-speakers .home-search-trending-tag {
     flex-shrink: 0;
-    min-width: 110px;
-    min-height: 52px;
-    height: 52px;
-    background: #CC0000;
-    color: #FFFFFF;
-    border: none;
-    padding: 0 24px;
-    border-radius: 10px;
-    font-size: 15px;
-    font-weight: 600;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    cursor: pointer;
-    white-space: nowrap;
-    transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.speakers-btn-filter .fa-filter {
-    font-size: 16px;
-    color: #FFFFFF;
+/* Chip aktif (Semua / kategori terpilih): merah */
+.page-speakers .home-search-trending-tag.active {
+    background: var(--home-primary);
+    border-color: var(--home-primary);
+    color: #fff;
 }
 
-.speakers-btn-filter:hover {
-    background: #A30D24;
-    color: #FFFFFF;
-    transform: translateY(-1px);
-    box-shadow: 0 4px 16px rgba(204, 0, 0, 0.35);
+.page-speakers .home-search-trending {
+    position: relative;
 }
 
-/* Baris 2: chip kategori, gap 8px, wrap */
-.speakers-chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    align-items: center;
-}
-
-.speakers-chip {
-    padding: 10px 20px;
-    border-radius: 999px;
-    font-size: 14px;
-    font-weight: 500;
-    border: 1px solid #E0DEDA;
-    background: #FFFFFF;
-    color: #333333;
-    cursor: pointer;
-    transition: all 0.2s ease;
-}
-
-.speakers-chip i {
-    margin-right: 0.35rem;
-    color: inherit;
-    font-size: 14px;
-}
-
-.speakers-chip.active {
-    background: #CC0000;
-    color: #FFFFFF;
-    border-color: #CC0000;
-    font-weight: 700;
-}
-
-.speakers-chip.active i {
-    color: #FFFFFF;
-}
-
-.speakers-chip:hover:not(.active) {
-    border-color: #CC0000;
-    color: #CC0000;
-    background: #FFF5F6;
+.page-speakers .home-search-trending::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 4px;
+    width: 40px;
+    background: linear-gradient(to right, rgba(255,255,255,0), #fff);
+    pointer-events: none;
 }
 
 /* ========== SECTION LIST - grid rapi ========== */
@@ -682,8 +587,17 @@
         margin-right: 1rem;
     }
 
-    .speakers-search-card {
-        padding: 1.25rem 1.25rem;
+    .page-speakers .home-search-card {
+        padding: 1.25rem 1rem;
+    }
+
+    .page-speakers .home-search-row-speakers {
+        grid-template-columns: 1fr;
+    }
+
+    .page-speakers .home-search-btn {
+        width: 100%;
+        justify-content: center;
     }
 
     .speakers-hero-title {
@@ -700,15 +614,6 @@
 
     .speakers-hero-stat-label {
         font-size: 0.875rem;
-    }
-
-    .speakers-search-row {
-        flex-direction: column;
-        align-items: stretch;
-    }
-
-    .speakers-btn-filter {
-        justify-content: center;
     }
 
     .speakers-list-section .row#speakers-list {

@@ -39,30 +39,36 @@
     </div>
 </section>
 
-<!-- Search section: overlap ke hero -->
+<!-- Search section: sama seperti home (home-search-card, home-search-form, dll.) -->
 <section class="speakers-search-section">
     <div class="speakers-search-bg"></div>
     <div class="speakers-search-container">
-        <form id="searchForm" class="speakers-search-card">
-            <input type="hidden" name="category" id="categorySelect" value="{{ request('category', 'all') }}">
-            <input type="hidden" name="topic" id="topicSelect" value="all">
-            <input type="hidden" name="searchby" value="all">
-            <div class="speakers-search-row">
-                <div class="speakers-search-input-wrap">
-                    <i class="fa fa-search" aria-hidden="true"></i>
-                    <input type="text" id="keyword" name="keyword" value="{{ session()->pull('keyword') ?? request('keyword') }}" placeholder="Cari pembicara berdasarkan nama, topik, atau keahlian..." class="speakers-search-input">
+        <div class="home-search-card">
+            <form id="searchForm" class="home-search-form">
+                <input type="hidden" name="category" id="categorySelect" value="{{ request('category', 'all') }}">
+                <input type="hidden" name="topic" id="topicSelect" value="all">
+                <input type="hidden" name="searchby" value="all">
+                <div class="home-search-row home-search-row-speakers">
+                    <div class="home-search-input-wrap">
+                        <span class="home-search-icon" aria-hidden="true"><i class="fa fa-search"></i></span>
+                        <input type="text" id="keyword" name="keyword" value="{{ session()->pull('keyword') ?? request('keyword') }}" class="home-search-input" placeholder="Cari pembicara berdasarkan nama, topik, atau keahlian..." autocomplete="off">
+                    </div>
+                    <button type="submit" class="home-search-btn">
+                        <i class="fa fa-search"></i>
+                        <span>Filter</span>
+                    </button>
                 </div>
-                <button type="submit" class="speakers-btn-filter">
-                    <i class="fa fa-filter" aria-hidden="true"></i> Filter
-                </button>
-            </div>
-            <div class="speakers-chips">
-                <button type="button" class="speakers-chip {{ !request('category') || request('category') == 'all' ? 'active' : '' }}" data-category="all"><i class="fa fa-fire" aria-hidden="true"></i> Semua</button>
-                @foreach($categories as $category)
-                <button type="button" class="speakers-chip {{ request('category') == $category->category_name ? 'active' : '' }}" data-category="{{ $category->category_name }}">{{ $category->category_name }}</button>
-                @endforeach
-            </div>
-        </form>
+                <div class="home-search-trending">
+                    <span class="home-search-trending-label"><i class="fa fa-fire"></i> Kategori</span>
+                    <div class="home-search-trending-tags home-search-trending-tags-speakers">
+                        <button type="button" class="home-search-trending-tag {{ !request('category') || request('category') == 'all' ? 'active' : '' }}" data-category="all">Semua</button>
+                        @foreach($categories as $category)
+                        <button type="button" class="home-search-trending-tag {{ request('category') == $category->category_name ? 'active' : '' }}" data-category="{{ $category->category_name }}">{{ $category->category_name }}</button>
+                        @endforeach
+                    </div>
+                </div>
+            </form>
+        </div>
     </div>
 </section>
 
@@ -141,11 +147,12 @@
             }
 
             function bindChipClick() {
-                $('.speakers-chip').off('click').on('click', function(e) {
+                $('.home-search-trending-tag').off('click').on('click', function(e) {
                     e.preventDefault();
                     var cat = $(this).data('category');
+                    if (cat === undefined) return;
                     $('#categorySelect').val(cat);
-                    $('.speakers-chip').removeClass('active');
+                    $('.home-search-trending-tag').removeClass('active');
                     $(this).addClass('active');
                     page = 2;
                     fetchData(1, getFilters());
