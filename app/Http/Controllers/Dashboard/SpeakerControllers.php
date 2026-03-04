@@ -21,7 +21,10 @@ class SpeakerControllers extends Controller
     private function isAdmin()
     {
         $role = Auth::user()->role ?? null;
-        return $role && $role->group_role === 'superadmin';
+        if (!$role) {
+            return false;
+        }
+        return $role->group_role === 'superadmin' || $role->role_name === 'Admin';
     }
 
     /** Normalisasi nominal: hanya angka, untuk disimpan ke base_price */

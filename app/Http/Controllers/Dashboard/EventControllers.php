@@ -18,6 +18,15 @@ use App\Instagram;
 
 class EventControllers extends Controller
 {
+    /** Apakah user saat ini admin (bisa lihat semua package/event) — logic sama dengan SpeakerControllers */
+    private function isAdmin()
+    {
+        $role = Auth::user()->role ?? null;
+        if (!$role) {
+            return false;
+        }
+        return $role->group_role === 'superadmin' || $role->role_name === 'Admin';
+    }
 
     /**
      * Show the middleware dashboard Super-Admin.
@@ -28,8 +37,10 @@ class EventControllers extends Controller
     {
         // $this->middleware(['auth','role_or_permission:Super-Admin|edit articles']);
     }
+
     /**
      * Display a listing of the resource.
+     * Admin (group_role superadmin) lihat semua; non-admin hanya event yang di-reserve sendiri (user_reservation_id).
      *
      * @return \Illuminate\Http\Response
      */
@@ -41,8 +52,7 @@ class EventControllers extends Controller
             $perPage = 10;
         }
         $query = Event::with('eventCategory')->orderByDesc('event_id');
-        // Admin melihat semua package/event; role lain hanya event milik mereka
-        if (!Auth::user()->hasRole('Admin')) {
+        if (!$this->isAdmin()) {
             $query->where('user_reservation_id', Auth::user()->user_id);
         }
         $EventControllers = $query->paginate($perPage)->withQueryString();
