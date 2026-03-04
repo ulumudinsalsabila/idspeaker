@@ -8,7 +8,8 @@
 <!-- Footer Section Begin -->
 <footer class="footer-section">
     <div class="container">
-<!-- Splide Container -->
+<!-- Partner / Dipercaya oleh -->
+<p class="footer-partner-label">Dipercaya oleh</p>
 <div id="partner-carousel" class="splide">
   <div class="splide__track">
     <ul class="splide__list">

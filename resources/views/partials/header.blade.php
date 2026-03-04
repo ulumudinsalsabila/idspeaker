@@ -1,5 +1,5 @@
 @php
-    $isHeroPage = request()->is('/') || request()->is('id') || request()->is('en') || request()->is('speakers') || request()->is('id/speakers') || request()->is('en/speakers') || request()->is('package-program') || request()->is('id/package-program') || request()->is('en/package-program');
+    $isHeroPage = request()->is('/') || request()->is('id') || request()->is('en') || request()->is('speakers') || request()->is('id/speakers') || request()->is('en/speakers') || request()->is('package-program') || request()->is('id/package-program') || request()->is('en/package-program') || request()->is('about-us') || request()->is('id/about-us') || request()->is('en/about-us');
 @endphp
 <!-- Header Section Begin -->
 <header class="header-section {{ $isHeroPage ? '' : (last(request()->segments()) != LaravelLocalization::setLocale() ? 'header-normal' : '') }}">

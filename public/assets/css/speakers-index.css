@@ -3,13 +3,17 @@
  */
 
 /* Isolasi halaman: tidak overflow, container konsisten */
-.page-speakers {
+.page-speakers,
+.page-about-us {
     overflow-x: hidden;
 }
 
 .page-speakers .speakers-hero-container,
 .page-speakers .speakers-search-container,
-.page-speakers .speakers-list-section .container {
+.page-speakers .speakers-list-section .container,
+.page-about-us .speakers-hero-container,
+.page-about-us .speakers-list-section .container,
+.page-about-us .about-content-section .container {
     box-sizing: border-box;
     width: 100%;
     max-width: 1140px;
@@ -20,38 +24,47 @@
 }
 
 /* ========== Navbar: height 64px, padding 48px, teks putih ========== */
-.page-speakers .header-section {
+.page-speakers .header-section,
+.page-about-us .header-section {
     background-color: transparent !important;
     border-bottom: none !important;
     z-index: 100;
     min-height: 64px;
 }
 
-.page-speakers .header-section .container {
+.page-speakers .header-section .container,
+.page-about-us .header-section .container {
     padding-left: 48px;
     padding-right: 48px;
 }
 
-.page-speakers .header-section.sticky {
+.page-speakers .header-section.sticky,
+.page-about-us .header-section.sticky {
     background-color: #ffffff !important;
     border-bottom: 1px solid #e5e5e5 !important;
 }
 
 .page-speakers .header-section .nav-menu .mainmenu ul li a,
 .page-speakers .header-section .logo a,
-.page-speakers .header-section .nav-menu .mainmenu ul li a span {
+.page-speakers .header-section .nav-menu .mainmenu ul li a span,
+.page-about-us .header-section .nav-menu .mainmenu ul li a,
+.page-about-us .header-section .logo a,
+.page-about-us .header-section .nav-menu .mainmenu ul li a span {
     color: rgba(255, 255, 255, 0.8) !important;
     font-size: 14px;
     font-weight: 500;
 }
 
 .page-speakers .header-section .nav-menu .mainmenu ul li.active a,
-.page-speakers .header-section .nav-menu .mainmenu ul li a:hover {
+.page-speakers .header-section .nav-menu .mainmenu ul li a:hover,
+.page-about-us .header-section .nav-menu .mainmenu ul li.active a,
+.page-about-us .header-section .nav-menu .mainmenu ul li a:hover {
     color: #ffffff !important;
     font-weight: 700;
 }
 
-.page-speakers .header-section .nav-menu .mainmenu ul li.language-switcher > a .nav-lang-dot {
+.page-speakers .header-section .nav-menu .mainmenu ul li.language-switcher > a .nav-lang-dot,
+.page-about-us .header-section .nav-menu .mainmenu ul li.language-switcher > a .nav-lang-dot {
     display: inline-block;
     width: 8px;
     height: 8px;
@@ -63,11 +76,15 @@
 
 .page-speakers .header-section.sticky .nav-menu .mainmenu ul li a,
 .page-speakers .header-section.sticky .logo a,
-.page-speakers .header-section.sticky .nav-menu .mainmenu ul li a span {
+.page-speakers .header-section.sticky .nav-menu .mainmenu ul li a span,
+.page-about-us .header-section.sticky .nav-menu .mainmenu ul li a,
+.page-about-us .header-section.sticky .logo a,
+.page-about-us .header-section.sticky .nav-menu .mainmenu ul li a span {
     color: #171822 !important;
 }
 
-.page-speakers .header-section.sticky .nav-menu .mainmenu ul li a:hover {
+.page-speakers .header-section.sticky .nav-menu .mainmenu ul li a:hover,
+.page-about-us .header-section.sticky .nav-menu .mainmenu ul li a:hover {
     color: #CC0000 !important;
 }
 
@@ -728,4 +745,109 @@
     .speaker-card-v2-photo {
         height: 280px;
     }
+}
+
+/* ========== About Us: timeline icons, Mengapa Memilih Kami, kontak minimal ========== */
+.page-about-us .story-item-with-icon {
+    position: relative;
+    padding-left: 2.5rem;
+}
+.page-about-us .story-item-icon {
+    position: absolute;
+    left: 0;
+    top: 0.1rem;
+    width: 2rem;
+    height: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(204, 0, 0, 0.12);
+    color: #CC0000;
+    border-radius: 50%;
+    font-size: 1rem;
+}
+.page-about-us .about-why-card {
+    text-align: center;
+    padding: 1.5rem 1rem;
+    background: #f8f8f8;
+    border-radius: 8px;
+    height: 100%;
+}
+.page-about-us .about-why-icon {
+    color: #CC0000;
+    font-size: 1.75rem;
+    margin-bottom: 0.75rem;
+}
+.page-about-us .about-why-card h4 {
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+}
+.page-about-us .about-why-card p {
+    font-size: 0.9rem;
+    color: #555;
+    margin: 0;
+}
+.page-about-us .about-contact-minimal .about-contact-text {
+    margin: 0;
+    font-size: 1rem;
+}
+.page-about-us .ta-role {
+    font-weight: 600;
+    color: #333;
+}
+
+/* CTA Section (ganti form Hubungi Kami): tombol utama + kontak */
+.page-about-us .about-cta-section {
+    padding-top: 2rem;
+    padding-bottom: 3rem;
+}
+.page-about-us .about-cta-title {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #171822;
+    margin-bottom: 0.75rem;
+}
+.page-about-us .about-cta-sub {
+    font-size: 1.05rem;
+    color: #555;
+    margin-bottom: 1.5rem;
+    max-width: 36em;
+    margin-left: auto;
+    margin-right: auto;
+}
+.page-about-us .about-cta-btn {
+    display: inline-block;
+    background: #CC0000 !important;
+    background-image: none !important;
+    color: #fff !important;
+    font-size: 1.1rem;
+    font-weight: 600;
+    padding: 14px 32px;
+    border-radius: 50px;
+    text-decoration: none;
+    transition: background 0.2s;
+}
+.page-about-us .about-cta-btn:hover {
+    background: #a30000 !important;
+    background-image: none !important;
+    color: #fff !important;
+}
+.page-about-us .about-cta-contact {
+    margin-top: 1.25rem;
+    margin-bottom: 0.5rem;
+    font-size: 0.95rem;
+    color: #666;
+}
+.page-about-us .about-cta-contact a {
+    color: #CC0000;
+    font-weight: 500;
+}
+.page-about-us .about-cta-contact a:hover {
+    text-decoration: underline;
+}
+.page-about-us .about-cta-trust {
+    margin-top: 0.75rem;
+    margin-bottom: 0;
+    font-size: 0.8125rem;
+    color: #888;
 }
