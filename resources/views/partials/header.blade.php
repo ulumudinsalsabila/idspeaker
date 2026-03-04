@@ -34,8 +34,10 @@
                             <span>{{\Illuminate\Support\Str::before(auth()->user()->fullname, ' ')}} &nbsp;<i class="fa fa-caret-down"></i></span>
                         </a>
                         <ul class="dropdown">
-                            <li><a href="{{ url('/profile') }}">Profil</a></li>
+                            <li><a href="{{ (auth()->user()->role->role_name ?? '') === 'Admin' ? url('/admin') : url('/profile') }}">Profil</a></li>
+                            @if((auth()->user()->role->role_name ?? '') !== 'Admin')
                             <li><a href="{{ route('user.reservation') }}">Reservasi Saya</a></li>
+                            @endif
                             <li><a href="{{ route('logout') }}" data-submit-logout>Logout</a></li>
                         </ul>
                         <form id="logout-form" action="{{ route('logout') }}" method="POST" class="display-zero">

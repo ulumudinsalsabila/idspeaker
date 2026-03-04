@@ -73,6 +73,7 @@ class Kernel extends HttpKernel
         'localeCookieRedirect'    => \Mcamara\LaravelLocalization\Middleware\LocaleCookieRedirect::class,
         'localeViewPath'          => \Mcamara\LaravelLocalization\Middleware\LaravelLocalizationViewPath::class,
         'customRole' => \App\Http\Middleware\CheckRole::class,
+        'redirectAdminFromProfile' => \App\Http\Middleware\RedirectAdminFromProfile::class,
     ];
 
     /**

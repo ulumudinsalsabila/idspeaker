@@ -56,7 +56,7 @@ class LoginController extends Controller
         if ($roleName) {
             switch ($roleName) {
                 case 'Admin':
-                    return redirect('/Dashboard/TopicControllers');
+                    return redirect('/admin');
                 case 'Agent':
                     return redirect('/Dashboard/SpeakerControllers');
                 case 'Company':

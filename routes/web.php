@@ -121,7 +121,7 @@ Route::post('/register/agent', [RegisterController::class, 'registerAgent'])->na
 Route::post('/register/company', [RegisterController::class, 'registerCompany'])->name('register.company.submit');
 Route::post('/register/admin', [RegisterController::class, 'registerAdmin'])->name('register.admin.submit');
 
-Route::get('/profile', [UserProfile::class, 'profile'])->middleware('customRole:user')->name('user.profile');
+Route::get('/profile', [UserProfile::class, 'profile'])->middleware(['auth', 'redirectAdminFromProfile', 'customRole:user'])->name('user.profile');
 Route::post('/update-profile', [UserProfile::class, 'updateProfile'])->middleware('customRole:user')->name('user.update-profile');
 Route::post('/update-photo', [UserProfile::class, 'updatePhoto'])->middleware('customRole:user')->name('user.update-photo');
 Route::get('/my-reservation', [UserProfile::class, 'myReservation'])->middleware('customRole:user')->name('user.reservation');
