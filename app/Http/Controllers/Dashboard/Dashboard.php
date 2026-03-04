@@ -13,7 +13,6 @@ use App\Models\Event;
 use App\Models\Topic;
 use App\Models\EventCategory;
 use App\Models\ActivityLog;
-use App\Reservation;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
 
@@ -26,12 +25,6 @@ class Dashboard extends Controller
      */
     public function index()
     {
-        $reservationsCount = 0;
-        try {
-            $reservationsCount = Reservation::count();
-        } catch (\Throwable $e) {
-        }
-
         $stats = [
             'users'        => User::count(),
             'speakers'     => Speaker::count(),
@@ -39,7 +32,7 @@ class Dashboard extends Controller
             'topics'       => Topic::count(),
             'categories'   => EventCategory::count(),
             'messages'     => Message::count(),
-            'reservations' => $reservationsCount,
+            'reservations' => Event::count(),
             'ads'          => AdSense::count(),
             'instagrams'   => Instagram::count(),
         ];
