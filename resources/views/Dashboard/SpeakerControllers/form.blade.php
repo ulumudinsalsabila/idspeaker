@@ -118,8 +118,12 @@
                 </div>
               </div>
               <div class="form-group form-group-default">
-                <label for="description">{{ __('Bio / Deskripsi Lengkap') }}</label>
-                <textarea class="form-control" name="description" id="description" rows="4" placeholder="Pengalaman, keahlian, pencapaian...">{{ old('description', $speaker->description ?? '') }}</textarea>
+                <label for="summernote">{{ __('Bio / Deskripsi Lengkap') }}</label>
+                <div class="summernote-wrapper">
+                  <textarea class="form-control @error('description') is-invalid @enderror" id="summernote" name="description" rows="4" placeholder="Pengalaman, keahlian, pencapaian...">{!! old('description', $speaker->description ?? '') !!}</textarea>
+                </div>
+                @error('description') <div class="invalid-feedback d-block">{{ $message }}</div> @enderror
+                <small class="text-muted">{{ __('Anda bisa pakai bold, list, dan link. Sama seperti deskripsi package.') }}</small>
               </div>
             </div>
           </div>
