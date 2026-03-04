@@ -1,0 +1,732 @@
+/**
+ * Speakers index - hero merah + search section. Rapi, tidak berantakan.
+ */
+
+/* Isolasi halaman: tidak overflow, container konsisten */
+.page-speakers {
+    overflow-x: hidden;
+}
+
+.page-speakers .speakers-hero-container,
+.page-speakers .speakers-search-container,
+.page-speakers .speakers-list-section .container {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 1140px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+}
+
+/* ========== Navbar: height 64px, padding 48px, teks putih ========== */
+.page-speakers .header-section {
+    background-color: transparent !important;
+    border-bottom: none !important;
+    z-index: 100;
+    min-height: 64px;
+}
+
+.page-speakers .header-section .container {
+    padding-left: 48px;
+    padding-right: 48px;
+}
+
+.page-speakers .header-section.sticky {
+    background-color: #ffffff !important;
+    border-bottom: 1px solid #e5e5e5 !important;
+}
+
+.page-speakers .header-section .nav-menu .mainmenu ul li a,
+.page-speakers .header-section .logo a,
+.page-speakers .header-section .nav-menu .mainmenu ul li a span {
+    color: rgba(255, 255, 255, 0.8) !important;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.page-speakers .header-section .nav-menu .mainmenu ul li.active a,
+.page-speakers .header-section .nav-menu .mainmenu ul li a:hover {
+    color: #ffffff !important;
+    font-weight: 700;
+}
+
+.page-speakers .header-section .nav-menu .mainmenu ul li.language-switcher > a .nav-lang-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background: #F5C518;
+    border-radius: 50%;
+    margin: 0 6px 0 4px;
+    vertical-align: middle;
+}
+
+.page-speakers .header-section.sticky .nav-menu .mainmenu ul li a,
+.page-speakers .header-section.sticky .logo a,
+.page-speakers .header-section.sticky .nav-menu .mainmenu ul li a span {
+    color: #171822 !important;
+}
+
+.page-speakers .header-section.sticky .nav-menu .mainmenu ul li a:hover {
+    color: #CC0000 !important;
+}
+
+/* ========== PALET (analisis detail) ========== */
+.speakers-hero,
+.speakers-search-section,
+.speakers-list-section {
+    --speakers-red: #CC0000;
+    --speakers-red-dark: #8B0000;
+    --speakers-white: #ffffff;
+    --speakers-text: #171822;
+    --speakers-text-secondary: #333333;
+    --speakers-muted: #6a6b7c;
+    --speakers-muted-light: #AAAAAA;
+    --speakers-bg-soft: #F5F4F2;
+    --speakers-bg-card: #f8f8f8;
+    --speakers-border: #E5E3DF;
+    --speakers-chip-border: #E0DEDA;
+    --speakers-tag-brown: #8B4513;
+}
+
+/* ========== HERO - radial gradient + vignette kanan ========== */
+.speakers-hero {
+    position: relative;
+    margin-top: -90px;
+    background: radial-gradient(ellipse at 70% 50%, #8B0000 0%, #CC0000 60%);
+    color: var(--speakers-white);
+    min-height: 55vh;
+    /* display: flex; */
+    align-items: center;
+    padding: 80px 0 5.5rem;
+    width: 100%;
+}
+
+.speakers-hero .speakers-hero-container {
+    padding-left: 80px;
+    padding-right: 80px;
+    padding-top: 40px;
+}
+
+.speakers-hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity: 0.04;
+    pointer-events: none;
+}
+
+.speakers-hero-container {
+    position: relative;
+    z-index: 1;
+}
+
+.speakers-hero-inner {
+    max-width: 720px;
+}
+
+/* Badge: glassmorphism, teks putih, 13px weight 600 */
+.speakers-hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: #FFFFFF;
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.speakers-hero-tag i {
+    font-size: 0.8rem;
+    color: #FFFFFF;
+}
+
+/* Heading: 64–72px, weight 800, letter-spacing -0.02em, line-height 1.1 */
+.speakers-hero-title {
+    font-family: "Plus Jakarta Sans", "Inter", "Work Sans", sans-serif;
+    font-size: clamp(2.25rem, 5vw, 4.5rem);
+    font-weight: 800;
+    color: #FFFFFF;
+    margin: 0 0 20px 0;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+}
+
+/* Baris kedua: warm pink / pudar untuk depth */
+.speakers-hero-accent {
+    font-weight: 800;
+    color: #FFB3B8;
+}
+
+.speakers-hero-sub {
+    font-size: 17px;
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.75);
+    max-width: 560px;
+    margin: 0 0 40px 0;
+    line-height: 1.5;
+}
+
+/* Stats: gap 48px, divider | */
+.speakers-hero-stats {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 48px;
+}
+
+.speakers-hero-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.speakers-hero-stat-divider {
+    color: rgba(255, 255, 255, 0.25);
+    font-weight: 300;
+    font-size: 1.5rem;
+    line-height: 1;
+    align-self: stretch;
+    display: flex;
+    align-items: center;
+}
+
+.speakers-hero-stat-num {
+    font-size: clamp(2rem, 3.5vw, 2.75rem);
+    font-weight: 800;
+    color: #FFFFFF;
+    line-height: 1.2;
+    display: block;
+}
+
+.speakers-hero-stat-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+/* ========== SEARCH BAR — floating card (analisis detail) ========== */
+.speakers-search-section {
+    position: relative;
+    margin-top: -40px;
+    padding: 3rem 0 2.25rem;
+    width: 100%;
+}
+
+.speakers-search-bg {
+    position: absolute;
+    inset: 0;
+    background: #F5F4F2;
+    z-index: 0;
+    border-radius: 24px 24px 0 0;
+}
+
+.speakers-search-container {
+    position: relative;
+    z-index: 1;
+    margin: 0 48px;
+}
+
+/* Card: putih, radius 20px, shadow, padding 28px 32px */
+.speakers-search-card {
+    position: relative;
+    z-index: 10;
+    background: #FFFFFF;
+    border-radius: 20px;
+    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.10);
+    padding: 28px 32px;
+    width: 100%;
+    max-width: 960px;
+    margin: 0 auto;
+}
+
+/* Baris 1: search input + tombol filter, gap 12px */
+.speakers-search-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+/* Search input: off-white #F5F4F2, icon absolute kiri 16px, 52–56px height */
+.speakers-search-input-wrap {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    background: #F5F4F2;
+    border: 1px solid #E5E3DF;
+    border-radius: 12px;
+    min-height: 52px;
+    padding: 0 16px 0 44px;
+    transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+}
+
+.speakers-search-input-wrap:focus-within {
+    border-color: #CC0000;
+    background: #FFFFFF;
+    box-shadow: 0 0 0 3px rgba(204, 0, 0, 0.10);
+    outline: none;
+}
+
+.speakers-search-input-wrap .fa-search {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 18px;
+    height: 18px;
+    font-size: 18px;
+    color: #CC0000;
+    pointer-events: none;
+}
+
+.speakers-search-input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    background: transparent;
+    font-size: 15px;
+    font-weight: 400;
+    color: #111111;
+    padding: 0.5rem 0;
+}
+
+.speakers-search-input::placeholder {
+    color: #AAAAAA;
+}
+
+.speakers-search-input:focus {
+    outline: none;
+}
+
+/* Tombol Filter: 52–56px, #CC0000, icon 16px, hover #A30D24 + lift */
+.speakers-btn-filter {
+    flex-shrink: 0;
+    min-width: 110px;
+    min-height: 52px;
+    height: 52px;
+    background: #CC0000;
+    color: #FFFFFF;
+    border: none;
+    padding: 0 24px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.speakers-btn-filter .fa-filter {
+    font-size: 16px;
+    color: #FFFFFF;
+}
+
+.speakers-btn-filter:hover {
+    background: #A30D24;
+    color: #FFFFFF;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 16px rgba(204, 0, 0, 0.35);
+}
+
+/* Baris 2: chip kategori, gap 8px, wrap */
+.speakers-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+}
+
+.speakers-chip {
+    padding: 10px 20px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 500;
+    border: 1px solid #E0DEDA;
+    background: #FFFFFF;
+    color: #333333;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.speakers-chip i {
+    margin-right: 0.35rem;
+    color: inherit;
+    font-size: 14px;
+}
+
+.speakers-chip.active {
+    background: #CC0000;
+    color: #FFFFFF;
+    border-color: #CC0000;
+    font-weight: 700;
+}
+
+.speakers-chip.active i {
+    color: #FFFFFF;
+}
+
+.speakers-chip:hover:not(.active) {
+    border-color: #CC0000;
+    color: #CC0000;
+    background: #FFF5F6;
+}
+
+/* ========== SECTION LIST - grid rapi ========== */
+.speakers-list-section {
+    background: var(--speakers-bg-card);
+    padding-top: 2rem;
+    padding-bottom: 3rem;
+    width: 100%;
+}
+
+.speakers-list-section .container {
+    max-width: 1140px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+}
+
+.speakers-list-section .row#speakers-list {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin: 0 !important;
+    padding: 0;
+    list-style: none;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.speakers-list-section .speaker-item {
+    margin: 0;
+    padding: 0 !important;
+    min-width: 0;
+    max-width: 100%;
+}
+
+/* ========== KARTU SPEAKER - putih, typography jelas ========== */
+.speaker-card-v2 {
+    background: var(--speakers-white);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    transition: box-shadow 0.2s;
+}
+
+.speaker-card-v2:hover {
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+}
+
+.speaker-card-v2-photo {
+    position: relative;
+    display: block;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: var(--speakers-bg-soft);
+}
+
+.speaker-card-v2-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.speaker-card-v2-badge {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    background: var(--speakers-red);
+    color: var(--speakers-white);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    padding: 0.35rem 0.65rem;
+    border-radius: 6px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.speaker-card-v2-badge i {
+    color: var(--speakers-white);
+}
+
+.speaker-card-v2-body {
+    padding: 1.15rem 1.1rem 1.1rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.speaker-card-v2-name {
+    font-family: "Plus Jakarta Sans", "Work Sans", sans-serif;
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: var(--speakers-text);
+    margin: 0 0 0.25rem 0;
+    line-height: 1.35;
+}
+
+.speaker-card-v2-name a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.speaker-card-v2-profession {
+    font-size: 0.875rem;
+    font-weight: 400;
+    color: var(--speakers-text-secondary);
+    margin: 0 0 0.5rem 0;
+    line-height: 1.4;
+}
+
+.speaker-card-v2-meta {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 0.8125rem;
+    color: var(--speakers-muted);
+    margin-bottom: 0.6rem;
+}
+
+.speaker-card-v2-loc i,
+.speaker-card-v2-rating i {
+    margin-right: 0.25rem;
+    color: var(--speakers-muted);
+}
+
+.speaker-card-v2-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-bottom: 0.75rem;
+}
+
+.speaker-card-v2-tag {
+    background: var(--speakers-tag-brown);
+    color: var(--speakers-white);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    padding: 0.25rem 0.55rem;
+    border-radius: 4px;
+}
+
+.speaker-card-v2-price-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem 0.75rem;
+    margin-top: auto;
+    padding-top: 0.6rem;
+    border-top: 1px solid var(--speakers-border);
+}
+
+.speaker-card-v2-price-label {
+    font-size: 0.8125rem;
+    color: var(--speakers-muted);
+}
+
+.speaker-card-v2-price {
+    font-size: 1.0625rem;
+    font-weight: 700;
+    color: var(--speakers-red);
+}
+
+.speaker-card-v2-detail-link {
+    margin-left: auto;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--speakers-red);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.speaker-card-v2-detail-link:hover {
+    color: var(--speakers-red-dark);
+    text-decoration: underline;
+}
+
+.speaker-card-v2-detail-link i {
+    color: inherit;
+    font-size: 0.75rem;
+}
+
+.speaker-card-v2-reservasi {
+    margin-top: 0.6rem;
+    width: 100%;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    border: 1px solid var(--speakers-red);
+    color: var(--speakers-red);
+    background: transparent;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+
+.speaker-card-v2-reservasi:hover {
+    background: var(--speakers-red);
+    color: var(--speakers-white);
+}
+
+/* Override global link/button yang mengacaukan warna di dalam card */
+.speaker-card-v2 .speaker-card-v2-name a:hover,
+.speaker-card-v2 .speaker-card-v2-detail-link:hover {
+    color: var(--speakers-red-dark);
+}
+
+/* Empty state & Load more */
+.speakers-empty {
+    grid-column: 1 / -1;
+    padding: 3rem 1rem;
+    margin: 0;
+    font-size: 1rem;
+    color: var(--speakers-muted);
+}
+
+.speakers-list-section .load-more {
+    margin-top: 2rem;
+}
+
+.speakers-list-section .load-more .primary-btn {
+    background: var(--speakers-red);
+    color: var(--speakers-white);
+    border: none;
+    padding: 0.65rem 1.75rem;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.9375rem;
+}
+
+.speakers-list-section .load-more .primary-btn:hover {
+    background: var(--speakers-red-dark);
+    color: var(--speakers-white);
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 991px) {
+    .speakers-hero .speakers-hero-container {
+        padding-left: 2rem;
+        padding-right: 2rem;
+    }
+
+    .speakers-search-container {
+        margin-left: 1.5rem;
+        margin-right: 1.5rem;
+    }
+
+    .speakers-hero-title {
+        font-size: 1.9rem;
+    }
+
+    .speakers-hero-stat-num {
+        font-size: 1.9rem;
+    }
+
+    .speakers-hero-stats {
+        gap: 0 2rem;
+    }
+
+    .speakers-list-section .row#speakers-list {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+    }
+}
+
+@media (max-width: 767px) {
+    .speakers-hero {
+        padding: 2.25rem 0 2.75rem;
+        min-height: 45vh;
+    }
+
+    .speakers-hero .speakers-hero-container {
+        padding-left: 1.25rem;
+        padding-right: 1.25rem;
+    }
+
+    .speakers-hero-stat-divider {
+        display: none;
+    }
+
+    .speakers-hero-stats {
+        gap: 1.5rem 0;
+    }
+
+    .speakers-search-section {
+        margin-top: -2.5rem;
+        padding-top: 2.5rem;
+    }
+
+    .speakers-search-container {
+        margin-left: 1rem;
+        margin-right: 1rem;
+    }
+
+    .speakers-search-card {
+        padding: 1.25rem 1.25rem;
+    }
+
+    .speakers-hero-title {
+        font-size: 1.5rem;
+    }
+
+    .speakers-hero-sub {
+        font-size: 0.9375rem;
+    }
+
+    .speakers-hero-stat-num {
+        font-size: 1.6rem;
+    }
+
+    .speakers-hero-stat-label {
+        font-size: 0.875rem;
+    }
+
+    .speakers-search-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .speakers-btn-filter {
+        justify-content: center;
+    }
+
+    .speakers-list-section .row#speakers-list {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+    }
+
+    .speaker-card-v2-name {
+        font-size: 1.0625rem;
+    }
+
+    .speaker-card-v2-price-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+
+    .speaker-card-v2-detail-link {
+        margin-left: 0;
+    }
+}

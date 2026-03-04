@@ -4,80 +4,53 @@
 
 @if($speakers->count())
     @foreach($speakers as $index => $speaker)
-    <div class="col-sm-6 col-lg-6 mb-4 speaker-item {{ $index >= 6 ? 'hidden' : '' }}">
-        <div class="speaker-item-inner">
-            <div class="row">
-                <div class="col-lg-6">
-                    <div class="si-pic">
-                        <img src="{{ $speaker->img_speaker ? asset($speaker->img_speaker) : asset('images/6207bf1db095b5ed03009757b35.jpg') }}">
-                        <div class="profession">{{ $speaker->profession }}</div>
-                    </div>
+    @php
+        $tags = array_filter(array_map('trim', explode(',', $speaker->topic_names ?? '')));
+        $location = $speaker->location ?? 'Jakarta';
+        $rating = '4.9';
+        $price = isset($speaker->base_price) && $speaker->base_price ? number_format($speaker->base_price, 0, ',', '.') : '15.000.000';
+        $detailUrl = url('speakers', $speaker->slug);
+        $params = request()->only(['priority', 'session']);
+        if (!empty($params['priority']) && !empty($params['session'])) {
+            $detailUrl .= '?' . http_build_query(array_merge($params, ['update' => $eventId ?? 0]));
+        }
+    @endphp
+    <div class="col-12 col-sm-6 col-lg-4 mb-4 speaker-item">
+        <article class="speaker-card-v2">
+            <a href="{{ $detailUrl }}" class="speaker-card-v2-photo">
+                <img src="{{ $speaker->img_speaker ? asset($speaker->img_speaker) : asset('images/6207bf1db095b5ed03009757b35.jpg') }}" alt="{{ $speaker->speaker_name }}">
+                <span class="speaker-card-v2-badge"><i class="fa fa-lock" aria-hidden="true"></i> Verified Expert</span>
+            </a>
+            <div class="speaker-card-v2-body">
+                <h3 class="speaker-card-v2-name">{!! $speaker->speaker_name !!}</h3>
+                <p class="speaker-card-v2-profession">{{ $speaker->profession ?? 'Speaker' }}</p>
+                <div class="speaker-card-v2-meta">
+                    <span class="speaker-card-v2-loc"><i class="fa fa-map-marker" aria-hidden="true"></i> {{ $location }}</span>
+                    <span class="speaker-card-v2-rating"><i class="fa fa-star" aria-hidden="true"></i> {{ $rating }}</span>
                 </div>
-                <div class="col-lg-6">
-                    <div class="si-text">
-                        <div class="si-title">
-                            <h4>{!! $speaker->speaker_name !!}</h4>
-                            <span>@if($speaker->role_name == 'Personal') Personal @else {{ $speaker->under }} @endif</span>
-                        </div>
-                        <div class="collection-list-12 w-dyn-items">
-                            <div class="si-tag-wrapper">
-                                @php
-                                    // Pisahkan string 'tag' menjadi array berdasarkan koma
-                                    $tags = explode(',', $speaker->topic_names);
-                                    // Hitung jumlah tag
-                                    $totalTags = count($tags);
-                                @endphp
-
-                                @if($totalTags > 0 && current($tags) != '')
-                                    @foreach($tags as $key => $tag)
-                                        @if($key < 2) <!-- Tampilkan hanya 2 tag pertama -->
-                                            <div class="si-tag-2">
-                                                {{ trim($tag) }} <!-- Tampilkan setiap tag, hapus spasi ekstra -->
-                                            </div>
-                                        @endif
-                                    @endforeach
-
-                                    @if($totalTags > 2)
-                                        <!-- Tampilkan badge jika ada lebih dari 2 tag -->
-                                        <div class="si-tag-2">
-                                            +{{ $totalTags - 2 }} topik lainnya
-                                        </div>
-                                    @endif
-                                @endif
-                            </div>
-                        </div>
-                        <div class="desc-speaker"><p>{!! $speaker->description !!}</p></div>
-                        <div class="btn-actions">
-                            @php 
-                                $priority = request()->query('priority');
-                                $session = request()->query('session');
-                                $params = '';
-
-                                if(!is_null($priority) && !is_null($session)) {
-                                    $params = http_build_query([
-                                        'priority' => $priority, 
-                                        'session' => $session, 
-                                        'update' => $eventId ?? 0
-                                    ]);
-                                }
-                            @endphp
-                            <a class="btn btn-solid" href="{{ url('speakers', $speaker->slug) . '?' . $params }}">Lihat Profil</a>
-                            <button class="btn btn-line reservasi-btn" 
-                                data-target="{{ $eventId > 0 ? route('user.update-reservation', ['eventId' => Crypt::Encrypt($eventId)]) : url('/event-planner') }}"
-                                data-speaker-id="{{ $speaker->speaker_id }}" 
-                                data-speaker-name="{{ $speaker->speaker_name }}" 
-                                data-speaker-expertise="{{ $speaker->topic_names }}" 
-                                data-speaker-company="{{ $speaker->under }}" 
-                                data-speaker-price="{{ $speaker->base_price }}">
-                                Reservasi
-                            </button>
-                        </div>
-                    </div>
+                @if(count($tags) > 0)
+                <div class="speaker-card-v2-tags">
+                    @foreach(array_slice($tags, 0, 5) as $tag)
+                    <span class="speaker-card-v2-tag">{{ trim($tag) }}</span>
+                    @endforeach
                 </div>
+                @endif
+                <div class="speaker-card-v2-price-row">
+                    <span class="speaker-card-v2-price-label">Mulai dari</span>
+                    <span class="speaker-card-v2-price">Rp {{ $price }}</span>
+                    <a href="{{ $detailUrl }}" class="speaker-card-v2-detail-link">Lihat Detail <i class="fa fa-arrow-right" aria-hidden="true"></i></a>
+                </div>
+                <button type="button" class="btn reservasi-btn speaker-card-v2-reservasi"
+                    data-target="{{ $eventId > 0 ? route('user.update-reservation', ['eventId' => Crypt::Encrypt($eventId)]) : url('/event-planner') }}"
+                    data-speaker-id="{{ $speaker->speaker_id }}"
+                    data-speaker-name="{{ $speaker->speaker_name }}"
+                    data-speaker-expertise="{{ $speaker->topic_names }}"
+                    data-speaker-company="{{ $speaker->under ?? '' }}"
+                    data-speaker-price="{{ $speaker->base_price }}">Reservasi</button>
             </div>
-        </div>
+        </article>
     </div>
     @endforeach
 @else
-    <p class="text-center" style="margin-top: 2em;">Data pembicara tidak ditemukan</p>
+    <div class="col-12"><p class="text-center speakers-empty">Data pembicara tidak ditemukan.</p></div>
 @endif

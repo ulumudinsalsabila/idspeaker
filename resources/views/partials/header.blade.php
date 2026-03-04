@@ -1,9 +1,12 @@
+@php
+    $isHeroPage = request()->is('/') || request()->is('id') || request()->is('en') || request()->is('speakers') || request()->is('id/speakers') || request()->is('en/speakers');
+@endphp
 <!-- Header Section Begin -->
-<header class="header-section {{ (request()->is('/') || request()->is('id') || request()->is('en')) ? '' : (last(request()->segments()) != LaravelLocalization::setLocale() ? 'header-normal' : '') }}">
+<header class="header-section {{ $isHeroPage ? '' : (last(request()->segments()) != LaravelLocalization::setLocale() ? 'header-normal' : '') }}">
     <div class="container">
         <div class="logo">
             <a href="{{ url('/') }}">
-                @if(request()->is('/') || request()->is('id') || request()->is('en'))
+                @if($isHeroPage)
                     <img src="{{ asset(option('SiteLogoWhite', 'assets/images/logo-white.png')) }}" alt="{{ option('SiteTitle', '') }}" id="logo-header">
                 @else
                     <img src="{{ asset(option('logo', 'assets/images/logo.png')) }}" alt="{{ option('SiteTitle', '') }}" id="logo-header">
@@ -26,7 +29,7 @@
                         $lastSegment = $path[1] ?? null;
                     ?>
                     <li class="language-switcher">
-                        <a href="#" class="text-uppercase"><i class="fa fa-globe"></i> {{ $firstSegment }}</a>
+                        <a href="#" class="text-uppercase"><i class="fa fa-globe"></i>@if($isHeroPage)<span class="nav-lang-dot" aria-hidden="true"></span>@endif {{ $firstSegment }}</a>
                         <ul class="dropdown">
                             <li><a href="/id/{{ $lastSegment }}">Bahasa Indonesia</a></li>
                             <li><a href="/en/{{ $lastSegment }}">English</a></li>

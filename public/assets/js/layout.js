@@ -27,11 +27,13 @@
         });
     }
 
-    // Header parallax & logo switch on home page
+    // Header parallax & logo switch on home; transparent + sticky on speakers
     var pathname = window.location.pathname.replace(/\/$/, '') || '/';
     var isHome = pathname === '/id' || pathname === '/' || pathname === '/en' || pathname === '/id/' || pathname === '/en/';
+    var isSpeakersPage = body.classList.contains('page-speakers');
     var parallaxHeader = document.querySelector('.header-section');
     var triggerSection = document.querySelector('.header-trigger');
+    var speakersHero = document.querySelector('.speakers-hero');
     var logoHeader = document.getElementById('logo-header');
 
     if (isHome && parallaxHeader && triggerSection && logoHeader && logoUrl && logoWhiteUrl) {
@@ -40,6 +42,18 @@
             parallaxHeader.style.backgroundPositionY = offset * 0.5 + 'px';
             var triggerPoint = triggerSection.offsetTop;
             if (offset >= triggerPoint) {
+                parallaxHeader.classList.add('sticky');
+                logoHeader.src = logoUrl;
+            } else {
+                parallaxHeader.classList.remove('sticky');
+                logoHeader.src = logoWhiteUrl;
+            }
+        });
+    } else if (isSpeakersPage && parallaxHeader && logoHeader && logoUrl && logoWhiteUrl) {
+        var speakersTrigger = speakersHero ? speakersHero.offsetTop + 80 : 120;
+        window.addEventListener('scroll', function () {
+            var offset = window.pageYOffset;
+            if (offset >= speakersTrigger) {
                 parallaxHeader.classList.add('sticky');
                 logoHeader.src = logoUrl;
             } else {

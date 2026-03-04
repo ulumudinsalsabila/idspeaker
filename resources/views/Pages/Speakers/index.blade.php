@@ -1,100 +1,87 @@
 @extends('layouts.main')
 
-@section('content')
-<!-- ========================= Content Start ================================================ -->
-<span class="display-zero" hidden>{{ $Locale = LaravelLocalization::getCurrentLocale() }}</span>
-<!-- ===========================================  content =================================== -->
+@section('css')
+<link rel="stylesheet" href="{{ asset('assets/css/speakers-index.css') }}" type="text/css">
+@endsection
 
-<!-- Breadcrumb Section Begin -->
-<section class="breadcrumb-section">
-    <div class="container">
-        <div class="row">
-            <div class="col-lg-12">
-                <div class="breadcrumb-text">
-                    <h2>Pembicara Unggulan</h2>
-                    <div class="bt-option">
-                        <span>Halaman Utama | </span>
-                        <span>Pembicara Kami</span>
-                    </div>
+@section('body_class', 'page-speakers')
+
+@section('content')
+<span class="display-zero" hidden>{{ $Locale = LaravelLocalization::getCurrentLocale() }}</span>
+
+<!-- Hero: background color red -->
+<section class="speakers-hero">
+    <div class="speakers-hero-container">
+        <div class="speakers-hero-inner">
+            <div class="speakers-hero-tag">
+                <i class="fa fa-microphone" aria-hidden="true"></i>
+                <span>500+ Expert Speaker</span>
+            </div>
+            <h1 class="speakers-hero-title">Temukan Pembicara <span class="speakers-hero-accent">Profesional Terbaik</span></h1>
+            <p class="speakers-hero-sub">Dari business leader hingga technology expert, semua ada di sini untuk membuat acara Anda luar biasa!</p>
+            <div class="speakers-hero-stats">
+                <div class="speakers-hero-stat">
+                    <span class="speakers-hero-stat-num">500+</span>
+                    <span class="speakers-hero-stat-label">Speaker Expert</span>
+                </div>
+                <span class="speakers-hero-stat-divider" aria-hidden="true">|</span>
+                <div class="speakers-hero-stat">
+                    <span class="speakers-hero-stat-num">50+</span>
+                    <span class="speakers-hero-stat-label">Kategori</span>
+                </div>
+                <span class="speakers-hero-stat-divider" aria-hidden="true">|</span>
+                <div class="speakers-hero-stat">
+                    <span class="speakers-hero-stat-num">98%</span>
+                    <span class="speakers-hero-stat-label">Kepuasan</span>
                 </div>
             </div>
         </div>
     </div>
 </section>
-<!-- Breadcrumb Section End -->
 
-<section class="filter-speaker">
-    <div class="container">
-        <div class="row">
-            <div class="col-lg-12">
-                <form id="searchForm">
-                    <div class="filter-container">
-                        <div class="filter-item">
-                            <label for="category">Kategori</label>
-                            <select class="select2" name="category" id="categorySelect">
-                                <option value='all'>{{ __('main.Select_All') }}</option>
-                                @foreach($categories as $category)
-                                    <option data-id="{{ $category->category_id }}" value="{{ $category->category_name }}" {{ request('category') == $category->category_name ? 'selected' : '' }}>
-                                        {{ $category->category_name }}
-                                    </option>
-                                @endforeach
-                            </select>
-                        </div>
-                        <div class="filter-item">
-                            <label for="topic">Topik</label>
-                            <select class="select2" name="topic" id="topicSelect" disabled>
-                                <option value='all'>{{ __('main.Select_All') }}</option>
-                            </select>
-                        </div>
-                        <div class="filter-item">
-                            <label for="searchby">Cari berdasarkan</label>
-                            <select class="select2" name="searchby">
-                                <option value="all">{{ __('main.Select_All') }}</option>
-                                <option value="agen" {{ request('searchby') == 'agen' ? 'selected' : '' }}>Agen</option>
-                                <option value="company" {{ request('searchby') == 'company' ? 'selected' : '' }}>Company</option>
-                                <option value="pembicara" {{ request('searchby') == 'pembicara' ? 'selected' : '' }}>Pembicara</option>
-                            </select>
-                        </div>
-
-                        <div class="filter-item">
-                            <label for="keyword">Kata kunci pencarian</label>
-                            <input type="text" id="keyword" name="keyword" value="{{ session()->pull('keyword') ?? request('keyword') }}" placeholder="Masukkan kata kunci pencarian">
-                        </div>
-
-                        <div class="filter-buttons">
-                            <button class="btn search-btn primary-btn" type="submit">
-                                <i class="fa fa-search"></i> Cari
-                            </button>
-                            <button type="button" class="btn reset-btn primary-btn">
-                                <i class="fa fa-undo"></i> Reset
-                            </button>
-                        </div>
-                    </div>
-                </form>
+<!-- Search section: overlap ke hero -->
+<section class="speakers-search-section">
+    <div class="speakers-search-bg"></div>
+    <div class="speakers-search-container">
+        <form id="searchForm" class="speakers-search-card">
+            <input type="hidden" name="category" id="categorySelect" value="{{ request('category', 'all') }}">
+            <input type="hidden" name="topic" id="topicSelect" value="all">
+            <input type="hidden" name="searchby" value="all">
+            <div class="speakers-search-row">
+                <div class="speakers-search-input-wrap">
+                    <i class="fa fa-search" aria-hidden="true"></i>
+                    <input type="text" id="keyword" name="keyword" value="{{ session()->pull('keyword') ?? request('keyword') }}" placeholder="Cari pembicara berdasarkan nama, topik, atau keahlian..." class="speakers-search-input">
+                </div>
+                <button type="submit" class="speakers-btn-filter">
+                    <i class="fa fa-filter" aria-hidden="true"></i> Filter
+                </button>
             </div>
-        </div>
+            <div class="speakers-chips">
+                <button type="button" class="speakers-chip {{ !request('category') || request('category') == 'all' ? 'active' : '' }}" data-category="all"><i class="fa fa-fire" aria-hidden="true"></i> Semua</button>
+                @foreach($categories as $category)
+                <button type="button" class="speakers-chip {{ request('category') == $category->category_name ? 'active' : '' }}" data-category="{{ $category->category_name }}">{{ $category->category_name }}</button>
+                @endforeach
+            </div>
+        </form>
     </div>
 </section>
 
-<!-- Speaker Section Begin -->
-<section class="speaker-section spad">
+<!-- Speaker grid -->
+<section class="speaker-section spad speakers-list-section">
     <div class="container">
         <div class="row" id="speakers-list">
             @include('Pages.Speakers.speaker-list', ['speakers' => $speakers, 'eventId' => $eventId])
         </div>
     </div>
-    
-    <div class="load-more text-center mt-6">
+    <div class="load-more text-center mt-5">
         @if ($speakers->hasMorePages())
-        <a href="#" id="loadMore" class="primary-btn">Lihat Lebih Banyak</a>
+            <a href="#" id="loadMore" class="primary-btn">Lihat Lebih Banyak</a>
         @endif
         <div class="loader-data" id="loader-data"></div>
     </div>
 </section>
-<!-- Speaker Section End -->
 
 @include('Pages.Speakers.modal-speaker-session')
-
 @endsection
 
 @section('scripts')
@@ -145,90 +132,39 @@
                 });
             }
 
-            function serializeArrayToObject(formArray) {
-                var formObject = {};
-                $.each(formArray, function(i, field) {
-                    formObject[field.name] = field.value;
+            function getFilters() {
+                var o = {};
+                $('#searchForm').find('input, select').each(function() {
+                    if (this.name && this.name !== '') o[this.name] = $(this).val();
                 });
-                return formObject;
+                return o;
             }
 
-            $('.reset-btn').on('click', function(e) {
-                e.preventDefault();
-                $('#searchForm').trigger("reset");
-                $('.select2').val('all').trigger('change');
-                $('#keyword').val('');
-                $('#topicSelect').empty()
-                    .append('<option value="all">{{ __("main.Select_All") }}</option>')
-                    .attr('disabled', true);
-            
-                page = 2;
-                fetchData(1);
-            });
+            function bindChipClick() {
+                $('.speakers-chip').off('click').on('click', function(e) {
+                    e.preventDefault();
+                    var cat = $(this).data('category');
+                    $('#categorySelect').val(cat);
+                    $('.speakers-chip').removeClass('active');
+                    $(this).addClass('active');
+                    page = 2;
+                    fetchData(1, getFilters());
+                });
+            }
 
             $('#searchForm').on('submit', function (e) {
-                e.preventDefault(); // Prevent form submission
-                
-                var filters = serializeArrayToObject($('#searchForm').serializeArray());
+                e.preventDefault();
                 page = 2;
-
-                // Fetch filtered data, starting from page 1
-                fetchData(1, filters);
+                fetchData(1, getFilters());
             });
 
             $('#loadMore').on('click', function (e) {
-                e.preventDefault(); // Prevent the default link behavior
-                
-                var filters = serializeArrayToObject($('#searchForm').serializeArray());
-
-                // Fetch the next page of data
-                fetchData(page, filters);
-                
-                // Increment the page number for the next load more request
+                e.preventDefault();
+                fetchData(page, getFilters());
                 page++;
             });
 
-            $('#categorySelect').change(function() {
-                var selectedOption = $(this).find('option:selected');
-                var categoryId = selectedOption.data('id');
-
-                $('#topicSelect').attr('disabled', true);
-                if ($(this).val() === 'all') {
-                    $(this).find('option').prop('selected', false);
-                    $(this).val('all');
-                } else {
-                    // Clear the topics select
-                    $('#topicSelect').empty().append('<option>Loading...</option>');
-
-                    if (categoryId) {
-                        $.ajax({
-                            url: '/topics-by-category/' + categoryId,
-                            type: 'GET',
-                            success: function(data) {
-                                $('#topicSelect').attr('disabled', false);
-                                $('#topicSelect').empty(); 
-                                $('#topicSelect').append('<option value="all">{{ __("main.Select_All") }}</option>'); 
-
-                                // Populate the topics select with the returned data
-                                $.each(data, function(index, topic) {
-                                    $('#topicSelect').append('<option value="' + topic.topic_name + '">' + topic.topic_name + '</option>');
-                                });
-                            },
-                            error: function(xhr) {
-                                console.log(xhr.responseText);
-                            }
-                        });
-                    }
-                }
-            });
-
-            $('#topicSelect').on('change', function() {
-                if ($(this).val() === 'all') {
-                    $(this).find('option').prop('selected', false);
-                    $(this).val('all'); 
-                }
-            });
-
+            bindChipClick();
             initReservationButton();
         });
     </script>
