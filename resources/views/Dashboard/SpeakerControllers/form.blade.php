@@ -144,7 +144,7 @@
                 <div class="col-md-4">
                   <div class="form-group form-group-default">
                     <label for="phone">{{ __('Telepon / WA') }}</label>
-                    <input type="text" class="form-control" name="phone" id="phone" placeholder="08xxxxxxxxxx" value="{{ old('phone', $speaker->phone ?? '') }}">
+                    <input type="text" class="form-control" name="phone" id="phone" placeholder="628xxxxxxxxxx (maks. 20 digit)" maxlength="50" value="{{ old('phone', $speaker->phone ?? '') }}">
                   </div>
                 </div>
                 <div class="col-md-4">

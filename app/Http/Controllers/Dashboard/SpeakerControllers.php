@@ -91,9 +91,9 @@ class SpeakerControllers extends Controller
      */
     public function store(Request $request)
     {
-        // GET validate
         $request->validate([
             'speaker_name' => 'required',
+            'phone' => 'nullable|string|max:50',
         ]);
 
         $imgPath = null;
@@ -179,9 +179,9 @@ class SpeakerControllers extends Controller
     {
         // GET Speaker
         $Speaker = Speaker::where('slug', '=', $slug)->firstOrFail();
-        // GET request
         $request->validate([
-        'speaker_name' => 'required',
+            'speaker_name' => 'required',
+            'phone' => 'nullable|string|max:50',
         ]);
 
         $Speaker->speaker_name = $request->input('speaker_name');
