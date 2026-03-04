@@ -292,7 +292,7 @@
 
 /* ========== SECTION LIST - grid rapi ========== */
 .speakers-list-section {
-    background: var(--speakers-bg-card);
+    background: #ffffff;
     padding-top: 2rem;
     padding-bottom: 3rem;
     width: 100%;
