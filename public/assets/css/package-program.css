@@ -1,7 +1,60 @@
+/* Legacy: only apply if those sections exist (package-program now uses hero + search card) */
 .breadcrumb-section,
-.filter-speaker,
-.speaker-section {
+.filter-speaker {
     background-color: #f9f9f9;
+}
+
+/* Sama seperti Speakers: container + padding 1rem agar layout sejajar */
+.page-package-program {
+    overflow-x: hidden;
+}
+
+.page-package-program .speakers-hero-container,
+.page-package-program .speakers-search-container,
+.page-package-program .speakers-list-section .container {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 1140px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1rem;
+    padding-right: 1rem;
+}
+
+/* Package-program page: additional filters inside search card */
+.page-package-program .package-additional-filters-wrap {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid #e2e8f0;
+}
+
+.page-package-program .package-additional-filters-wrap .toggle-filters-link {
+    margin-top: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.page-package-program .package-additional-filters-wrap .additional-filters {
+    margin-top: 1rem;
+    padding-top: 0.5rem;
+    display: grid;
+    gap: 0.75rem;
+}
+
+.page-package-program .package-additional-filters-wrap .filter-item label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #64748b;
+    margin-bottom: 0.25rem;
+}
+
+.package-search-title {
+    font-weight: 700;
+    font-size: 1.0625rem;
+    color: #475569;
+    margin-bottom: 1.25rem;
 }
 
 .filter-default {

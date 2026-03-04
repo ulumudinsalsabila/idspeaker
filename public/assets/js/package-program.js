@@ -1,18 +1,9 @@
 function toggleFilters(event) {
-    event.preventDefault();
-
+    if (event) event.preventDefault();
     var additionalFilters = $('#additional-filters');
-    var chevronIcon = $(event.target).find('.chevron-icon');
-
-    // Check if the additional filters are currently visible
+    var chevronIcon = $('#togglePackageFilters .chevron-icon').length ? $('#togglePackageFilters .chevron-icon') : $(event && event.target).find('.chevron-icon');
     var isVisible = additionalFilters.is(':visible');
-
-    // Rotate chevron immediately when clicked, without waiting for the sliding animation
-    chevronIcon.css({
-        transform: 'rotate(' + (isVisible ? 0 : 180) + 'deg)',
-        'vertical-align': isVisible ? 'text-top' : 'middle'
-    });
-
+    chevronIcon.css('transform', 'rotate(' + (isVisible ? 0 : 180) + 'deg)');
     additionalFilters.stop().slideToggle(300);
 }
 
@@ -20,18 +11,31 @@ $(document).ready(function() {
     var page = 2;
     var counter = $('.paket-box').length;
 
-    // Slider price
-    const fromSlider = document.querySelector('#fromSlider');
-    const toSlider = document.querySelector('#toSlider');
-    const fromInput = document.querySelector('#fromInput');
-    const toInput = document.querySelector('#toInput');
+    // Slider price (may not exist if not yet expanded)
+    var fromSlider = document.querySelector('#fromSlider');
+    var toSlider = document.querySelector('#toSlider');
+    var fromInput = document.querySelector('#fromInput');
+    var toInput = document.querySelector('#toInput');
+
+    function getFilters() {
+        var o = {};
+        $('#searchForm').find('input, select').each(function() {
+            if (this.name && this.name !== '' && !$(this).prop('disabled')) o[this.name] = $(this).val();
+        });
+        if ($('#topicSelectDropdown').length && !$('#topicSelectDropdown').prop('disabled')) {
+            o.topic = $('#topicSelectDropdown').val() || $('#topicHiddenInput').val();
+        }
+        return o;
+    }
 
     function fetchData(page, filters = {}) {
         $('#loadMore').hide();
         $('#loader-data').show();
+        var url = $('#searchForm').find('button[type="submit"]').data('url') || $('.home-search-btn').data('url');
+        if (!url) url = $('.search-btn').data('url');
 
         $.ajax({
-            url: $('.search-btn').data('url'),
+            url: url,
             type: 'GET',
             data: {
                 page: page,
@@ -202,72 +206,98 @@ $(document).ready(function() {
 
     initializeTabs();
 
+    $('#togglePackageFilters').on('click', function(e) {
+        e.preventDefault();
+        toggleFilters(e);
+    });
+
     $('.reset-btn').on('click', function(e) {
         e.preventDefault();
         $('#searchForm').trigger("reset");
         $('.select2').val('all').trigger('change');
         $('#keyword').val('');
-        $('#topicSelect').empty()
-            .append('<option value="all">-- Semua --</option>')
-            .attr('disabled', true);       
-        fillSlider(fromSlider, toSlider, '#C6C6C6', '#f76363', toSlider);
-
+        $('#topicHiddenInput').val('all');
+        $('#topicSelectDropdown').empty().append('<option value="all">-- Semua --</option>').attr('disabled', true);
+        if (fromSlider && toSlider && typeof fillSlider === 'function') fillSlider(fromSlider, toSlider, '#C6C6C6', '#f76363', toSlider);
         page = 2;
-        fetchData(1);
+        fetchData(1, getFilters());
     });
 
     $('#searchForm').on('submit', function(e) {
         e.preventDefault();
-        var filters = serializeArrayToObject($('#searchForm').serializeArray());
         page = 2;
-        fetchData(1, filters);
+        fetchData(1, getFilters());
     });
 
     $('#loadMore').on('click', function(e) {
         e.preventDefault();
-        var filters = serializeArrayToObject($('#searchForm').serializeArray());
-        fetchData(page, filters);
+        fetchData(page, getFilters());
         page++;
+    });
+
+    function bindPackageChipClick() {
+        $('.home-search-trending-tag-package').off('click').on('click', function(e) {
+            e.preventDefault();
+            var cat = $(this).data('category');
+            var categoryId = $(this).data('category-id');
+            $('#categorySelect').val(cat || 'all');
+            $('#topicHiddenInput').val('all');
+            $('.home-search-trending-tag-package').removeClass('active');
+            $(this).addClass('active');
+            $('#topicSelectDropdown').attr('disabled', true).empty().append('<option value="all">-- Semua --</option>');
+            if (categoryId && cat && cat !== 'all') {
+                $('#topicSelectDropdown').append('<option>Loading...</option>');
+                $.ajax({
+                    url: '/topics-by-category/' + categoryId,
+                    type: 'GET',
+                    success: function(data) {
+                        $('#topicSelectDropdown').empty().append('<option value="all">-- Semua --</option>');
+                        $.each(data, function(index, topic) {
+                            $('#topicSelectDropdown').append('<option value="' + topic.topic_name + '">' + topic.topic_name + '</option>');
+                        });
+                        $('#topicSelectDropdown').attr('disabled', false);
+                        if ($('#topicSelectDropdown').hasClass('select2-hidden-accessible')) {
+                            $('#topicSelectDropdown').trigger('change.select2');
+                        }
+                    },
+                    error: function() {
+                        $('#topicSelectDropdown').attr('disabled', false);
+                    }
+                });
+            }
+            page = 2;
+            fetchData(1, getFilters());
+        });
+    }
+    bindPackageChipClick();
+
+    $('#topicSelectDropdown').on('change', function() {
+        $('#topicHiddenInput').val($(this).val() || 'all');
     });
 
     $('#categorySelect').change(function() {
         var selectedOption = $(this).find('option:selected');
         var categoryId = selectedOption.data('id');
-
-        $('#topicSelect').attr('disabled', true);
+        $('#topicSelectDropdown').attr('disabled', true);
         if ($(this).val() === 'all') {
-            $(this).find('option').prop('selected', false);
-            $(this).val('all');
-        } else {
-            // Clear the topics select
-            $('#topicSelect').empty().append('<option>Loading...</option>');
-
-            if (categoryId) {
-                $.ajax({
-                    url: '/topics-by-category/' + categoryId,
-                    type: 'GET',
-                    success: function(data) {
-                        $('#topicSelect').attr('disabled', false);
-                        $('#topicSelect').empty();
-                        $('#topicSelect').append('<option value="all">-- Semua --</option>');
-
-                        // Populate the topics select with the returned data
-                        $.each(data, function(index, topic) {
-                            $('#topicSelect').append('<option value="' + topic.topic_name + '">' + topic.topic_name + '</option>');
-                        });
-                    },
-                    error: function(xhr) {
-                        console.log(xhr.responseText);
-                    }
-                });
-            }
-        }
-    });
-
-    $('#topicSelect').on('change', function() {
-        if ($(this).val() === 'all') {
-            $(this).find('option').prop('selected', false);
-            $(this).val('all');
+            $('#topicHiddenInput').val('all');
+            $('#topicSelectDropdown').empty().append('<option value="all">-- Semua --</option>');
+        } else if (categoryId) {
+            $('#topicSelectDropdown').empty().append('<option>Loading...</option>');
+            $.ajax({
+                url: '/topics-by-category/' + categoryId,
+                type: 'GET',
+                success: function(data) {
+                    $('#topicSelectDropdown').attr('disabled', false).empty().append('<option value="all">-- Semua --</option>');
+                    $.each(data, function(index, topic) {
+                        $('#topicSelectDropdown').append('<option value="' + topic.topic_name + '">' + topic.topic_name + '</option>');
+                    });
+                    if ($('#topicSelectDropdown').hasClass('select2-hidden-accessible')) $('#topicSelectDropdown').trigger('change.select2');
+                },
+                error: function() {
+                    $('#topicSelectDropdown').attr('disabled', false);
+                }
+            });
         }
     });
 

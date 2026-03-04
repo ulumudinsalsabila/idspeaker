@@ -31,6 +31,7 @@
     var pathname = window.location.pathname.replace(/\/$/, '') || '/';
     var isHome = pathname === '/id' || pathname === '/' || pathname === '/en' || pathname === '/id/' || pathname === '/en/';
     var isSpeakersPage = body.classList.contains('page-speakers');
+    var isPackageProgramPage = body.classList.contains('page-package-program');
     var parallaxHeader = document.querySelector('.header-section');
     var triggerSection = document.querySelector('.header-trigger');
     var speakersHero = document.querySelector('.speakers-hero');
@@ -49,7 +50,7 @@
                 logoHeader.src = logoWhiteUrl;
             }
         });
-    } else if (isSpeakersPage && parallaxHeader && logoHeader && logoUrl && logoWhiteUrl) {
+    } else if ((isSpeakersPage || isPackageProgramPage) && parallaxHeader && logoHeader && logoUrl && logoWhiteUrl) {
         var speakersTrigger = speakersHero ? speakersHero.offsetTop + 80 : 120;
         window.addEventListener('scroll', function () {
             var offset = window.pageYOffset;

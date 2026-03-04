@@ -1,151 +1,135 @@
 @extends('layouts.main')
 
 @section('css')
+<link rel="stylesheet" href="{{ asset('assets/css/speakers-index.css') }}" type="text/css">
 <link rel="stylesheet" href="{{ asset('assets/css/package-program.css') }}" type="text/css">
 @endsection
 
-@section('content')
-<!-- ========================= Content Start ================================================ -->
-<span class="display-zero" hidden>{{ $Locale = LaravelLocalization::getCurrentLocale() }}</span>
-<!-- ===========================================  content =================================== -->
+@section('body_class', 'page-package-program')
 
-<!-- Breadcrumb Section Begin -->
-<section class="breadcrumb-section">
-    <div class="container">
-        <div class="row">
-            <div class="col-lg-12">
-                <div class="breadcrumb-text">
-                    <h2>Paket Program</h2>
-                    <div class="bt-option">
-                        <span>Halaman Utama |</span> 
-                        <span>Paket Program</span>
-                    </div>
+@section('content')
+<span class="display-zero" hidden>{{ $Locale = LaravelLocalization::getCurrentLocale() }}</span>
+
+<!-- Hero: sama seperti speakers (background merah) -->
+<section class="speakers-hero">
+    <div class="speakers-hero-container">
+        <div class="speakers-hero-inner">
+            <div class="speakers-hero-tag">
+                <i class="fa fa-th-large" aria-hidden="true"></i>
+                <span>Paket Program</span>
+            </div>
+            <h1 class="speakers-hero-title">Temukan <span class="speakers-hero-accent">Paket Program</span> Terbaik</h1>
+            <p class="speakers-hero-sub">Workshop, seminar, training, dan webinar siap pakai dengan pembicara profesional untuk acara Anda.</p>
+            <div class="speakers-hero-stats">
+                <div class="speakers-hero-stat">
+                    <span class="speakers-hero-stat-num">50+</span>
+                    <span class="speakers-hero-stat-label">Paket Program</span>
+                </div>
+                <span class="speakers-hero-stat-divider" aria-hidden="true">|</span>
+                <div class="speakers-hero-stat">
+                    <span class="speakers-hero-stat-num">10+</span>
+                    <span class="speakers-hero-stat-label">Kategori</span>
+                </div>
+                <span class="speakers-hero-stat-divider" aria-hidden="true">|</span>
+                <div class="speakers-hero-stat">
+                    <span class="speakers-hero-stat-num">98%</span>
+                    <span class="speakers-hero-stat-label">Kepuasan</span>
                 </div>
             </div>
         </div>
     </div>
 </section>
-<!-- Breadcrumb Section End -->
 
-<section class="filter-speaker">
-    <div class="container">
-        <div class="row">
-            <div class="col-lg-12">
-                <form id="searchForm">
-                    <div class="filter-container">
-                        <div class="filter-default">
-                            <div class="filter-item">
-                                <label for="categorySelect">Kategori</label>
-                                <select class="select2" name="topic_category" id="categorySelect">
-                                    <option value='all'>{{ __('main.Select_All') }}</option>
-                                    @foreach($categories as $category)
-                                    <option data-id="{{ $category->category_id }}" value="{{ $category->category_name }}" {{ request('category') == $category->category_name ? 'selected' : '' }}>
-                                        {{ $category->category_name }}
-                                    </option>
-                                    @endforeach
-                                </select>
-                            </div>
-
-                            <div class="filter-item">
-                                <label for="topicSelect">Topik</label>
-                                <select class="select2" name="topic" id="topicSelect" disabled>
-                                    <option value='all'>{{ __('main.Select_All') }}</option>
-                                </select>
-                            </div>
-
-                            <div class="filter-item">
-                                <label for="searchbySelect">Cari berdasarkan</label>
-                                <select class="select2" name="searchby" id="searchbySelect">
-                                    <option value="all">{{ __('main.Select_All') }}</option>
-                                    <option value="agen" {{ request('searchby') == 'agen' ? 'selected' : '' }}>Agen</option>
-                                    <option value="company" {{ request('searchby') == 'company' ? 'selected' : '' }}>Company</option>
-                                    <option value="event" {{ request('searchby') == 'event' ? 'selected' : '' }}>Nama Event</option>
-                                    <option value="pembicara" {{ (session()->pull('search_type') || request('searchby')) == 'pembicara' ? 'selected' : '' }}>Pembicara</option>
-                                </select>
-                            </div>
-
-                            <div class="filter-item">
-                                <label for="keyword">Kata kunci pencarian</label>
-                                <input type="text" id="keyword" name="keyword" value="{{ session()->pull('package_name') ?? request('keyword') }}" placeholder="Masukkan kata kunci pencarian">
-                            </div>
+<!-- Search section: sama seperti speakers (card putih + chips) -->
+<section class="speakers-search-section">
+    <div class="speakers-search-bg"></div>
+    <div class="speakers-search-container">
+        <div class="home-search-card">
+            <form id="searchForm" class="home-search-form">
+                <input type="hidden" name="topic_category" id="categorySelect" value="{{ request('topic_category', 'all') }}">
+                <input type="hidden" name="topic" id="topicHiddenInput" value="{{ request('topic', 'all') }}">
+                <input type="hidden" name="searchby" value="{{ request('searchby', 'all') }}">
+                <div class="home-search-row home-search-row-speakers">
+                    <div class="home-search-input-wrap">
+                        <span class="home-search-icon" aria-hidden="true"><i class="fa fa-search"></i></span>
+                        <input type="text" id="keyword" name="keyword" value="{{ session()->pull('package_name') ?? request('keyword') }}" class="home-search-input" placeholder="Cari paket berdasarkan nama, topik, atau pembicara..." autocomplete="off">
+                    </div>
+                    <button type="submit" class="home-search-btn" data-url="{{ route('package-programs') }}">
+                        <i class="fa fa-search"></i>
+                        <span>Filter</span>
+                    </button>
+                </div>
+                <div class="home-search-trending">
+                    <span class="home-search-trending-label"><i class="fa fa-fire"></i> Kategori</span>
+                    <div class="home-search-trending-tags home-search-trending-tags-speakers">
+                        <button type="button" class="home-search-trending-tag home-search-trending-tag-package {{ !request('topic_category') || request('topic_category') == 'all' ? 'active' : '' }}" data-category="all">Semua</button>
+                        @foreach($categories as $category)
+                        <button type="button" class="home-search-trending-tag home-search-trending-tag-package {{ request('topic_category') == $category->category_name ? 'active' : '' }}" data-category="{{ $category->category_name }}" data-category-id="{{ $category->category_id }}">{{ $category->category_name }}</button>
+                        @endforeach
+                    </div>
+                </div>
+                <!-- Filter lainnya (collapse) -->
+                <div class="package-additional-filters-wrap">
+                    <a href="#" class="toggle-filters-link" id="togglePackageFilters"><i class="fa fa-chevron-down chevron-icon"></i> Filter lainnya</a>
+                    <div class="additional-filters" id="additional-filters" style="display: none;">
+                        <div class="filter-item">
+                            <label for="topicSelectDropdown">Topik</label>
+                            <select class="select2" id="topicSelectDropdown" disabled>
+                                <option value="all">{{ __('main.Select_All') }}</option>
+                            </select>
                         </div>
-
-                        <div class="filter-buttons">
-                            <button class="btn search-btn primary-btn" type="submit" data-url="{{ route('package-programs') }}">
-                                <i class="fa fa-search"></i> Cari
-                            </button>
-                            <button type="button" class="btn reset-btn primary-btn">
-                                <i class="fa fa-undo"></i> Reset
-                            </button>
+                        <div class="filter-item">
+                            <label for="typeSelect">Tipe</label>
+                            <select class="select2" name="tipe_event" id="typeSelect">
+                                <option value="all">{{ __('main.Select_All') }}</option>
+                                <option value="hybrid" {{ request('tipe_event') == 'hybrid' ? 'selected' : '' }}>Hybrid</option>
+                                <option value="offline" {{ request('tipe_event') == 'offline' ? 'selected' : '' }}>Offline</option>
+                                <option value="online" {{ request('tipe_event') == 'online' ? 'selected' : '' }}>Online</option>
+                            </select>
                         </div>
-
-                        <!-- Hidden Additional Filters (Initially Hidden) -->
-                        <div class="additional-filters" id="additional-filters" style="display: none;">
-                            <div class="filter-item">
-                                <label for="typeSelect">Tipe</label>
-                                <select class="select2" name="tipe_event" id="typeSelect">
-                                    <option value="all">{{ __('main.Select_All') }}</option>
-                                    <option value="hybrid" {{ request('tipe_event') == 'hybrid' ? 'selected' : '' }}>Hybrid</option>
-                                    <option value="offline" {{ request('tipe_event') == 'offline' ? 'selected' : '' }}>Offline</option>
-                                    <option value="online" {{ request('tipe_event') == 'online' ? 'selected' : '' }}>Online</option>
-                                </select>
-
-                            </div>
-
-                            <div class="filter-item">
-                                <label for="eventCategorySelect">Jenis Acara</label>
-                                <select class="select2" name="event_category" id="eventCategorySelect">
-                                    <option value="all">{{ __('main.Select_All') }}</option>
-                                    @foreach($eventCategories as $eventCategory)
-                                    <option data-id="{{ $eventCategory->event_category_id }}" value="{{ $eventCategory->event_category_name }}" {{ request('event_category') == $eventCategory->event_category_name ? 'selected' : '' }}>
-                                        {{ $eventCategory->event_category_name }}
-                                    </option>
-                                    @endforeach
-                                </select>
-                            </div>
-
-                            <div class="filter-item price">
-                                <label for="priceRange">Harga</label>
-                                <div class="range_container">
-                                    <div class="sliders_control">
-                                        <input id="fromSlider" type="range" value="{{ $minPrice }}" min="{{ $minPrice }}" max="{{ $maxPrice }}" step="50000" name="minPrice" />
-                                        <input id="toSlider" type="range" value="{{ $maxPrice }}" min="{{ $minPrice }}" max="{{ $maxPrice }}" step="50000" name="maxPrice" />
+                        <div class="filter-item">
+                            <label for="eventCategorySelect">Jenis Acara</label>
+                            <select class="select2" name="event_category" id="eventCategorySelect">
+                                <option value="all">{{ __('main.Select_All') }}</option>
+                                @foreach($eventCategories as $eventCategory)
+                                <option value="{{ $eventCategory->event_category_name }}" {{ request('event_category') == $eventCategory->event_category_name ? 'selected' : '' }}>{{ $eventCategory->event_category_name }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                        <div class="filter-item price">
+                            <label for="priceRange">Harga</label>
+                            <div class="range_container">
+                                <div class="sliders_control">
+                                    <input id="fromSlider" type="range" value="{{ $minPrice }}" min="{{ $minPrice }}" max="{{ $maxPrice }}" step="50000" name="minPrice" />
+                                    <input id="toSlider" type="range" value="{{ $maxPrice }}" min="{{ $minPrice }}" max="{{ $maxPrice }}" step="50000" name="maxPrice" />
+                                </div>
+                                <div class="form_control">
+                                    <div class="form_control_container">
+                                        <input class="minmax" type="text" id="fromInput" value="Rp {{ number_format($minPrice, 0, ',', '.') }}" />
                                     </div>
-                                    <div class="form_control">
-                                        <div class="form_control_container">
-                                            <input class="minmax" type="text" id="fromInput" value="Rp {{ number_format($minPrice, 0, ',', '.') }}" />
-                                        </div>
-                                        <div class="form_control_container">
-                                            <input class="minmax" type="text" id="toInput" value="Rp {{ number_format($maxPrice, 0, ',', '.') }}" />
-                                        </div>
+                                    <div class="form_control_container">
+                                        <input class="minmax" type="text" id="toInput" value="Rp {{ number_format($maxPrice, 0, ',', '.') }}" />
                                     </div>
                                 </div>
                             </div>
-
-                        </div>
-
-                        <div class="filter-others">
-                            <a href="#" class="toggle-filters-link" onclick="toggleFilters(event)">
-                                Filter lainnya &nbsp; <i class="fa fa-chevron-down chevron-icon"></i>
-                            </a>
                         </div>
                     </div>
-                </form>
-            </div>
+                </div>
+            </form>
         </div>
     </div>
 </section>
 
-<section class="speaker-section spad">
+<!-- List: background putih seperti speakers -->
+<section class="speaker-section spad speakers-list-section">
     <div class="container">
-        <h4 class="search-title">Paket terbaik berdasarkan pencarianmu</h4>
+        <h4 class="package-search-title">Paket terbaik berdasarkan pencarianmu</h4>
         <div class="row package-program-list" id="package-program-list">
             @php $counter = 0; @endphp
             @include('Pages.PackageProgram.paket-list', ['counter' => $counter])
         </div>
     </div>
-
-    <div class="load-more text-center mt-6">
+    <div class="load-more text-center mt-5">
         @if ($programPackages->hasMorePages())
         <a href="#" id="loadMore" class="primary-btn">Lihat Lebih Banyak</a>
         @endif
@@ -165,14 +149,13 @@
                 Anda memiliki draft acara yang belum tersimpan. Apakah Anda ingin menghapus draft saat ini dan menggantinya dengan paket program yang baru dipilih?
                 </p>
             </div>
-            <div class="modal-footer">            
+            <div class="modal-footer">
                 <button type="button" class="btn btn-line" data-bs-dismiss="modal">Batal</button>
                 <button type="button" class="btn btn-solid btn-confirm-package">Konfirmasi</button>
             </div>
         </div>
     </div>
 </div>
-
 @endsection
 
 @section('scripts')

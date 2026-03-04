@@ -15,8 +15,8 @@
     max-width: 1140px;
     margin-left: auto;
     margin-right: auto;
-    padding-left: 1.25rem;
-    padding-right: 1.25rem;
+    padding-left: 1rem;
+    padding-right: 1rem;
 }
 
 /* ========== Navbar: height 64px, padding 48px, teks putih ========== */
@@ -103,8 +103,8 @@
 }
 
 .speakers-hero .speakers-hero-container {
-    padding-left: 80px;
-    padding-right: 80px;
+    padding-left: 1rem;
+    padding-right: 1rem;
     padding-top: 40px;
 }
 
@@ -236,23 +236,25 @@
 .speakers-search-container {
     position: relative;
     z-index: 1;
-    margin: 0 48px;
 }
 
-/* Row: input + tombol Filter (1fr auto, sama seperti home) */
-.page-speakers .home-search-row-speakers {
+/* Row: input + tombol Filter (1fr auto) — Speakers & Package Program sama */
+.page-speakers .home-search-row-speakers,
+.page-package-program .home-search-row-speakers {
     display: grid;
     grid-template-columns: 1fr auto;
     gap: 0.65rem;
     align-items: stretch;
 }
 
-.page-speakers .home-search-row-speakers .home-search-btn {
+.page-speakers .home-search-row-speakers .home-search-btn,
+.page-package-program .home-search-row-speakers .home-search-btn {
     align-self: center;
 }
 
 /* Chip kategori: scroll horizontal + fade kanan */
-.page-speakers .home-search-trending-tags-speakers {
+.page-speakers .home-search-trending-tags-speakers,
+.page-package-program .home-search-trending-tags-speakers {
     overflow-x: auto;
     flex-wrap: nowrap;
     -webkit-overflow-scrolling: touch;
@@ -260,26 +262,31 @@
     padding-bottom: 4px;
 }
 
-.page-speakers .home-search-trending-tags-speakers::-webkit-scrollbar {
+.page-speakers .home-search-trending-tags-speakers::-webkit-scrollbar,
+.page-package-program .home-search-trending-tags-speakers::-webkit-scrollbar {
     display: none;
 }
 
-.page-speakers .home-search-trending-tag {
+.page-speakers .home-search-trending-tag,
+.page-package-program .home-search-trending-tag {
     flex-shrink: 0;
 }
 
 /* Chip aktif (Semua / kategori terpilih): merah */
-.page-speakers .home-search-trending-tag.active {
+.page-speakers .home-search-trending-tag.active,
+.page-package-program .home-search-trending-tag.active {
     background: var(--home-primary);
     border-color: var(--home-primary);
     color: #fff;
 }
 
-.page-speakers .home-search-trending {
+.page-speakers .home-search-trending,
+.page-package-program .home-search-trending {
     position: relative;
 }
 
-.page-speakers .home-search-trending::after {
+.page-speakers .home-search-trending::after,
+.page-package-program .home-search-trending::after {
     content: '';
     position: absolute;
     top: 0;
@@ -302,8 +309,8 @@
     max-width: 1140px;
     margin-left: auto;
     margin-right: auto;
-    padding-left: 1.25rem;
-    padding-right: 1.25rem;
+    padding-left: 1rem;
+    padding-right: 1rem;
 }
 
 .speakers-list-section .row#speakers-list {
@@ -617,13 +624,8 @@
 /* ========== RESPONSIVE ========== */
 @media (max-width: 991px) {
     .speakers-hero .speakers-hero-container {
-        padding-left: 2rem;
-        padding-right: 2rem;
-    }
-
-    .speakers-search-container {
-        margin-left: 1.5rem;
-        margin-right: 1.5rem;
+        padding-left: 1.5rem;
+        padding-right: 1.5rem;
     }
 
     .speakers-hero-title {
@@ -651,8 +653,8 @@
     }
 
     .speakers-hero .speakers-hero-container {
-        padding-left: 1.25rem;
-        padding-right: 1.25rem;
+        padding-left: 1rem;
+        padding-right: 1rem;
     }
 
     .speakers-hero-stat-divider {
@@ -668,20 +670,18 @@
         padding-top: 2.5rem;
     }
 
-    .speakers-search-container {
-        margin-left: 1rem;
-        margin-right: 1rem;
-    }
-
-    .page-speakers .home-search-card {
+    .page-speakers .home-search-card,
+    .page-package-program .home-search-card {
         padding: 1.25rem 1rem;
     }
 
-    .page-speakers .home-search-row-speakers {
+    .page-speakers .home-search-row-speakers,
+    .page-package-program .home-search-row-speakers {
         grid-template-columns: 1fr;
     }
 
-    .page-speakers .home-search-btn {
+    .page-speakers .home-search-btn,
+    .page-package-program .home-search-btn {
         width: 100%;
         justify-content: center;
     }
