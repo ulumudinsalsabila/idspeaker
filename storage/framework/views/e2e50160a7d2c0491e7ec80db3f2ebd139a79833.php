@@ -65,6 +65,7 @@
           <table class="table table-hover mb-0 w-100" id="tableWithSearch" style="table-layout: auto; width: 100%;">
             <thead>
               <tr>
+                <th><?php echo e(__('No.')); ?></th>
                 <th><?php echo e(__('Category Name')); ?></th>
                 <th class="text-center" style="width: 1%; white-space: nowrap;"><?php echo e(__('Action')); ?></th>
               </tr>
@@ -72,6 +73,7 @@
             <tbody>
               <?php $__currentLoopData = $CategoryControllers; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $Category): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
               <tr>
+                <td class="v-align-middle"><?php echo e($CategoryControllers->firstItem() + $loop->index); ?></td>
                 <td class="v-align-middle semi-bold"><?php echo e(Str::limit($Category->category_name, 50)); ?></td>
                 <td class="v-align-middle text-center">
                   <div class="d-flex justify-content-center flex-nowrap align-items-center gap-2">
@@ -92,10 +94,12 @@
             </tbody>
           </table>
         </div>
-        <div class="d-flex justify-content-end py-3 px-3">
-          <?php echo e($CategoryControllers->links()); ?>
-
-        </div>
+        <?php echo $__env->make('Dashboard.partials.pagination', [
+          'paginator' => $CategoryControllers,
+          'routeName' => 'CategoryControllers.index',
+          'perPageOptions' => $perPageOptions ?? [10, 25, 50, 100],
+          'perPage' => $perPage ?? 10,
+        ], \Illuminate\Support\Arr::except(get_defined_vars(), ['__data', '__path']))->render(); ?>
       </div>
     </div>
   </div>

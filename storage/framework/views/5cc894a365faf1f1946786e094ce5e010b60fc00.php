@@ -64,6 +64,7 @@
           <table class="table table-hover mb-0 w-100" id="tableWithSearch" style="table-layout: auto; width: 100%;">
             <thead>
               <tr>
+                <th><?php echo e(__('No.')); ?></th>
                 <th><?php echo e(__('Key')); ?></th>
                 <th><?php echo e(__('Value')); ?></th>
                 <th class="text-center" style="width: 1%; white-space: nowrap;"><?php echo e(__('Action')); ?></th>
@@ -72,6 +73,7 @@
             <tbody>
               <?php $__currentLoopData = $Settings; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $Setting): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
               <tr>
+                <td class="v-align-middle"><?php echo e($Settings->firstItem() ? $Settings->firstItem() + $loop->index : $loop->iteration); ?></td>
                 <td class="v-align-middle semi-bold"><?php echo e($Setting->key); ?></td>
                 <td class="v-align-middle">
                   <?php if(is_string($Setting->value)): ?>
@@ -100,6 +102,12 @@
             </tbody>
           </table>
         </div>
+        <?php echo $__env->make('Dashboard.partials.pagination', [
+          'paginator' => $Settings,
+          'routeName' => 'Settings.index',
+          'perPageOptions' => $perPageOptions ?? [10, 25, 50, 100],
+          'perPage' => $perPage ?? 10,
+        ], \Illuminate\Support\Arr::except(get_defined_vars(), ['__data', '__path']))->render(); ?>
       </div>
     </div>
   </div>

@@ -153,39 +153,42 @@
                 <p>{{ $Reservation->event_name }}</p>
               </td>
               <td class="v-align-middle semi-bold">
-                <p>{{ $Reservation->eventCategory->event_category_name }}</p>
+                <p>{{ $Reservation->eventCategory?->event_category_name ?? '-' }}</p>
               </td>
               <td class="v-align-middle semi-bold">
                 <p>{{ Str::limit($Reservation->description, 50) }}</p>
               </td>
               <td class="v-align-middle">
-                @if ($Reservation->status->status_name == 'Complate')
+                @php
+                  $statusName = $Reservation->status?->status_name ?? '-';
+                @endphp
+                @if ($statusName == 'Complate')
                     <button style="background-color: #4CAF50; color: white; padding: 5px 10px; border: none; border-radius: 5px;">
-                        {{ Str::limit($Reservation->status->status_name, 50) }}
+                        {{ Str::limit($statusName, 50) }}
                     </button>
-                @elseif ($Reservation->status->status_name == 'Cancelled')
+                @elseif ($statusName == 'Cancelled')
                     <button style="background-color: #f44336; color: white; padding: 5px 10px; border: none; border-radius: 5px;">
-                        {{ Str::limit($Reservation->status->status_name, 50) }}
+                        {{ Str::limit($statusName, 50) }}
                     </button>
-                @elseif ($Reservation->status->status_name == 'Soon')
+                @elseif ($statusName == 'Soon')
                     <button style="background-color: #2196F3; color: white; padding: 5px 10px; border: none; border-radius: 5px;">
-                        {{ Str::limit($Reservation->status->status_name, 50) }}
+                        {{ Str::limit($statusName, 50) }}
                     </button>
-                    @elseif ($Reservation->status->status_name == 'Paid')
+                @elseif ($statusName == 'Paid')
                     <button style="background-color: #0D47A1; color: white; padding: 5px 10px; border: none; border-radius: 5px;">
-                        {{ Str::limit($Reservation->status->status_name, 50) }}
+                        {{ Str::limit($statusName, 50) }}
                     </button>
-                    @elseif ($Reservation->status->status_name == 'Transfered')
+                @elseif ($statusName == 'Transfered')
                     <button style="background-color: #FF5722; color: white; padding: 5px 10px; border: none; border-radius: 5px;">
-                        {{ Str::limit($Reservation->status->status_name, 50) }}
+                        {{ Str::limit($statusName, 50) }}
                     </button>
-                    @elseif ($Reservation->status->status_name == 'On Progress')
+                @elseif ($statusName == 'On Progress')
                     <button style="background-color: #FBC02D; color: white; padding: 5px 10px; border: none; border-radius: 5px;">
-                        {{ Str::limit($Reservation->status->status_name, 50) }}
+                        {{ Str::limit($statusName, 50) }}
                     </button>
                 @else
                     <button style="background-color: #cccccc; color: white; padding: 5px 10px; border: none; border-radius: 5px;">
-                        {{ Str::limit($Reservation->status->status_name, 50) }}
+                        {{ Str::limit($statusName, 50) }}
                     </button>
                 @endif
              </td>

@@ -65,6 +65,7 @@
           <table class="table table-hover mb-0 w-100" id="tableWithSearch" style="table-layout: auto; width: 100%;">
             <thead>
               <tr>
+                <th><?php echo e(__('No.')); ?></th>
                 <th><?php echo e(__('Topic Name')); ?></th>
                 <th><?php echo e(__('Category')); ?></th>
                 <th class="text-center" style="width: 1%; white-space: nowrap;"><?php echo e(__('Action')); ?></th>
@@ -73,6 +74,7 @@
             <tbody>
             <?php $__currentLoopData = $TopicControllers; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $Topic): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
             <tr>
+              <td class="v-align-middle"><?php echo e($TopicControllers->firstItem() + $loop->index); ?></td>
               <td class="v-align-middle semi-bold"><?php echo e(Str::limit($Topic->topic_name, 50)); ?></td>
               <td class="v-align-middle"><?php echo e(Str::limit($Topic->category->category_name ?? '', 50)); ?></td>
               <td class="v-align-middle text-center">
@@ -94,10 +96,12 @@
           </tbody>
         </table>
         </div>
-        <div class="d-flex justify-content-end py-3 px-3">
-          <?php echo e($TopicControllers->links()); ?>
-
-        </div>
+        <?php echo $__env->make('Dashboard.partials.pagination', [
+          'paginator' => $TopicControllers,
+          'routeName' => 'TopicControllers.index',
+          'perPageOptions' => $perPageOptions ?? [10, 25, 50, 100],
+          'perPage' => $perPage ?? 10,
+        ], \Illuminate\Support\Arr::except(get_defined_vars(), ['__data', '__path']))->render(); ?>
       </div>
     </div>
   </div>

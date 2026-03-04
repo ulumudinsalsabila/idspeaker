@@ -67,7 +67,7 @@
 <nav class="page-sidebar" data-pages="sidebar">
 <!-- BEGIN SIDEBAR MENU HEADER-->
 <div class="sidebar-header">
-<img src="<?php echo e(asset('images/logo-idspeaker.png')); ?>" class="brand width-60" data-src="<?php echo e(asset('images/logo.png')); ?>">
+<img src="<?php echo e(asset(option('logo', 'images/logo-idspeaker.png'))); ?>" class="brand width-60" data-src="<?php echo e(asset(option('logo', 'images/logo-idspeaker.png'))); ?>" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22120%22 height=%2240%22%3E%3Crect fill=%22%23f0f0f0%22 width=%22120%22 height=%2240%22/%3E%3Ctext fill=%22%23999%22 x=%2260%22 y=%2225%22 text-anchor=%22middle%22 font-size=%2212%22%3ELogo%3C/text%3E%3C/svg%3E';" alt="Logo">
 <div class="sidebar-header-controls">
 </div>
 </div>
@@ -90,14 +90,18 @@
         
         <?php if(auth()->user()->role->role_name == 'Admin'): ?>
         <li>
-            <a href="<?php echo e(url('Dashboard/Reservations')); ?>"><span class="title"><?php echo e(__('Reservations')); ?></span>
-            <span class=""></span></a>
+            <a href="<?php echo e(route('Reservations.index')); ?>"><span class="title"><?php echo e(__('Reservations')); ?></span>
+            <?php if(isset($dashboardPendingReservations) && $dashboardPendingReservations > 0): ?>
+            <span class="badge badge-danger pull-right"><?php echo e($dashboardPendingReservations); ?></span>
+            <?php endif; ?>
+            </a>
             <span class="bg-complete icon-thumbnail"><i class="far fa-calendar-alt"></i></span>
         </li>
+        
         <li>
-            <a href="javascript:;"><span class="title"><?php echo e(__('Options')); ?></span>
+            <a href="javascript:;"><span class="title"><?php echo e(__('Site Content')); ?></span>
             <span class="arrow"></span></a>
-            <span class="bg-complete icon-thumbnail"><i class="fas fa-cog"></i></span>
+            <span class="bg-complete icon-thumbnail"><i class="fas fa-globe"></i></span>
             <ul class="sub-menu">
                 <li>
                     <a href="<?php echo e(url('Dashboard/Settings')); ?>"><?php echo e(__('Site Options')); ?></a>
@@ -105,6 +109,70 @@
                 </li>
                 <li>
                     <a href="<?php echo e(url('Dashboard/Settings/create')); ?>"><?php echo e(__('Add Option')); ?></a>
+                    <span class="icon-thumbnail"><i class="fas fa-plus"></i></span>
+                </li>
+                <li>
+                    <a href="<?php echo e(route('About.edit')); ?>"><?php echo e(__('About Us')); ?></a>
+                    <span class="icon-thumbnail"><i class="fas fa-info-circle"></i></span>
+                </li>
+                <li>
+                    <a href="<?php echo e(route('Messages.index')); ?>"><?php echo e(__('Messages')); ?></a>
+                    <?php if(isset($dashboardMessagesCount) && $dashboardMessagesCount > 0): ?>
+                    <span class="badge badge-danger"><?php echo e($dashboardMessagesCount); ?></span>
+                    <?php endif; ?>
+                    <span class="icon-thumbnail"><i class="fas fa-envelope"></i></span>
+                </li>
+                <li>
+                    <a href="<?php echo e(route('AdSense.index')); ?>"><?php echo e(__('AdSense')); ?></a>
+                    <span class="icon-thumbnail"><i class="fas fa-ad"></i></span>
+                </li>
+                <li>
+                    <a href="<?php echo e(route('Instagrams.index')); ?>"><?php echo e(__('Instagram')); ?></a>
+                    <span class="icon-thumbnail"><i class="fab fa-instagram"></i></span>
+                </li>
+            </ul>
+        </li>
+        <li>
+            <a href="javascript:;"><span class="title"><?php echo e(__('Testimonials')); ?></span>
+            <span class="arrow"></span></a>
+            <span class="bg-complete icon-thumbnail"><i class="fas fa-quote-right"></i></span>
+            <ul class="sub-menu">
+                <li>
+                    <a href="<?php echo e(route('Testimonials.index')); ?>"><?php echo e(__('List Testimonials')); ?></a>
+                    <span class="icon-thumbnail"><i class="fas fa-list"></i></span>
+                </li>
+                <li>
+                    <a href="<?php echo e(route('Testimonials.create')); ?>"><?php echo e(__('Add Testimonial')); ?></a>
+                    <span class="icon-thumbnail"><i class="fas fa-plus"></i></span>
+                </li>
+            </ul>
+        </li>
+        <li>
+            <a href="javascript:;"><span class="title"><?php echo e(__('Articles')); ?></span>
+            <span class="arrow"></span></a>
+            <span class="bg-complete icon-thumbnail"><i class="fas fa-newspaper"></i></span>
+            <ul class="sub-menu">
+                <li>
+                    <a href="<?php echo e(route('Articles.index')); ?>"><?php echo e(__('List Articles')); ?></a>
+                    <span class="icon-thumbnail"><i class="fas fa-list"></i></span>
+                </li>
+                <li>
+                    <a href="<?php echo e(route('Articles.create')); ?>"><?php echo e(__('Add Article')); ?></a>
+                    <span class="icon-thumbnail"><i class="fas fa-plus"></i></span>
+                </li>
+            </ul>
+        </li>
+        <li>
+            <a href="javascript:;"><span class="title"><?php echo e(__('Users')); ?></span>
+            <span class="arrow"></span></a>
+            <span class="bg-complete icon-thumbnail"><i class="fa fa-users"></i></span>
+            <ul class="sub-menu">
+                <li>
+                    <a href="<?php echo e(route('Users.index')); ?>"><?php echo e(__('List Users')); ?></a>
+                    <span class="icon-thumbnail"><i class="fas fa-list"></i></span>
+                </li>
+                <li>
+                    <a href="<?php echo e(route('Users.create')); ?>"><?php echo e(__('Add User')); ?></a>
                     <span class="icon-thumbnail"><i class="fas fa-plus"></i></span>
                 </li>
             </ul>
@@ -235,16 +303,15 @@
     <?php if(isset(Auth::user()->user_img)): ?>
     <img src="<?php echo e(asset('images/' . Auth::user()->user_img)); ?>" data-src="<?php echo e(asset('images/' . Auth::user()->user_img)); ?>" width="32" height="32">
 <?php else: ?>
-    <img src="<?php echo e(asset('images/default-avatar.png')); ?>" width="32" height="32">
+    <img src="<?php echo e(asset('images/default-avatar.png')); ?>" width="32" height="32" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2232%22 height=%2232%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2216%22 fill=%22%23ddd%22/%3E%3Ctext x=%2216%22 y=%2220%22 text-anchor=%22middle%22 font-size=%2214%22 fill=%22%23999%22%3E%3F%3C/text%3E%3C/svg%3E';" alt="Avatar">
 <?php endif; ?>
 
     </span>
     </button>
     <div class="dropdown-menu dropdown-menu-right profile-dropdown" role="menu">
     <a href="<?php echo e(url('Dashboard/Statuses/ID-Speaker/edit')); ?>" class="dropdown-item"><i class="pg-settings_small"></i><?php echo e(__('Settings')); ?> </a>
-    <?php if(isset(Auth::user()->name)): ?>
-    <a href="<?php echo e(url('Dashboard/Users')); ?>/<?php echo e(Auth::user()->name); ?>/edit" class="dropdown-item"><i class="pg-outdent"></i><?php echo e(__('Edit Profile')); ?> </a>
-    <?php else: ?>
+    <?php if(auth()->guard()->check()): ?>
+    <a href="<?php echo e(route('Users.edit', ['User' => Auth::user()->user_id ?? Auth::user()->id])); ?>" class="dropdown-item"><i class="pg-outdent"></i><?php echo e(__('Edit Profile')); ?> </a>
     <?php endif; ?>
     <a href="<?php echo e(route('logout')); ?>" onclick="event.preventDefault();document.getElementById('logout-form').submit();" class="clearfix bg-master-lighter dropdown-item">
         <span class="pull-left"><?php echo e(__('Logout')); ?></span>

@@ -92,83 +92,118 @@
   </div>
   <!-- END PAGE COVER -->
 
-  <div class="container-fluid container-fixed-lg bg-white">
-    <div class="card card-transparent">
-      <div class="card-header">
-        <div class="card-title"><?php echo e(__('Table Reservations')); ?></div>
-        <div class="pull-right">
-          <input type="text" id="search-table" class="form-control pull-right" placeholder="Search">
+  <div class="container-fluid bg-white px-4 pb-4">
+    <form method="GET" action="<?php echo e(route('Reservations.index')); ?>" class="m-b-15">
+      <div class="row align-items-end">
+        <div class="col-md-2 col-sm-4 m-b-10">
+          <label class="control-label"><?php echo e(__('Status')); ?></label>
+          <select name="status_id" class="form-control">
+            <option value=""><?php echo e(__('All')); ?></option>
+            <?php if(isset($Statuses)): ?>
+            <?php $__currentLoopData = $Statuses; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $s): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+            <option value="<?php echo e($s->status_id); ?>" <?php echo e(request('status_id') == $s->status_id ? 'selected' : ''); ?>><?php echo e($s->status_name); ?></option>
+            <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+            <?php endif; ?>
+          </select>
         </div>
-        <div class="clearfix"></div>
+        <div class="col-md-2 col-sm-4 m-b-10">
+          <label class="control-label"><?php echo e(__('From date')); ?></label>
+          <input type="date" name="date_from" class="form-control" value="<?php echo e(request('date_from')); ?>">
+        </div>
+        <div class="col-md-2 col-sm-4 m-b-10">
+          <label class="control-label"><?php echo e(__('To date')); ?></label>
+          <input type="date" name="date_to" class="form-control" value="<?php echo e(request('date_to')); ?>">
+        </div>
+        <div class="col-md-2 col-sm-4 m-b-10">
+          <button type="submit" class="btn btn-primary"><?php echo e(__('Filter')); ?></button>
+          <a href="<?php echo e(route('Reservations.index')); ?>" class="btn btn-default"><?php echo e(__('Reset')); ?></a>
+        </div>
+        <div class="col-md-2 col-sm-4 m-b-10">
+          <a href="<?php echo e(route('Reservations.index', array_merge(request()->only(['status_id','date_from','date_to','per_page']), ['export' => 'csv']))); ?>" class="btn btn-success"><?php echo e(__('Export CSV')); ?></a>
+        </div>
+      </div>
+    </form>
+    <div class="card card-transparent">
+      <div class="card-header d-flex flex-wrap align-items-center justify-content-between gap-2 py-3">
+        <h5 class="card-title mb-0"><?php echo e(__('Table Reservations')); ?></h5>
+        <div style="min-width: 220px; max-width: 320px;">
+          <input type="text" id="search-table" class="form-control" placeholder="Search">
+        </div>
       </div>
 
-      <div class="card-body">
-        <table class="table table-hover demo-table-search table-responsive-block" id="tableWithSearch">
-          <thead>
-            <tr>
-              <th><?php echo e(__('Event Name')); ?></th>
-              <th><?php echo e(__('Category')); ?></th>
-              <th><?php echo e(__('Description')); ?></th>
-              <th><?php echo e(__('Status')); ?></th>
-              <th class="text-center"><?php echo e(__('Action')); ?></th>
-            </tr>
-          </thead>
-          <tbody>
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-hover demo-table-search mb-0 w-100" id="tableWithSearch" style="table-layout: auto; width: 100%;">
+            <thead>
+              <tr>
+                <th><?php echo e(__('No.')); ?></th>
+                <th><?php echo e(__('Event Name')); ?></th>
+                <th><?php echo e(__('Category')); ?></th>
+                <th><?php echo e(__('Description')); ?></th>
+                <th><?php echo e(__('Status')); ?></th>
+                <th class="text-center" style="width: 1%; white-space: nowrap;"><?php echo e(__('Action')); ?></th>
+              </tr>
+            </thead>
+            <tbody>
             <?php $__currentLoopData = $Reservations; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $Reservation): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
             <tr>
+              <td class="v-align-middle"><?php echo e($Reservations->firstItem() + $loop->index); ?></td>
               <td class="v-align-middle semi-bold">
                 <p><?php echo e($Reservation->event_name); ?></p>
               </td>
               <td class="v-align-middle semi-bold">
-                <p><?php echo e($Reservation->eventCategory->event_category_name); ?></p>
+                <p><?php echo e($Reservation->eventCategory?->event_category_name ?? '-'); ?></p>
               </td>
               <td class="v-align-middle semi-bold">
                 <p><?php echo e(Str::limit($Reservation->description, 50)); ?></p>
               </td>
               <td class="v-align-middle">
-                <?php if($Reservation->status->status_name == 'Complate'): ?>
+                <?php
+                  $statusName = $Reservation->status?->status_name ?? '-';
+                ?>
+                <?php if($statusName == 'Complate'): ?>
                     <button style="background-color: #4CAF50; color: white; padding: 5px 10px; border: none; border-radius: 5px;">
-                        <?php echo e(Str::limit($Reservation->status->status_name, 50)); ?>
+                        <?php echo e(Str::limit($statusName, 50)); ?>
 
                     </button>
-                <?php elseif($Reservation->status->status_name == 'Cancelled'): ?>
+                <?php elseif($statusName == 'Cancelled'): ?>
                     <button style="background-color: #f44336; color: white; padding: 5px 10px; border: none; border-radius: 5px;">
-                        <?php echo e(Str::limit($Reservation->status->status_name, 50)); ?>
+                        <?php echo e(Str::limit($statusName, 50)); ?>
 
                     </button>
-                <?php elseif($Reservation->status->status_name == 'Soon'): ?>
+                <?php elseif($statusName == 'Soon'): ?>
                     <button style="background-color: #2196F3; color: white; padding: 5px 10px; border: none; border-radius: 5px;">
-                        <?php echo e(Str::limit($Reservation->status->status_name, 50)); ?>
+                        <?php echo e(Str::limit($statusName, 50)); ?>
 
                     </button>
-                    <?php elseif($Reservation->status->status_name == 'Paid'): ?>
+                <?php elseif($statusName == 'Paid'): ?>
                     <button style="background-color: #0D47A1; color: white; padding: 5px 10px; border: none; border-radius: 5px;">
-                        <?php echo e(Str::limit($Reservation->status->status_name, 50)); ?>
+                        <?php echo e(Str::limit($statusName, 50)); ?>
 
                     </button>
-                    <?php elseif($Reservation->status->status_name == 'Transfered'): ?>
+                <?php elseif($statusName == 'Transfered'): ?>
                     <button style="background-color: #FF5722; color: white; padding: 5px 10px; border: none; border-radius: 5px;">
-                        <?php echo e(Str::limit($Reservation->status->status_name, 50)); ?>
+                        <?php echo e(Str::limit($statusName, 50)); ?>
 
                     </button>
-                    <?php elseif($Reservation->status->status_name == 'On Progress'): ?>
+                <?php elseif($statusName == 'On Progress'): ?>
                     <button style="background-color: #FBC02D; color: white; padding: 5px 10px; border: none; border-radius: 5px;">
-                        <?php echo e(Str::limit($Reservation->status->status_name, 50)); ?>
+                        <?php echo e(Str::limit($statusName, 50)); ?>
 
                     </button>
                 <?php else: ?>
                     <button style="background-color: #cccccc; color: white; padding: 5px 10px; border: none; border-radius: 5px;">
-                        <?php echo e(Str::limit($Reservation->status->status_name, 50)); ?>
+                        <?php echo e(Str::limit($statusName, 50)); ?>
 
                     </button>
                 <?php endif; ?>
              </td>
               <td class="v-align-middle text-center">
-                <div class="d-flex justify-content-center">
-                    <a href="<?php echo e(route('Reservations.edit', $Reservation->slug)); ?>" class="btn btn-complete btn-cons btn-animated from-left fa fa-edit mx-2">
+                <div class="d-flex justify-content-center flex-nowrap align-items-center gap-2">
+                    <a href="<?php echo e(route('Reservations.edit', $Reservation->slug)); ?>" class="btn btn-complete btn-cons btn-animated from-left fa fa-edit">
                         <span><?php echo e(__('View')); ?></span>
                     </a>
-                    <form action="<?php echo e(route('Reservations.destroy', $Reservation->event_id)); ?>" method="POST" class="d-inline mx-2">
+                    <form action="<?php echo e(route('Reservations.destroy', $Reservation->event_id)); ?>" method="POST" class="d-inline">
                         <?php echo csrf_field(); ?>
                         <?php echo method_field('DELETE'); ?>
                         <button type="submit" class="btn btn-danger btn-cons btn-animated from-top fa fa-remove" onclick="return confirm('<?php echo e(__('Are you sure you want to delete this item?')); ?>');">
@@ -182,10 +217,13 @@
             <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
           </tbody>
         </table>
-        <div class="pull-right">
-          <?php echo e($Reservations->links()); ?>
-
         </div>
+        <?php echo $__env->make('Dashboard.partials.pagination', [
+          'paginator' => $Reservations,
+          'routeName' => 'Reservations.index',
+          'perPageOptions' => $perPageOptions ?? [10, 25, 50, 100],
+          'perPage' => $perPage ?? 10,
+        ], \Illuminate\Support\Arr::except(get_defined_vars(), ['__data', '__path']))->render(); ?>
       </div>
     </div>
   </div>

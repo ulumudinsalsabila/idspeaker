@@ -1,8 +1,8 @@
 <?php $__env->startSection('Dashboard'); ?>
 <?php
   $displayValue = is_string($Option->value) ? $Option->value : json_encode($Option->value);
-  $isImageOption = \Illuminate\Support\Str::endsWith($Option->key, 'Image') || in_array($Option->key, ['logo', 'Favicon', 'coverSettings', 'coversettings', 'coveruser', 'covernew', 'covermessage', 'coveradvertisement', 'coverinstagram'], true);
-  $currentImageUrl = $isImageOption && is_string($Option->value) && (\Illuminate\Support\Str::startsWith($Option->value, 'http') || \Illuminate\Support\Str::startsWith($Option->value, 'uploads/') || \Illuminate\Support\Str::startsWith($Option->value, 'assets/')) ? asset($Option->value) : null;
+  $isImageOption = \Illuminate\Support\Str::endsWith($Option->key, 'Image') || in_array($Option->key, ['logo', 'SiteLogoWhite', 'Favicon', 'coverSettings', 'coversettings', 'coveruser', 'covernew', 'covermessage', 'coveradvertisement', 'coverinstagram'], true);
+  $currentImageUrl = $isImageOption && is_string($Option->value) && (\Illuminate\Support\Str::startsWith($Option->value, 'http') || \Illuminate\Support\Str::startsWith($Option->value, 'uploads/') || \Illuminate\Support\Str::startsWith($Option->value, 'assets/') || \Illuminate\Support\Str::startsWith($Option->value, 'images/')) ? asset($Option->value) : null;
 ?>
 <div class="content">
   <div class="jumbotron page-cover" data-pages="parallax">

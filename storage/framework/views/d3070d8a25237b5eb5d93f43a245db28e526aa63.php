@@ -54,8 +54,8 @@
 </head>
 
 <body class="<?php echo e((request()->is('/') || request()->is('id') || request()->is('en')) ? 'page-home' : ''); ?> <?php echo $__env->yieldContent('body_class'); ?>" data-event-planner-url="<?php echo e(url('/event-planner')); ?>"
-	data-logo-url="<?php echo e(asset('assets/images/logo.png')); ?>"
-	data-logo-white-url="<?php echo e(asset('assets/images/logo-white.png')); ?>"
+	data-logo-url="<?php echo e(asset(option('logo', 'assets/images/logo.png'))); ?>"
+	data-logo-white-url="<?php echo e(asset(option('SiteLogoWhite', 'assets/images/logo-white.png'))); ?>"
 	data-select-placeholder="<?php echo e(__('main.Default_Select')); ?>">
 	<!-- Page Preloder -->
 	<div id="preloder">

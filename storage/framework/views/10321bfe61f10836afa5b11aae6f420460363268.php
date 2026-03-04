@@ -5,10 +5,10 @@
 		<div class="row">
 			<div class="col-lg-12">
 				<div class="breadcrumb-text">
-					<h2>Tentang Kami</h2>
+					<h2><?php echo e($main->breadcrumb_title ?? __('main.About_Us')); ?></h2>
 					<div class="bt-option">
-					    <span>Halaman Utama | </span>
-						<span>Tentang Kami</span>
+					    <span><?php echo e(__('main.Home')); ?> | </span>
+						<span><?php echo e($main->breadcrumb_title ?? __('main.About_Us')); ?></span>
 					</div>
 				</div>
 			</div>
@@ -23,25 +23,14 @@
 		<div class="row">
 			<div class="col-lg-12">
 				<div class="section-title">
-					<h2>Semuanya Tentang Kami</h2>
-					<p class="f-para">IDSpeaker adalah sebuah platform
-						yang menjadi wadah bagi pencarian pembicara
-						terpercaya dan profesional di berbagai bidang.
-						Mereka menyediakan layanan untuk menghubungkan
-						event organizer dengan pembicara yang memiliki
-						keahlian dan pengalaman yang sesuai dengan
-						kebutuhan acara.</p>
-
-					<p>Dengan menggunakan IDSpeaker, pengguna dapat
-						dengan mudah menemukan pembicara yang dapat
-						menginspirasi, memberikan wawasan, dan
-						menyampaikan konten yang relevan dan bermutu
-						tinggi. Platform ini tidak hanya memudahkan
-						pencarian, tetapi juga memastikan bahwa setiap
-						pembicara yang terdaftar telah melewati proses
-						verifikasi untuk memastikan kualitas dan
-						profesionalisme mereka dalam memberikan
-						presentasi publik.</p>
+					<h2><?php echo e($main->section_title ?? 'Semuanya Tentang Kami'); ?></h2>
+					<?php if(!empty($main->section_content)): ?>
+						<?php $__currentLoopData = explode("\n\n", $main->section_content); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $para): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+						<p class="<?php echo e($loop->first ? 'f-para' : ''); ?>"><?php echo nl2br(e(trim($para))); ?></p>
+						<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+					<?php else: ?>
+					<p class="f-para"><?php echo e(__('main.Description_About')); ?></p>
+					<?php endif; ?>
 				</div>
 			</div>
 		</div>
@@ -50,71 +39,65 @@
 <!-- About Section End -->
 
 <!-- Story Section Begin -->
+<?php if(isset($stories) && $stories->isNotEmpty()): ?>
 <section class="story-section ">
 	<div class="container">
 		<div class="row">
 			<div class="col-lg-12">
 				<div class="section-title">
-					<h2>Tentang Kami</h2>
-					<p>Ikuti perjalanan kami dan lihat bagaimana
-						IDSpeaker.com berkembang menjadi pemimpin dalam memberikan para pembicara terbaik.</p>
-
+					<h2><?php echo e($main->story_title ?? 'Tentang Kami'); ?></h2>
+					<?php if(!empty($main->story_subtitle)): ?>
+					<p><?php echo nl2br(e($main->story_subtitle)); ?></p>
+					<?php endif; ?>
 				</div>
 			</div>
 		</div>
 		<div class="row">
+			<?php $half = (int) ceil($stories->count() / 2); $left = $stories->take($half); $right = $stories->skip($half); ?>
 			<div class="col-lg-6">
 				<div class="story-left">
+					<?php $__currentLoopData = $left; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $s): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
 					<div class="story-item">
-						<h2>2018</h2>
+						<h2><?php echo e($s->year); ?></h2>
 						<div class="si-text">
-							<h4>Peluncuran IDSpeaker.com</h4>
-							<p>Kami memulai perjalanan kami dengan meluncurkan IDSpeaker.com, sebuah platform yang menghubungkan para pembicara dengan acara-acara yang membutuhkan keahlian mereka. Tujuan kami adalah membuat proses menemukan dan menyewa pembicara yang tepat menjadi lebih mudah dan efisien.</p>
+							<h4><?php echo e($s->title); ?></h4>
+							<p><?php echo nl2br(e($s->description)); ?></p>
 						</div>
 					</div>
-					<div class="story-item">
-						<h2>2020</h2>
-						<div class="si-text">
-							<h4>Ekspansi Fitur</h4>
-							<p>Kami memperluas fitur platform kami untuk menyertakan alat canggih yang memungkinkan pembicara dan penyelenggara acara berinteraksi dengan lebih baik. Fitur baru ini termasuk sistem pencarian lanjutan dan profil pembicara yang lebih terperinci.</p>
-						</div>
-					</div>
+					<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
 				</div>
 			</div>
 			<div class="col-lg-6">
 				<div class="story-right">
+					<?php $__currentLoopData = $right; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $s): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
 					<div class="story-item">
-						<h2>2022</h2>
+						<h2><?php echo e($s->year); ?></h2>
 						<div class="si-text">
-							<h4>Peningkatan Dukungan Pengguna</h4>
-							<p>Kami meningkatkan dukungan pengguna dengan menambahkan layanan chat langsung dan pusat bantuan yang lebih komprehensif, memastikan setiap pengguna mendapatkan bantuan yang mereka butuhkan dengan cepat dan efektif.</p>
+							<h4><?php echo e($s->title); ?></h4>
+							<p><?php echo nl2br(e($s->description)); ?></p>
 						</div>
 					</div>
-					<div class="story-item">
-						<h2>2024</h2>
-						<div class="si-text">
-							<h4>Inovasi Berkelanjutan</h4>
-							<p>Kami terus berkomitmen untuk inovasi dengan memperkenalkan teknologi terbaru dan solusi yang semakin maju, memastikan IDSpeaker.com tetap di garis depan industri dan terus memenuhi kebutuhan pembicara serta penyelenggara acara.</p>
-						</div>
-					</div>
+					<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
 				</div>
 			</div>
 		</div>
 	</div>
 </section>
+<?php endif; ?>
 <!-- Story Section End -->
 
 
 <!-- Testimonial Section Begin -->
+<?php if(isset($testimonials) && $testimonials->isNotEmpty()): ?>
 <section class="testimonial-section spad">
 	<div class="container">
 		<div class="row">
 			<div class="col-lg-12">
 				<div class="section-title">
-					<h2>Testimoni</h2>
-					<p>Inilah pendapat para pembicara setelah bergabung
-						dengan IDSpeaker.com. Apa kata mereka tentang
-						pengalaman mereka bersama kami?</p>
+					<h2><?php echo e($main->testimonial_title ?? 'Testimoni'); ?></h2>
+					<?php if(!empty($main->testimonial_subtitle)): ?>
+					<p><?php echo nl2br(e($main->testimonial_subtitle)); ?></p>
+					<?php endif; ?>
 				</div>
 			</div>
 		</div>
@@ -122,116 +105,32 @@
 			<div class="col-lg-12">
 				<div class="row">
 					<div class="testimonial-slider owl-carousel">
+						<?php $__currentLoopData = $testimonials; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $t): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
 						<div class="col-lg-6">
 							<div class="testimonial-item">
 								<div class="ti-author">
 									<div class="quote-pic">
-										<img src="<?php echo e(asset('assets/images/quote.png')); ?>"
-											alt="Quote Icon">
+										<img src="<?php echo e(asset('assets/images/quote.png')); ?>" alt="Quote Icon">
 									</div>
 									<div class="ta-pic">
-										<img
-											src="<?php echo e(asset('assets/images/testimonial/testimonial-1.jpg')); ?>"
-											alt="Emma Sandoval">
+										<img src="<?php echo e($t->image ? asset($t->image) : asset('assets/images/default-avatar.png')); ?>" alt="<?php echo e($t->name); ?>">
 									</div>
 									<div class="ta-text">
-										<h5>Emma Sandoval</h5>
-										<span>Pembicara</span>
+										<h5><?php echo e($t->name); ?></h5>
+										<span><?php echo e($t->role); ?></span>
 									</div>
 								</div>
-								<p>“Bergabung dengan IDSpeaker.com telah
-									membuka banyak peluang baru untuk
-									saya. Platform ini tidak hanya
-									membantu saya menghubungkan dengan
-									audiens yang tepat tetapi juga
-									meningkatkan visibilitas saya
-									sebagai pembicara profesional.”</p>
+								<p>"<?php echo nl2br(e($t->quote)); ?>"</p>
 							</div>
 						</div>
-						<div class="col-lg-6">
-							<div class="testimonial-item">
-								<div class="ti-author">
-									<div class="quote-pic">
-										<img src="<?php echo e(asset('assets/images/quote.png')); ?>"
-											alt="Quote Icon">
-									</div>
-									<div class="ta-pic">
-										<img
-											src="<?php echo e(asset('assets/images/testimonial/testimonial-2.jpg')); ?>"
-											alt="John Smith">
-									</div>
-									<div class="ta-text">
-										<h5>John Smith</h5>
-										<span>Pembicara</span>
-									</div>
-								</div>
-								<p>“IDSpeaker.com memberikan platform
-									yang luar biasa untuk membagikan
-									pengetahuan dan keahlian saya.
-									Proses pendaftaran yang mudah dan
-									dukungan yang luar biasa membuat
-									pengalaman saya sangat
-									memuaskan.”</p>
-							</div>
-						</div>
-						<div class="col-lg-6">
-							<div class="testimonial-item">
-								<div class="ti-author">
-									<div class="quote-pic">
-										<img src="<?php echo e(asset('assets/images/quote.png')); ?>"
-											alt="Quote Icon">
-									</div>
-									<div class="ta-pic">
-										<img
-											src="<?php echo e(asset('assets/images/testimonial/testimonial-3.jpg')); ?>"
-											alt="Sophie Johnson">
-									</div>
-									<div class="ta-text">
-										<h5>Sophie Johnson</h5>
-										<span>Pembicara</span>
-									</div>
-								</div>
-								<p>“Menjadi bagian dari IDSpeaker.com
-									telah membawa karir saya ke level
-									berikutnya. Saya mendapatkan banyak
-									kesempatan berbicara di acara-acara
-									penting dan berinteraksi dengan
-									audiens yang sangat terlibat.”</p>
-							</div>
-						</div>
-						<div class="col-lg-6">
-							<div class="testimonial-item">
-								<div class="ti-author">
-									<div class="quote-pic">
-										<img src="<?php echo e(asset('assets/images/quote.png')); ?>"
-											alt="Quote Icon">
-									</div>
-									<div class="ta-pic">
-										<img
-											src="<?php echo e(asset('assets/images/testimonial/testimonial-4.jpg')); ?>"
-											alt="Michael Brown">
-									</div>
-									<div class="ta-text">
-										<h5>Michael Brown</h5>
-										<span>Pembicara</span>
-									</div>
-								</div>
-								<p>“IDSpeaker.com tidak hanya membantu
-									saya memperluas jangkauan audiens
-									tetapi juga memberikan dukungan yang
-									sangat baik untuk setiap acara yang
-									saya hadiri. Platform ini
-									benar-benar mempermudah proses dan
-									meningkatkan kredibilitas saya
-									sebagai pembicara.”</p>
-							</div>
-						</div>
+						<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
 					</div>
 				</div>
 			</div>
 		</div>
 	</div>
 </section>
+<?php endif; ?>
 <!-- Testimonial Section End -->
 
 <?php echo $__env->make('partials.contact', \Illuminate\Support\Arr::except(get_defined_vars(), ['__data', '__path']))->render(); ?>
@@ -272,4 +171,5 @@
 </section>
 
 <?php $__env->stopSection(); ?>
+
 <?php echo $__env->make('layouts.main', \Illuminate\Support\Arr::except(get_defined_vars(), ['__data', '__path']))->render(); ?><?php /**PATH /Volumes/Muhajir/Pribadi/idspeakers/well-known (1)/resources/views/Pages/about.blade.php ENDPATH**/ ?>

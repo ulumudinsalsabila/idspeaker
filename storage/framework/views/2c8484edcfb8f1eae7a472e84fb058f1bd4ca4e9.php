@@ -37,7 +37,7 @@
             <div class="col-lg-12">
                 <div class="footer-text">
                     <div class="ft-logo">
-                        <a href="#" class="footer-logo"><img src="<?php echo e(asset('assets/images/logo-white.png')); ?>" alt></a>
+                        <a href="<?php echo e(url('/')); ?>" class="footer-logo"><img src="<?php echo e(asset(option('SiteLogoWhite', 'assets/images/logo-white.png'))); ?>" alt="<?php echo e(option('SiteTitle', '')); ?>"></a>
                     </div>
                     <ul>
 

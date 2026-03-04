@@ -2,8 +2,8 @@
 <header class="header-section <?php if(last(request()->segments()) != LaravelLocalization::setLocale()): ?> header-normal <?php else: ?> <?php endif; ?>">
     <div class="container">
         <div class="logo">
-            <a href="./">
-                <img src="<?php echo e(asset('assets/images/logo-white.png')); ?>" alt id="logo-header">
+            <a href="<?php echo e(url('/')); ?>">
+                <img src="<?php echo e(asset(option('SiteLogoWhite', 'assets/images/logo-white.png'))); ?>" alt="<?php echo e(option('SiteTitle', '')); ?>" id="logo-header">
             </a>
         </div>
         <div class="nav-menu">
@@ -34,8 +34,10 @@
                             <span><?php echo e(\Illuminate\Support\Str::before(auth()->user()->fullname, ' ')); ?> &nbsp;<i class="fa fa-caret-down"></i></span>
                         </a>
                         <ul class="dropdown">
-                            <li><a href="<?php echo e(url('/profile')); ?>">Profil</a></li>
+                            <li><a href="<?php echo e((auth()->user()->role->role_name ?? '') === 'Admin' ? url('/admin') : url('/profile')); ?>">Profil</a></li>
+                            <?php if((auth()->user()->role->role_name ?? '') !== 'Admin'): ?>
                             <li><a href="<?php echo e(route('user.reservation')); ?>">Reservasi Saya</a></li>
+                            <?php endif; ?>
                             <li><a href="<?php echo e(route('logout')); ?>" data-submit-logout>Logout</a></li>
                         </ul>
                         <form id="logout-form" action="<?php echo e(route('logout')); ?>" method="POST" class="display-zero">
