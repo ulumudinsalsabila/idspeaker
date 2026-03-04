@@ -8,6 +8,7 @@ use App\Models\TrendingTopics;
 use App\Models\ViewEvents;
 use App\Models\ViewSpeaker;
 use App\Models\ViewTrendingTopics;
+use App\Models\Category;
 use App\Models\AboutMain;
 use App\Models\AboutStory;
 use App\Models\AboutTestimonial;
@@ -44,8 +45,10 @@ class HomeController extends Controller
         })->toArray();
 
         $trendingTopics = ViewTrendingTopics::orderBy('views', 'desc')
-            ->limit(3)
+            ->limit(6)
             ->get();
+
+        $categories = Category::orderBy('category_name', 'asc')->get();
 
         $terpopuler = Event::select('event_name', DB::raw('COUNT(*) as total_count'))
             ->where('is_package_program', true)
@@ -99,10 +102,11 @@ class HomeController extends Controller
             ],
         ];
 
-        return view('Pages/home',compact(
+        return view('Pages/home', compact(
             'speakers',
             'events',
-            'trendingTopics'
+            'trendingTopics',
+            'categories'
         ));
     }
     /**

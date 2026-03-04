@@ -1,9 +1,13 @@
 <!-- Header Section Begin -->
-<header class="header-section @if(last(request()->segments()) != LaravelLocalization::setLocale()) header-normal @else @endif">
+<header class="header-section {{ (request()->is('/') || request()->is('id') || request()->is('en')) ? '' : (last(request()->segments()) != LaravelLocalization::setLocale() ? 'header-normal' : '') }}">
     <div class="container">
         <div class="logo">
             <a href="{{ url('/') }}">
-                <img src="{{ asset(option('SiteLogoWhite', 'assets/images/logo-white.png')) }}" alt="{{ option('SiteTitle', '') }}" id="logo-header">
+                @if(request()->is('/') || request()->is('id') || request()->is('en'))
+                    <img src="{{ asset(option('SiteLogoWhite', 'assets/images/logo-white.png')) }}" alt="{{ option('SiteTitle', '') }}" id="logo-header">
+                @else
+                    <img src="{{ asset(option('logo', 'assets/images/logo.png')) }}" alt="{{ option('SiteTitle', '') }}" id="logo-header">
+                @endif
             </a>
         </div>
         <div class="nav-menu">

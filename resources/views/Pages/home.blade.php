@@ -1,62 +1,108 @@
 @extends('layouts.main')
 
 @section('content')
-<!-- Hero Section Begin -->
-<section class="hero-section set-bg hero-home"
-	data-setbg="{{ option('HeroImage', 'https://html.themegenix.com/evente/assets/img/hero/hero-3/slider-2.jpg') }}">
+<!-- Hero Section (original) -->
+<section class="hero-section set-bg hero-home" data-setbg="{{ option('HeroImage', 'https://html.themegenix.com/evente/assets/img/hero/hero-3/slider-2.jpg') }}">
 	<div class="container header-trigger">
 		<div class="row align-items-center">
 			<div class="col-10">
 				<div class="hero-text" data-aos="fade-up" data-aos-delay="400" data-aos-duration="2000">
-					<h2 class="hero-title">{{ __('main.Website_Caption')}}</h2>
+					<h2 class="hero-title">{{ __('main.Website_Caption') }}</h2>
 					<p class="hero-subtitle">{{ __('main.Lifeguru_Welcome') }}</p>
-					<a href="{{ option('WhatsApp', 'https://wa.me/62895411149046') }}" class="primary-btn hero-cta" target="_blank">{{ __('main.Contact_WA') }}</a>
+					<a href="{{ option('WhatsApp', 'https://wa.me/62895411149046') }}" class="primary-btn hero-cta" target="_blank" rel="noopener">{{ __('main.Contact_WA') }}</a>
 				</div>
 			</div>
 		</div>
 	</div>
 </section>
-<!-- Hero Section End -->
 
-<!-- Search Section -->
-<section class="search-section">
-	<div class="container-fluid px-3 px-md-4">
-		<div class="row">
-			<div class="col-12">
-				<h2 class="home-search-section-title">{{ __('main.Search_Section_Title') }}</h2>
-				<p class="home-search-section-subtitle">{{ __('main.Search_Section_Subtitle') }}</p>
-				<div class="home-search-box">
-					<form action="{{ route('speakers.search') }}" method="POST" id="home-search-form">
-						@csrf
-						<div class="home-search-input-wrap">
-							<span class="home-search-icon" aria-hidden="true"><i class="fa fa-search"></i></span>
-							<input type="text" id="keyword" name="keyword" class="home-search-input" placeholder="{{ __('main.Search_Placeholder_Home') }}" autocomplete="off">
+<!-- Search Section (current) -->
+<section class="home-hero-search">
+	<div class="home-hero-search-bg"></div>
+	<div class="container home-hero-search-container">
+		<div class="home-hero-search-grid">
+			<div class="home-hero-search-content">
+				<h1 class="home-hero-headline">{{ __('main.Hero_Headline') }}</h1>
+				<p class="home-hero-subheadline">{{ __('main.Hero_Subheadline') }}</p>
+				<div class="home-search-card">
+					<form action="{{ route('speakers') }}" method="GET" id="home-search-form" class="home-search-form">
+						<div class="home-search-row">
+							<div class="home-search-input-wrap">
+								<span class="home-search-icon" aria-hidden="true"><i class="fa fa-search"></i></span>
+								<input type="text" id="keyword" name="keyword" value="{{ request('keyword') }}" class="home-search-input" placeholder="{{ __('main.Search_Placeholder_Home') }}" autocomplete="off">
+							</div>
+							<div class="home-search-filter-wrap">
+								<label for="home-category" class="home-search-label"><i class="fa fa-folder-open-o" aria-hidden="true"></i> {{ __('main.Filter_Category') }}</label>
+								<select name="category" id="home-category" class="home-search-filter">
+									<option value="all">{{ __('main.Filter_All_Categories') }}</option>
+									@isset($categories)
+										@foreach($categories as $cat)
+											<option value="{{ $cat->category_name }}" {{ request('category') == $cat->category_name ? 'selected' : '' }}>{{ $cat->category_name }}</option>
+										@endforeach
+									@endisset
+								</select>
+							</div>
 						</div>
 						<button type="submit" class="home-search-btn">
 							<i class="fa fa-search"></i>
-							<span>{{ __('main.Find_Speakers_Now') }}</span>
+							<span>{{ __('main.CTA_Search_Button') }}</span>
 						</button>
+						<p class="home-search-cta-micro">{{ __('main.CTA_Micro_Copy') }}</p>
 						<div class="home-search-trending">
-							<span class="home-search-trending-label"><i class="fa fa-fire"></i> {{ __('main.Trending_Label') }}</span>
+							<span class="home-search-trending-label"><i class="fa fa-fire"></i> {{ __('main.Trending_Section_Title') }}</span>
 							<div class="home-search-trending-tags">
 								@php
-									$searchTrendingTags = $trendingTopics->pluck('topic_name')->take(5)->toArray();
+									$searchTrendingTags = isset($trendingTopics) ? $trendingTopics->pluck('topic_name')->take(5)->toArray() : [];
 									if (empty($searchTrendingTags)) {
 										$searchTrendingTags = ['AI & Technology', 'Leadership', 'Digital Marketing', 'Startup'];
 									}
 								@endphp
 								@foreach($searchTrendingTags as $tag)
-								<button type="button" class="home-search-trending-tag" data-keyword="{{ $tag }}">{{ $tag }}</button>
+									<button type="button" class="home-search-trending-tag" data-keyword="{{ $tag }}">{{ $tag }}</button>
 								@endforeach
 							</div>
 						</div>
 					</form>
 				</div>
 			</div>
+			<div class="home-hero-search-visual">
+				<div class="home-hero-visual-frame">
+					@if(!empty($speakers) && count($speakers) >= 2)
+						<div class="home-hero-speaker-collage">
+							@foreach(array_slice($speakers, 0, 4) as $s)
+								<a href="{{ route('speakers.show', ['slug' => $s['slug']]) }}" class="home-hero-collage-item" aria-label="{{ $s['name'] }}">
+									<img src="{{ asset($s['image']) }}" alt="{{ $s['name'] }}" loading="lazy">
+								</a>
+							@endforeach
+						</div>
+					@else
+						<div class="home-hero-visual-placeholder"></div>
+					@endif
+				</div>
+			</div>
 		</div>
 	</div>
 </section>
-<!-- Search Section End -->
+
+<!-- Trust signals -->
+<section class="home-trust-signals">
+	<div class="container">
+		<div class="home-trust-grid">
+			<div class="home-trust-item">
+				<span class="home-trust-icon"><i class="fa fa-users"></i></span>
+				<span class="home-trust-text"><span class="home-trust-number">{{ __('main.Trust_500_Number') }}</span> <span class="home-trust-label">{{ __('main.Trust_500_Label') }}</span></span>
+			</div>
+			<div class="home-trust-item">
+				<span class="home-trust-icon"><i class="fa fa-calendar"></i></span>
+				<span class="home-trust-text"><span class="home-trust-number">{{ __('main.Trust_300_Number') }}</span> <span class="home-trust-label">{{ __('main.Trust_300_Label') }}</span></span>
+			</div>
+			<div class="home-trust-item">
+				<span class="home-trust-icon"><i class="fa fa-building"></i></span>
+				<span class="home-trust-text"><span class="home-trust-label">{{ __('main.Trust_Corporate') }}</span></span>
+			</div>
+		</div>
+	</div>
+</section>
 
 @include('partials.options')
 

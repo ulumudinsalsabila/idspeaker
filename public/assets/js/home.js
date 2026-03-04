@@ -10,7 +10,7 @@
         });
     }
 
-    // Home search: trending tag click sets keyword and submits form
+    // Home search: trending tag click sets keyword and submits form (GET to /speakers)
     var form = document.getElementById('home-search-form');
     if (form) {
         var input = form.querySelector('#keyword');
