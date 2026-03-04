@@ -7,7 +7,7 @@
             <div class="paket-content">
                 <div class="preview-container-poster mr-4 mb-3" id="previewContainer">
                     <img id="previewImagePoster" 
-                        src="{{ $programPackage['event_poster'] ? asset('assets/images/event-poster/' . $programPackage['event_poster']) : '' }}" 
+                        src="{{ $programPackage['event_poster'] ? (str_starts_with($programPackage['event_poster'], 'storage/') ? asset($programPackage['event_poster']) : asset('assets/images/event-poster/' . $programPackage['event_poster'])) : '' }}" 
                         alt="Preview Poster" 
                         class="preview-image-poster" 
                         style="display: {{ isset($programPackage['event_poster']) ? 'block' : 'none' }};">
