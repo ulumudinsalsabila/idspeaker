@@ -23,7 +23,7 @@ class Speakers extends Controller
 		$eventId = $request->query('update', 0);
 		$keyword = session('keyword');
 
-		$perPage = 10;
+		$perPage = 9;
 		$page = $request->input('page', 1);
 
         // Check for search filters and apply them

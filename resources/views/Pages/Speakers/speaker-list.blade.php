@@ -14,16 +14,20 @@
         if (!empty($params['priority']) && !empty($params['session'])) {
             $detailUrl .= '?' . http_build_query(array_merge($params, ['update' => $eventId ?? 0]));
         }
+        $shortDesc = $speaker->description ? \Illuminate\Support\Str::limit(strip_tags($speaker->description), 100) : null;
     @endphp
     <div class="col-12 col-sm-6 col-lg-4 mb-4 speaker-item">
         <article class="speaker-card-v2">
             <a href="{{ $detailUrl }}" class="speaker-card-v2-photo">
                 <img src="{{ $speaker->img_speaker ? asset($speaker->img_speaker) : asset('images/6207bf1db095b5ed03009757b35.jpg') }}" alt="{{ $speaker->speaker_name }}">
-                <span class="speaker-card-v2-badge"><i class="fa fa-lock" aria-hidden="true"></i> Verified Expert</span>
+                <span class="speaker-card-v2-badge"><i class="fa fa-certificate" aria-hidden="true"></i> Verified Expert</span>
             </a>
             <div class="speaker-card-v2-body">
                 <h3 class="speaker-card-v2-name">{!! $speaker->speaker_name !!}</h3>
                 <p class="speaker-card-v2-profession">{{ $speaker->profession ?? 'Speaker' }}</p>
+                @if($shortDesc)
+                <p class="speaker-card-v2-desc">{{ $shortDesc }}</p>
+                @endif
                 <div class="speaker-card-v2-meta">
                     <span class="speaker-card-v2-loc"><i class="fa fa-map-marker" aria-hidden="true"></i> {{ $location }}</span>
                     <span class="speaker-card-v2-rating"><i class="fa fa-star" aria-hidden="true"></i> {{ $rating }}</span>
@@ -35,10 +39,13 @@
                     @endforeach
                 </div>
                 @endif
+                <div class="speaker-card-v2-divider" aria-hidden="true"></div>
                 <div class="speaker-card-v2-price-row">
-                    <span class="speaker-card-v2-price-label">Mulai dari</span>
-                    <span class="speaker-card-v2-price">Rp {{ $price }}</span>
-                    <a href="{{ $detailUrl }}" class="speaker-card-v2-detail-link">Lihat Detail <i class="fa fa-arrow-right" aria-hidden="true"></i></a>
+                    <div class="speaker-card-v2-price-col">
+                        <span class="speaker-card-v2-price-label">Mulai dari</span>
+                        <span class="speaker-card-v2-price">Rp {{ $price }}</span>
+                    </div>
+                    <a href="{{ $detailUrl }}" class="speaker-card-v2-detail-link">Lihat Detail <i class="fa fa-arrow-right speaker-card-v2-detail-arrow" aria-hidden="true"></i></a>
                 </div>
                 <button type="button" class="btn reservasi-btn speaker-card-v2-reservasi"
                     data-target="{{ $eventId > 0 ? route('user.update-reservation', ['eventId' => Crypt::Encrypt($eventId)]) : url('/event-planner') }}"

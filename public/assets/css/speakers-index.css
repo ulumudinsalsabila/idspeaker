@@ -324,12 +324,16 @@
     max-width: 100%;
 }
 
-/* ========== KARTU SPEAKER - putih, typography jelas ========== */
+/* ========== KARTU SPEAKER — spec detail (card, foto, badge, content, harga) ========== */
 .speaker-card-v2 {
-    background: var(--speakers-white);
-    border-radius: 12px;
+    background: #FFFFFF;
+    border-radius: 20px;
     overflow: hidden;
-    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+    border: 1px solid #F0EFED;
+    width: 100%;
+    max-width: 340px;
+    margin: 0 auto;
     height: 100%;
     display: flex;
     flex-direction: column;
@@ -337,56 +341,71 @@
 }
 
 .speaker-card-v2:hover {
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 6px 28px rgba(0, 0, 0, 0.1);
 }
 
+/* Foto: 320px tinggi, cover, backdrop hitam */
 .speaker-card-v2-photo {
     position: relative;
     display: block;
-    aspect-ratio: 4 / 3;
+    height: 320px;
+    width: 100%;
     overflow: hidden;
-    background: var(--speakers-bg-soft);
+    background: #0A0A0A;
 }
 
 .speaker-card-v2-photo img {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: top center;
 }
 
+/* Badge Verified Expert — top-right, pill, shadow */
 .speaker-card-v2-badge {
     position: absolute;
-    top: 0.75rem;
-    right: 0.75rem;
-    background: var(--speakers-red);
-    color: var(--speakers-white);
-    font-size: 0.6875rem;
-    font-weight: 600;
-    padding: 0.35rem 0.65rem;
-    border-radius: 6px;
+    top: 16px;
+    right: 16px;
+    background: #CC0000;
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 8px 16px;
+    border-radius: 999px;
     display: inline-flex;
     align-items: center;
-    gap: 0.3rem;
+    gap: 8px;
+    box-shadow: 0 2px 12px rgba(200, 16, 46, 0.35);
 }
 
 .speaker-card-v2-badge i {
-    color: var(--speakers-white);
+    color: #FFFFFF;
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
 }
 
+/* Content section */
 .speaker-card-v2-body {
-    padding: 1.15rem 1.1rem 1.1rem;
+    padding: 20px 20px 22px;
+    background: #FFFFFF;
     flex: 1;
     display: flex;
     flex-direction: column;
+    gap: 10px;
 }
 
 .speaker-card-v2-name {
-    font-family: "Plus Jakarta Sans", "Work Sans", sans-serif;
-    font-size: 1.125rem;
-    font-weight: 700;
-    color: var(--speakers-text);
-    margin: 0 0 0.25rem 0;
-    line-height: 1.35;
+    font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    color: #111111;
+    letter-spacing: -0.01em;
+    margin: 0 0 2px 0;
+    line-height: 1.3;
 }
 
 .speaker-card-v2-name a {
@@ -395,94 +414,162 @@
 }
 
 .speaker-card-v2-profession {
-    font-size: 0.875rem;
+    font-size: 14px;
     font-weight: 400;
-    color: var(--speakers-text-secondary);
-    margin: 0 0 0.5rem 0;
+    color: #888888;
+    margin: 0 0 8px 0;
     line-height: 1.4;
 }
 
+.speaker-card-v2-desc {
+    font-size: 12px;
+    font-weight: 300;
+    color: #666666;
+    line-height: 1.45;
+    margin: 0 0 8px 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* Lokasi + Rating satu baris */
 .speaker-card-v2-meta {
     display: flex;
     align-items: center;
-    gap: 1rem;
-    font-size: 0.8125rem;
-    color: var(--speakers-muted);
-    margin-bottom: 0.6rem;
+    gap: 16px;
+    margin: 0;
 }
 
-.speaker-card-v2-loc i,
+.speaker-card-v2-loc {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 13px;
+    font-weight: 400;
+    color: #888888;
+}
+
+.speaker-card-v2-loc i {
+    color: #888888;
+    font-size: 14px;
+}
+
+.speaker-card-v2-rating {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: #FFF8E1;
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #F5A623;
+}
+
 .speaker-card-v2-rating i {
-    margin-right: 0.25rem;
-    color: var(--speakers-muted);
+    color: #F5A623;
+    font-size: 13px;
+    margin: 0;
 }
 
+/* Tags / chip topik — tint merah */
 .speaker-card-v2-tags {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.35rem;
-    margin-bottom: 0.75rem;
+    gap: 8px;
+    margin-top: 4px;
+    margin-bottom: 0;
 }
 
 .speaker-card-v2-tag {
-    background: var(--speakers-tag-brown);
-    color: var(--speakers-white);
-    font-size: 0.6875rem;
-    font-weight: 500;
-    padding: 0.25rem 0.55rem;
-    border-radius: 4px;
+    background: #FFF0F1;
+    color: #CC0000;
+    border: 1px solid #FFCDD2;
+    border-radius: 999px;
+    padding: 5px 14px;
+    font-size: 12px;
+    font-weight: 600;
 }
 
+/* Divider */
+.speaker-card-v2-divider {
+    border: none;
+    border-top: 1px solid #F0EFED;
+    margin: 12px 0;
+}
+
+/* Harga + Lihat Detail — space-between, label di atas harga */
 .speaker-card-v2-price-row {
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.35rem 0.75rem;
+    justify-content: space-between;
+    align-items: flex-end;
     margin-top: auto;
-    padding-top: 0.6rem;
-    border-top: 1px solid var(--speakers-border);
+    padding-top: 0;
+    gap: 12px;
+}
+
+.speaker-card-v2-price-col {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
 }
 
 .speaker-card-v2-price-label {
-    font-size: 0.8125rem;
-    color: var(--speakers-muted);
+    display: block;
+    font-size: 12px;
+    font-weight: 400;
+    color: #AAAAAA;
+    margin-bottom: 2px;
 }
 
 .speaker-card-v2-price {
-    font-size: 1.0625rem;
-    font-weight: 700;
-    color: var(--speakers-red);
+    font-size: 22px;
+    font-weight: 800;
+    color: #CC0000;
+    letter-spacing: -0.01em;
 }
 
+/* Tombol Lihat Detail — transparent, hover underline + arrow geser */
 .speaker-card-v2-detail-link {
-    margin-left: auto;
-    font-size: 0.875rem;
-    font-weight: 600;
-    color: var(--speakers-red);
+    background: transparent;
+    color: #CC0000;
+    font-size: 14px;
+    font-weight: 700;
+    border: none;
+    padding: 0;
+    cursor: pointer;
     text-decoration: none;
     display: inline-flex;
     align-items: center;
-    gap: 0.3rem;
+    gap: 4px;
+    flex-shrink: 0;
+    transition: text-decoration 0.2s ease;
 }
 
 .speaker-card-v2-detail-link:hover {
-    color: var(--speakers-red-dark);
     text-decoration: underline;
 }
 
-.speaker-card-v2-detail-link i {
-    color: inherit;
-    font-size: 0.75rem;
+.speaker-card-v2-detail-link:hover .speaker-card-v2-detail-arrow {
+    transform: translateX(3px);
 }
 
+.speaker-card-v2-detail-link i.speaker-card-v2-detail-arrow {
+    color: inherit;
+    font-size: 16px;
+    transition: transform 0.2s ease;
+}
+
+/* Secondary: tombol Reservasi */
 .speaker-card-v2-reservasi {
-    margin-top: 0.6rem;
+    margin-top: 10px;
     width: 100%;
     padding: 0.5rem 0.75rem;
     font-size: 0.875rem;
     font-weight: 500;
-    border: 1px solid var(--speakers-red);
-    color: var(--speakers-red);
+    border: 1px solid #CC0000;
+    color: #CC0000;
     background: transparent;
     border-radius: 8px;
     cursor: pointer;
@@ -490,14 +577,13 @@
 }
 
 .speaker-card-v2-reservasi:hover {
-    background: var(--speakers-red);
-    color: var(--speakers-white);
+    background: #CC0000;
+    color: #FFFFFF;
 }
 
-/* Override global link/button yang mengacaukan warna di dalam card */
 .speaker-card-v2 .speaker-card-v2-name a:hover,
 .speaker-card-v2 .speaker-card-v2-detail-link:hover {
-    color: var(--speakers-red-dark);
+    color: #8B0000;
 }
 
 /* Empty state & Load more */
@@ -622,7 +708,11 @@
     }
 
     .speaker-card-v2-name {
-        font-size: 1.0625rem;
+        font-size: 1.25rem;
+    }
+
+    .speaker-card-v2-price {
+        font-size: 1.125rem;
     }
 
     .speaker-card-v2-price-row {
@@ -633,5 +723,9 @@
 
     .speaker-card-v2-detail-link {
         margin-left: 0;
+    }
+
+    .speaker-card-v2-photo {
+        height: 280px;
     }
 }
