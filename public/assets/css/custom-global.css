@@ -209,8 +209,7 @@ li {
     border-radius:30px;
 }
 
-.options-section {
-    /* padding-top: 8em; */
+.options-section.set-bg {
     background-color: #ffffff;
 }
 
