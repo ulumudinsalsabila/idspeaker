@@ -40,10 +40,12 @@ class EventControllers extends Controller
         if (!in_array($perPage, $allowed, true)) {
             $perPage = 10;
         }
-        $EventControllers = Event::with('eventCategory')
-            ->where('user_reservation_id', Auth::user()->user_id)
-            ->orderByDesc('event_id')
-            ->paginate($perPage)->withQueryString();
+        $query = Event::with('eventCategory')->orderByDesc('event_id');
+        // Admin melihat semua package/event; role lain hanya event milik mereka
+        if (!Auth::user()->hasRole('Admin')) {
+            $query->where('user_reservation_id', Auth::user()->user_id);
+        }
+        $EventControllers = $query->paginate($perPage)->withQueryString();
         $perPageOptions = $allowed;
         return view('Dashboard.EventControllers.index', compact('EventControllers', 'perPageOptions', 'perPage'));
     }
