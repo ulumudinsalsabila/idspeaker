@@ -198,6 +198,7 @@ Route::group(['middleware' => ['auth', 'customRole:Agent,Company,Admin']], funct
 
 // Route untuk Personal, Agent, Company, dan Admin (Package Program, History)
 Route::group(['middleware' => ['auth', 'customRole:Personal,Agent,Company,Admin']], function () {
+    Route::post('Dashboard/EventControllers/{slug}', [EventControllers::class, 'update'])->name('EventControllers.update.post');
     Route::resource('Dashboard/EventControllers','Dashboard\EventControllers');
     Route::resource('Dashboard/HistoryControllers','Dashboard\HistoryControllers');
 });

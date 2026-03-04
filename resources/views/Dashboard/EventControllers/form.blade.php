@@ -40,9 +40,8 @@
     </div>
     @endif
 
-    <form action="{{ $isEdit ? route('EventControllers.update', $event->slug) : route('EventControllers.store') }}" method="POST" enctype="multipart/form-data" id="package-form">
+    <form action="{{ $isEdit ? route('EventControllers.update.post', $event->slug) : route('EventControllers.store') }}" method="POST" enctype="multipart/form-data" id="package-form">
       @csrf
-      @if($isEdit) @method('PATCH') @endif
 
       <div class="card card-transparent">
         <div class="card-header">

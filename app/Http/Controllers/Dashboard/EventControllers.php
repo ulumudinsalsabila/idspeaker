@@ -15,6 +15,7 @@ use Auth;
 use File;
 use Validator;
 use App\Instagram;
+use Illuminate\Support\Facades\Storage;
 
 class EventControllers extends Controller
 {
@@ -96,19 +97,10 @@ class EventControllers extends Controller
             'location_type' => 'nullable|in:online,offline,hybrid',
             'duration_days' => 'nullable|integer|min:0|max:365',
             'duration_sessions' => 'nullable|integer|min:0|max:99',
+            'event_poster' => 'nullable|image|mimes:jpeg,png,jpg|max:5120',
         ]);
 
-        $posterPath = '';
-        if ($request->hasFile('event_poster') && $request->file('event_poster')->isValid()) {
-            $dir = public_path('images/event-posters');
-            if (!File::isDirectory($dir)) {
-                File::makeDirectory($dir, 0755, true);
-            }
-            $file = $request->file('event_poster');
-            $name = uniqid() . '_' . preg_replace('/[^a-zA-Z0-9._-]/', '', $file->getClientOriginalName());
-            $file->move($dir, $name);
-            $posterPath = 'images/event-posters/' . $name;
-        }
+        $posterPath = $this->storeEventPoster($request->file('event_poster'));
 
         $nextEventId = (int) Event::max('event_id') + 1;
         $event = Event::create([
@@ -123,7 +115,7 @@ class EventControllers extends Controller
             'is_package_program' => true,
             'price' => $this->normalizePrice($request->price),
             'user_reservation_id' => Auth::user()->user_id,
-            'event_poster' => $posterPath,
+            'event_poster' => $posterPath ?? '',
         ]);
 
         $this->syncDetailItems($event, $request->input('detail_items', []));
@@ -152,6 +144,7 @@ class EventControllers extends Controller
             'location_type' => 'nullable|in:online,offline,hybrid',
             'duration_days' => 'nullable|integer|min:0|max:365',
             'duration_sessions' => 'nullable|integer|min:0|max:99',
+            'event_poster' => 'nullable|image|mimes:jpeg,png,jpg|max:5120',
         ]);
 
         $Event->event_name = $request->event_name;
@@ -163,15 +156,9 @@ class EventControllers extends Controller
         $Event->duration_sessions = $request->duration_sessions ?: null;
         $Event->price = $this->normalizePrice($request->price);
 
-        if ($request->hasFile('event_poster') && $request->file('event_poster')->isValid()) {
-            $dir = public_path('images/event-posters');
-            if (!File::isDirectory($dir)) {
-                File::makeDirectory($dir, 0755, true);
-            }
-            $file = $request->file('event_poster');
-            $name = uniqid() . '_' . preg_replace('/[^a-zA-Z0-9._-]/', '', $file->getClientOriginalName());
-            $file->move($dir, $name);
-            $Event->event_poster = 'images/event-posters/' . $name;
+        $newPosterPath = $this->storeEventPoster($request->file('event_poster'));
+        if ($newPosterPath !== null) {
+            $Event->event_poster = $newPosterPath;
         }
 
         $Event->save();
@@ -180,6 +167,18 @@ class EventControllers extends Controller
 
         return redirect()->route('EventControllers.index')
             ->with('success', __('Package program updated successfully.'));
+    }
+
+    /**
+     * Simpan file poster event; return path untuk disimpan di DB atau null jika tidak ada file.
+     */
+    private function storeEventPoster($file): ?string
+    {
+        if (!$file || !$file->isValid()) {
+            return null;
+        }
+        $path = $file->store('event-posters', 'public');
+        return $path ? 'storage/' . $path : null;
     }
 
     /**
