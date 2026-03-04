@@ -35,10 +35,10 @@ class Speakers extends Controller
 			$query = $query->where('topic_names', 'like', '%' . $request->topic . '%');
         }
 
-        if (($request->filled('searchby') && $request->filled('keyword')) || !empty($keyword)) {
-			$searchby = $request->searchby;
-			$keyword = $keyword ?? $request->keyword;
-	
+        $keyword = $keyword ?? $request->keyword;
+        if (!empty($keyword)) {
+			$searchby = $request->filled('searchby') ? $request->searchby : 'all';
+
 			// Apply search based on 'searchby' value
 			switch ($searchby) {
 				case 'pembicara':
@@ -53,19 +53,14 @@ class Speakers extends Controller
 						  ->where('role_name', 'Company');
 					break;
 				case 'all':
-					$query->where(function($query) use ($keyword) {
-						$query->where('speaker_name', 'like', '%' . $keyword . '%')
+				default:
+					$query->where(function($q) use ($keyword) {
+						$q->where('speaker_name', 'like', '%' . $keyword . '%')
 							->orWhere('under', 'like', '%' . $keyword . '%')
-							->orWhere('description', 'like', '%' . $keyword . '%');
+							->orWhere('description', 'like', '%' . $keyword . '%')
+							->orWhere('topic_names', 'like', '%' . $keyword . '%');
 					});
 					break;
-				default:
-					$query->where(function($query) use ($keyword) {
-						$query->where('speaker_name', 'like', '%' . $keyword . '%')
-							->orWhere('under', 'like', '%' . $keyword . '%')
-							->orWhere('description', 'like', '%' . $keyword . '%');
-					});
-				break;
 			}
 		}
 
