@@ -146,15 +146,32 @@ li {
     .header-section {
         overflow: visible;
     }
+    .header-section .container {
+        padding-left: 15px;
+        padding-right: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 56px;
+    }
+    .header-section .logo {
+        padding: 0;
+        display: flex;
+        align-items: center;
+        flex-shrink: 0;
+    }
+    .header-section .logo img#logo-header {
+        width: 140px;
+        max-width: 140px;
+        height: auto;
+    }
     #mobile-menu-wrap {
         margin-left: auto;
         flex-shrink: 0;
         order: 2;
         position: relative;
-    }
-    .header-section .container {
-        padding-left: 15px;
-        padding-right: 15px;
+        display: flex;
+        align-items: center;
     }
     .slicknav_menu {
         padding: 0;
@@ -180,6 +197,8 @@ li {
         padding: 10px 12px !important;
         background: rgba(0, 0, 0, 0.15) !important;
         border-radius: 6px;
+        display: flex;
+        align-items: center;
     }
     .header-section.sticky .slicknav_btn,
     .header-section.header-normal .slicknav_btn {
@@ -209,18 +228,14 @@ li {
     }
 }
 
-/* Mobile kecil: logo lebih kecil lagi */
+/* Mobile kecil: logo tetap cukup besar, centering konsisten */
 @media (max-width: 576px) {
     .header-section .logo img#logo-header {
-        width: 100px;
-        max-width: 100px;
+        width: 120px;
+        max-width: 120px;
     }
     .header-section .container {
         min-height: 56px;
-    }
-    .header-section .logo {
-        padding-top: 10px;
-        padding-bottom: 8px;
     }
 }
 
