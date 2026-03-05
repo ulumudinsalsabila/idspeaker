@@ -188,6 +188,20 @@ li {
     .slicknav_btn .slicknav_icon-bar {
         background-color: #fff;
     }
+    /* Tombol Masuk/Login di menu mobile: full width, margin sejajar dengan nama menu */
+    .slicknav_nav a.top-btn-login,
+    .slicknav_nav a.primary-btn.top-btn-login {
+        display: block !important;
+        margin: 10px 20px !important;
+        width: calc(100% - 40px) !important;
+        max-width: none !important;
+        box-sizing: border-box;
+        text-align: center;
+        background: #CC0000 !important;
+        background-image: none !important;
+        color: #fff !important;
+        border: none !important;
+    }
 }
 
 /* Mobile kecil: logo lebih kecil lagi */
