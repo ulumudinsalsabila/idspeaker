@@ -4,22 +4,7 @@
     background-color: #f9f9f9;
 }
 
-/* Sama seperti Speakers: container + padding 1rem agar layout sejajar */
-.page-package-program {
-    overflow-x: hidden;
-}
-
-.page-package-program .speakers-hero-container,
-.page-package-program .speakers-search-container,
-.page-package-program .speakers-list-section .container {
-    box-sizing: border-box;
-    width: 100%;
-    max-width: 1140px;
-    margin-left: auto;
-    margin-right: auto;
-    padding-left: 1rem;
-    padding-right: 1rem;
-}
+/* Layout hero/container/navbar sama dengan speakers & about-us → di speakers-index.css */
 
 /* Package-program page: additional filters inside search card */
 .page-package-program .package-additional-filters-wrap {

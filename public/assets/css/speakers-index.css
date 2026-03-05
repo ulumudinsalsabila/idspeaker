@@ -2,9 +2,10 @@
  * Speakers index - hero merah + search section. Rapi, tidak berantakan.
  */
 
-/* Isolasi halaman: tidak overflow, container konsisten */
+/* Isolasi halaman: tidak overflow, container konsisten (speakers, about-us, package-program sama) */
 .page-speakers,
-.page-about-us {
+.page-about-us,
+.page-package-program {
     overflow-x: hidden;
 }
 
@@ -13,7 +14,10 @@
 .page-speakers .speakers-list-section .container,
 .page-about-us .speakers-hero-container,
 .page-about-us .speakers-list-section .container,
-.page-about-us .about-content-section .container {
+.page-about-us .about-content-section .container,
+.page-package-program .speakers-hero-container,
+.page-package-program .speakers-search-container,
+.page-package-program .speakers-list-section .container {
     box-sizing: border-box;
     width: 100%;
     max-width: 1140px;
@@ -23,9 +27,10 @@
     padding-right: 1rem;
 }
 
-/* ========== Navbar: height 64px, padding 48px, teks putih ========== */
+/* ========== Navbar: height 64px, padding 48px, teks putih (sama untuk speakers, about-us, package-program) ========== */
 .page-speakers .header-section,
-.page-about-us .header-section {
+.page-about-us .header-section,
+.page-package-program .header-section {
     background-color: transparent !important;
     border-bottom: none !important;
     z-index: 100;
@@ -33,13 +38,15 @@
 }
 
 .page-speakers .header-section .container,
-.page-about-us .header-section .container {
+.page-about-us .header-section .container,
+.page-package-program .header-section .container {
     padding-left: 48px;
     padding-right: 48px;
 }
 
 .page-speakers .header-section.sticky,
-.page-about-us .header-section.sticky {
+.page-about-us .header-section.sticky,
+.page-package-program .header-section.sticky {
     background-color: #ffffff !important;
     border-bottom: 1px solid #e5e5e5 !important;
 }
@@ -49,7 +56,10 @@
 .page-speakers .header-section .nav-menu .mainmenu ul li a span,
 .page-about-us .header-section .nav-menu .mainmenu ul li a,
 .page-about-us .header-section .logo a,
-.page-about-us .header-section .nav-menu .mainmenu ul li a span {
+.page-about-us .header-section .nav-menu .mainmenu ul li a span,
+.page-package-program .header-section .nav-menu .mainmenu ul li a,
+.page-package-program .header-section .logo a,
+.page-package-program .header-section .nav-menu .mainmenu ul li a span {
     color: rgba(255, 255, 255, 0.8) !important;
     font-size: 14px;
     font-weight: 500;
@@ -58,13 +68,16 @@
 .page-speakers .header-section .nav-menu .mainmenu ul li.active a,
 .page-speakers .header-section .nav-menu .mainmenu ul li a:hover,
 .page-about-us .header-section .nav-menu .mainmenu ul li.active a,
-.page-about-us .header-section .nav-menu .mainmenu ul li a:hover {
+.page-about-us .header-section .nav-menu .mainmenu ul li a:hover,
+.page-package-program .header-section .nav-menu .mainmenu ul li.active a,
+.page-package-program .header-section .nav-menu .mainmenu ul li a:hover {
     color: #ffffff !important;
     font-weight: 700;
 }
 
 .page-speakers .header-section .nav-menu .mainmenu ul li.language-switcher > a .nav-lang-dot,
-.page-about-us .header-section .nav-menu .mainmenu ul li.language-switcher > a .nav-lang-dot {
+.page-about-us .header-section .nav-menu .mainmenu ul li.language-switcher > a .nav-lang-dot,
+.page-package-program .header-section .nav-menu .mainmenu ul li.language-switcher > a .nav-lang-dot {
     display: inline-block;
     width: 8px;
     height: 8px;
@@ -79,12 +92,16 @@
 .page-speakers .header-section.sticky .nav-menu .mainmenu ul li a span,
 .page-about-us .header-section.sticky .nav-menu .mainmenu ul li a,
 .page-about-us .header-section.sticky .logo a,
-.page-about-us .header-section.sticky .nav-menu .mainmenu ul li a span {
+.page-about-us .header-section.sticky .nav-menu .mainmenu ul li a span,
+.page-package-program .header-section.sticky .nav-menu .mainmenu ul li a,
+.page-package-program .header-section.sticky .logo a,
+.page-package-program .header-section.sticky .nav-menu .mainmenu ul li a span {
     color: #171822 !important;
 }
 
 .page-speakers .header-section.sticky .nav-menu .mainmenu ul li a:hover,
-.page-about-us .header-section.sticky .nav-menu .mainmenu ul li a:hover {
+.page-about-us .header-section.sticky .nav-menu .mainmenu ul li a:hover,
+.page-package-program .header-section.sticky .nav-menu .mainmenu ul li a:hover {
     color: #CC0000 !important;
 }
 
@@ -645,6 +662,19 @@
         padding-right: 1.5rem;
     }
 
+    /* Speakers, About Us, Package Program: hero tetap margin minus, konten dalam hero dapat padding-top */
+    .page-speakers .speakers-hero .speakers-hero-container,
+    .page-about-us .speakers-hero .speakers-hero-container,
+    .page-package-program .speakers-hero .speakers-hero-container {
+        padding-top: 4.5rem;
+    }
+    .page-speakers .header-section .container,
+    .page-about-us .header-section .container,
+    .page-package-program .header-section .container {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
     .speakers-hero-title {
         font-size: 1.9rem;
     }
@@ -653,8 +683,9 @@
         font-size: 1.9rem;
     }
 
+    /* Stats tidak berdempetan di tablet */
     .speakers-hero-stats {
-        gap: 0 2rem;
+        gap: 0.75rem 2rem;
     }
 
     .speakers-list-section .row#speakers-list {
@@ -669,6 +700,78 @@
         min-height: 45vh;
     }
 
+    /* Speakers, About Us, Package Program: hero tetap margin minus, konten dalam hero dapat padding-top, padding-bottom agar tidak mepet section berikutnya */
+    .page-speakers .speakers-hero,
+    .page-about-us .speakers-hero,
+    .page-package-program .speakers-hero {
+        padding-bottom: 4.5rem;
+        min-height: 0;
+    }
+    .page-speakers .speakers-hero .speakers-hero-container,
+    .page-about-us .speakers-hero .speakers-hero-container,
+    .page-package-program .speakers-hero .speakers-hero-container {
+        padding-top: 5rem;
+    }
+    .page-about-us .about-content-section {
+        padding-top: 2rem;
+        padding-bottom: 2rem;
+    }
+    .page-about-us .about-content-section .container {
+        padding-left: 1.25rem;
+        padding-right: 1.25rem;
+    }
+    .page-about-us .about-content-section .section-title {
+        margin-bottom: 1.5rem;
+    }
+    .page-about-us .about-content-section .section-title h2 {
+        margin-bottom: 0.5rem;
+    }
+    .page-about-us .about-story-row {
+        margin-top: 1rem;
+        margin-bottom: 2rem;
+    }
+    .page-about-us .story-item-with-icon {
+        margin-bottom: 1.75rem;
+        padding-left: 2.25rem;
+    }
+    .page-about-us .story-item-with-icon:last-child {
+        margin-bottom: 0;
+    }
+    .page-about-us .about-why-us {
+        margin-top: 2.5rem !important;
+        margin-bottom: 1rem;
+    }
+    .page-about-us .about-why-us-cards {
+        margin-top: 0.5rem;
+        gap: 1rem 0;
+    }
+    .page-about-us .about-why-us-cards .mb-4 {
+        margin-bottom: 1rem !important;
+    }
+    .page-about-us .about-why-card {
+        padding: 1.25rem 1rem;
+    }
+    .page-about-us .about-contact-minimal {
+        margin-top: 2rem !important;
+        padding: 1.5rem 0;
+    }
+    .page-about-us .about-contact-minimal .about-contact-text {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.5rem;
+        font-size: 0.9375rem;
+    }
+    .page-about-us .about-cta-section {
+        padding-top: 2.5rem;
+        padding-bottom: 3rem;
+    }
+    .page-about-us .about-cta-title {
+        font-size: 1.5rem;
+    }
+    .page-about-us .about-cta-sub {
+        font-size: 0.9375rem;
+    }
     .speakers-hero .speakers-hero-container {
         padding-left: 1rem;
         padding-right: 1rem;
@@ -678,8 +781,17 @@
         display: none;
     }
 
+    /* Stats tidak berdempetan: beri jarak horizontal dan vertikal antar item */
     .speakers-hero-stats {
-        gap: 1.5rem 0;
+        gap: 1rem 1.5rem;
+        row-gap: 1rem;
+        column-gap: 1.5rem;
+    }
+    .speakers-hero-stat {
+        min-width: 0;
+    }
+    .speakers-hero-stat-label {
+        white-space: nowrap;
     }
 
     .speakers-search-section {
