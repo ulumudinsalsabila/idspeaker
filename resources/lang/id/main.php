@@ -302,5 +302,13 @@ return [
     'HomeCard3_CTA' => 'Lihat Program',
     'Discover_All' => 'Temukan Speaker',
     'No_Event_Poster' => 'Belum ada poster acara',
+    'Badge_Bestseller' => 'Terpopuler',
+    'View_Detail' => 'Lihat Detail',
+    'Duration' => 'Durasi',
+    'Location' => 'Lokasi',
+    'Session_Count' => 'sesi',
+    'Days_Count' => 'hari',
+    'Mode_Offline' => 'Offline',
+    'Mode_Online' => 'Online',
 
 ];

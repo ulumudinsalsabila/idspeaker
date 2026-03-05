@@ -156,69 +156,72 @@
 		<div class="row">
 			<div class="col-lg-12">
 				<div class="schedule-tab">
-					<ul class="nav nav-tabs" role="tablist">
-						<li class="nav-item">
-							<a class="nav-link active" data-toggle="tab"
-								href="#tabs-terbaru" role="tab">
-								<h5>{{ __('main.Latest')}}</h5>
-							</a>
-						</li>
-						<li class="nav-item">
-							<a class="nav-link" data-toggle="tab"
-								href="#tabs-terpopuler" role="tab">
-								<h5>{{ __('main.Most_Popular')}}</h5>
-							</a>
-						</li>
-					</ul><!-- Tab panes -->
+					<div class="schedule-tab__toggle-wrap">
+						<ul class="nav nav-tabs" role="tablist">
+							<li class="nav-item">
+								<a class="nav-link" data-toggle="tab"
+									href="#tabs-terbaru" role="tab">
+									<h5>{{ __('main.Latest') }}</h5>
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link active" data-toggle="tab"
+									href="#tabs-terpopuler" role="tab">
+									<h5>{{ __('main.Most_Popular') }}</h5>
+								</a>
+							</li>
+						</ul>
+					</div>
 					<div class="tab-content">
 						@foreach ($events as $event)
-						<div class="tab-pane @if($event['category'] == 'terpopuler') active @else @endif"
+						<div class="tab-pane @if($event['category'] == 'terpopuler') active @endif"
 							id="tabs-{{ $event['category'] }}"
 							role="tabpanel">
-							@foreach ($event['data'] as $data)
-							<a href="{{ route('package-program', ['slug' => $data['event_name']]) }}" class="st-content-link">
-								<div class="st-content">
-									<div class="container">
-										<div class="row">
-											<div class="col-lg-3">
-												<div class="sc-pic">
-													<img
-														src="{{ $data['event_poster'] ? asset('assets/images/event-poster/' . $data['event_poster']) : '' }}"
-														alt="Preview Poster">
-													<div class="placeholder-text {{ $data['event_poster'] ? 'has-poster' : '' }}">
-														{{ __('main.No_Event_Poster') }}
-													</div>
-												</div>
-											</div>
-											<div class="col-lg-5">
-												<div class="sc-text">
-													<h4>{{ $data['event_name'] }}</h4>
-													<ul>
-														<li><i class="fa fa-user"></i>
-															{{ $data['speakers'] }}
-														</li>
-													</ul>
-												</div>
-											</div>
-											<div class="col-lg-4">
-												<ul class="sc-widget">
-													<li><i class="fa fa-hourglass"></i>
-														{{ $data['summary_type'] }} <i class="fa fa-circle dot-separator"></i>
-														{{ $data['summary_schedule'] }} sesi <i class="fa fa-circle dot-separator"></i>
-														{{ $data['summary_days'] }} hari
-													</li>
-													@if($data['is_offline'] && !empty($data['address']))
-													<li><i class="fa fa-map-marker"></i>
-														{{ $data['address'] }}
-													</li>
-													@endif
-												</ul>
-											</div>
+							<div class="schedule-program-grid">
+								@foreach ($event['data'] as $data)
+								<a href="{{ route('package-program', ['slug' => $data['event_name']]) }}" class="schedule-program-card schedule-program-card--link">
+									<div class="schedule-program-card__thumb">
+										@if($data['event_poster'])
+										<img src="{{ asset('assets/images/event-poster/' . $data['event_poster']) }}" alt="{{ $data['event_name'] }}" loading="lazy">
+										@else
+										<div class="schedule-program-card__thumb-placeholder">
+											<i class="fa fa-image" aria-hidden="true"></i>
+											<span>{{ __('main.No_Event_Poster') }}</span>
 										</div>
+										@endif
+										<span class="schedule-program-card__badge schedule-program-card__badge--{{ $event['category'] }}">
+											{{ $event['category'] === 'terpopuler' ? __('main.Badge_Bestseller') : __('main.Latest') }}
+										</span>
 									</div>
-								</div>
-							</a>
-							@endforeach
+									<div class="schedule-program-card__body">
+										<h3 class="schedule-program-card__title">{{ $data['event_name'] }}</h3>
+										<p class="schedule-program-card__instructor">
+											<i class="fa fa-user" aria-hidden="true"></i>
+											<span>{{ $data['speakers'] }}</span>
+										</p>
+										<div class="schedule-program-card__meta">
+											<span class="schedule-program-card__meta-item" title="{{ __('main.Duration') }}">
+												<i class="fa fa-clock-o" aria-hidden="true"></i>
+												{{ $data['summary_schedule'] }} {{ __('main.Session_Count') }} · {{ $data['summary_days'] }} {{ __('main.Days_Count') }}
+											</span>
+											@if(!empty($data['address']))
+											<span class="schedule-program-card__meta-item" title="{{ __('main.Location') }}">
+												<i class="fa fa-map-marker" aria-hidden="true"></i>
+												{{ Str::limit($data['address'], 30) }}
+											</span>
+											@endif
+											<span class="schedule-program-card__mode schedule-program-card__mode--{{ $data['is_offline'] ? 'offline' : 'online' }}">
+												{{ $data['is_offline'] ? __('main.Mode_Offline') : __('main.Mode_Online') }}
+											</span>
+										</div>
+										<span class="schedule-program-card__cta btn primary-btn">
+											{{ __('main.View_Detail') }}
+											<i class="fa fa-arrow-right" aria-hidden="true"></i>
+										</span>
+									</div>
+								</a>
+								@endforeach
+							</div>
 						</div>
 						@endforeach
 					</div>

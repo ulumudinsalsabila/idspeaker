@@ -302,5 +302,13 @@ return [
     'HomeCard3_CTA' => 'View Programs',
     'Discover_All' => 'Discover Speakers',
     'No_Event_Poster' => 'No event poster yet',
+    'Badge_Bestseller' => 'Bestseller',
+    'View_Detail' => 'View Detail',
+    'Duration' => 'Duration',
+    'Location' => 'Location',
+    'Session_Count' => 'sessions',
+    'Days_Count' => 'days',
+    'Mode_Offline' => 'Offline',
+    'Mode_Online' => 'Online',
 
 ];
