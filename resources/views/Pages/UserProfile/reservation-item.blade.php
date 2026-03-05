@@ -8,7 +8,7 @@
     <div class="reservation-item">
         <div class="preview-container-poster mr-3" id="previewContainer"> <!-- 120x140 smallest -->
             <img id="previewImagePoster" 
-                src="{{ $myReservation['event_poster'] ? asset('assets/images/event-poster/' . $myReservation['event_poster']) : '' }}" 
+                src="{{ $myReservation['event_poster'] ? (str_starts_with($myReservation['event_poster'], 'storage/') ? asset($myReservation['event_poster']) : asset('assets/images/event-poster/' . $myReservation['event_poster'])) : '' }}" 
                 alt="Preview Poster" 
                 class="preview-image-poster" 
                 style="display: {{ isset($myReservation['event_poster']) ? 'block' : 'none' }};">

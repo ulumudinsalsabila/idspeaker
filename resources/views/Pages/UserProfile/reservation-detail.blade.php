@@ -35,7 +35,7 @@
                     <div class="header-info mb-3">
                         <div class="preview-container-poster mb-3" id="previewContainer">
                             <img id="previewImagePoster" 
-                                src="{{ $event->event_poster ? asset('assets/images/event-poster/' . $event->event_poster) : '' }}" 
+                                src="{{ $event->event_poster ? (str_starts_with($event->event_poster, 'storage/') ? asset($event->event_poster) : asset('assets/images/event-poster/' . $event->event_poster)) : '' }}" 
                                 alt="Preview Poster" 
                                 class="preview-image-poster" 
                                 style="display: {{ isset($event->event_poster) ? 'block' : 'none' }};">

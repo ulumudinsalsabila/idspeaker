@@ -43,7 +43,7 @@
                 <div class="offset-sm-2 col-sm-10">
                     <div class="preview-container-poster mb-3" id="previewContainer" style="position: relative; width: 300px; height: 400px;">
                         <img id="previewImagePoster" 
-                            src="{{ $uploadedFileUrl ? asset('assets/images/event-poster/' . $uploadedFileUrl) : '' }}" 
+                            src="{{ $uploadedFileUrl ? (str_starts_with($uploadedFileUrl, 'storage/') ? asset($uploadedFileUrl) : asset('assets/images/event-poster/' . $uploadedFileUrl)) : '' }}" 
                             alt="Preview Poster" 
                             class="preview-image-poster" 
                             style="display: {{ isset($uploadedFileUrl) ? 'block' : 'none' }};">

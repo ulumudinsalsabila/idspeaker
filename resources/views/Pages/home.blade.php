@@ -182,7 +182,7 @@
 								<a href="{{ route('package-program', ['slug' => $data['event_name']]) }}" class="schedule-program-card schedule-program-card--link">
 									<div class="schedule-program-card__thumb">
 										@if($data['event_poster'])
-										<img src="{{ asset('assets/images/event-poster/' . $data['event_poster']) }}" alt="{{ $data['event_name'] }}" loading="lazy">
+										<img src="{{ str_starts_with($data['event_poster'], 'storage/') ? asset($data['event_poster']) : asset('assets/images/event-poster/' . $data['event_poster']) }}" alt="{{ $data['event_name'] }}" loading="lazy">
 										@else
 										<div class="schedule-program-card__thumb-placeholder">
 											<i class="fa fa-image" aria-hidden="true"></i>

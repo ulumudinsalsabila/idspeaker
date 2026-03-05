@@ -130,7 +130,7 @@
                                 <a href="{{ route('package-program', ['slug' => $packageProgram->event_name], false) }}" class="package-link">
                                     <div class="package-poster {{ $packageProgram->event_poster ? 'has-poster' : 'no-poster' }}">
                                         <img
-                                            src="{{ $packageProgram->event_poster ? asset('assets/images/event-poster/' . $packageProgram->event_poster) : '' }}"
+                                            src="{{ $packageProgram->event_poster ? (str_starts_with($packageProgram->event_poster, 'storage/') ? asset($packageProgram->event_poster) : asset('assets/images/event-poster/' . $packageProgram->event_poster)) : '' }}"
                                             alt="Poster {{ $packageProgram->event_name }}"
                                             class="package-poster-img"
                                         >
