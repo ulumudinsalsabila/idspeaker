@@ -145,8 +145,8 @@
 	<div class="container">
 		<div class="row">
 			<div class="col-lg-12">
-				<div class="section-title">
-					<h2>{{ __('main.Popular_Program')}}</h2>
+				<div class="section-title schedule-section-title">
+					<h2>{{ __('main.Popular_Program_Before') }}<span class="schedule-section-title-accent">{{ __('main.Popular_Program_Accent') }}</span>{{ __('main.Popular_Program_After') }}</h2>
 					<p>{{ __('main.Popular_Program_Description')}}</p>
 				</div>
 			</div>
@@ -234,7 +234,7 @@
 		<div class="row">
 			<div class="col-lg-12">
 				<div class="section-title">
-					<h2>{{ __('main.Trending_Topics') }}</h2>
+					<h2>{{ __('main.Trending_Title_Before') }}<span class="section-title-accent">{{ __('main.Trending_Title_Accent') }}</span>{{ __('main.Trending_Title_After') }}</h2>
 					<p>{{ __('main.Follow_Trending_Topics') }}</p>
 				</div>
 			</div>

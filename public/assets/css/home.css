@@ -43,6 +43,195 @@
   background: #f9fafb;
 }
 
+/* ========== Section title & subtitle seragam di semua section home ========== */
+.page-home .section-title,
+.page-home .options-section-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+/* Ukuran & style sama dengan .home-hero-headline / .home-hero-subheadline */
+.page-home .section-title h2,
+.page-home .options-section-headline,
+.page-home .home-about-section .ha-text h2 {
+  font-family: "Plus Jakarta Sans", "Work Sans", sans-serif;
+  font-size: 2.35rem;
+  font-weight: 900;
+  color: #171822;
+  margin-bottom: 0.6rem;
+  line-height: 1.3;
+  letter-spacing: 0;
+}
+.page-home .section-title p,
+.page-home .options-section-subheadline {
+  font-size: 0.9375rem;
+  font-weight: 400;
+  color: #545454;
+  margin-bottom: 0;
+  line-height: 1.55;
+  max-width: 560px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.page-home .home-about-section .ha-text h2 {
+  margin-bottom: 0.75rem;
+}
+.page-home .contact-section .section-title {
+  text-align: left;
+}
+.page-home .contact-section .section-title p {
+  margin-left: 0;
+  margin-right: 0;
+  max-width: none;
+}
+/* Satu style aksen merah untuk semua title (3 warna: hitam–merah–hitam) */
+.page-home .section-title-accent,
+.page-home .options-section-headline-accent,
+.page-home .schedule-section-title-accent {
+  color: #CC0000 !important;
+  font-weight: 900;
+}
+
+/* ---- Satu style untuk semua button di home ---- */
+.page-home .primary-btn,
+.page-home .btn.primary-btn,
+.page-home .home-search-btn,
+.page-home a.primary-btn {
+  display: inline-block;
+  background: #CC0000 !important;
+  background-image: none !important;
+  color: #fff !important;
+  border: none !important;
+  border-radius: 50px;
+  padding: 14px 28px;
+  font-size: 1rem;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.25s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 4px 14px rgba(204, 0, 0, 0.35);
+}
+.page-home .primary-btn:hover,
+.page-home .btn.primary-btn:hover,
+.page-home .home-search-btn:hover,
+.page-home a.primary-btn:hover {
+  background: #a30000 !important;
+  background-image: none !important;
+  color: #fff !important;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(204, 0, 0, 0.4);
+}
+.page-home .primary-btn:active,
+.page-home .home-search-btn:active {
+  transform: translateY(0);
+}
+
+@media (max-width: 767px) {
+  .page-home .section-title h2,
+  .page-home .options-section-headline,
+  .page-home .home-about-section .ha-text h2 {
+    font-size: 1.65rem;
+  }
+  .page-home .section-title p,
+  .page-home .options-section-subheadline {
+    font-size: 0.9375rem;
+  }
+}
+
+/* ========== Redesign: Paket Program Terbaru & Terpopuler (kontras + tab jelas) ========== */
+.page-home .schedule-section {
+  background: #ffffff;
+  padding-top: 3rem;
+  padding-bottom: 3rem;
+}
+/* Permainan warna: kata aksen — solid red default, gradient di browser modern */
+/* Tab: container pill, teks jelas */
+.page-home .schedule-tab .nav-tabs {
+  display: inline-flex;
+  justify-content: center;
+  width: auto;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 6px;
+  background: #f1f5f9;
+  border-radius: 999px;
+  border: none;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  margin-bottom: 2rem;
+}
+.page-home .schedule-tab .nav-tabs .nav-item {
+  width: auto;
+  padding: 0;
+  margin: 0;
+}
+.page-home .schedule-tab .nav-tabs .nav-item .nav-link {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: #475569 !important;
+  font-weight: 600;
+  transition: background 0.2s, color 0.2s;
+}
+.page-home .schedule-tab .nav-tabs .nav-item .nav-link h5 {
+  color: inherit !important;
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+.page-home .schedule-tab .nav-tabs .nav-item .nav-link:hover {
+  background: rgba(0, 0, 0, 0.05);
+  color: #171822 !important;
+}
+.page-home .schedule-tab .nav-tabs .nav-item .nav-link.active {
+  background: #CC0000 !important;
+  color: #ffffff !important;
+  box-shadow: 0 2px 8px rgba(204, 0, 0, 0.35);
+}
+.page-home .schedule-tab .nav-tabs .nav-item .nav-link.active h5 {
+  color: #ffffff !important;
+}
+/* Card list: rapi dan konsisten */
+.page-home .schedule-tab .st-content {
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  margin-bottom: 1rem;
+  transition: box-shadow 0.2s, border-color 0.2s;
+}
+.page-home .schedule-tab .st-content:hover {
+  border-color: #d1d5db;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+.page-home .schedule-tab .st-content-link {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+.page-home .schedule-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.page-home .schedule-tab .tab-content {
+  width: 100%;
+}
+@media (max-width: 767px) {
+  .page-home .schedule-tab .nav-tabs {
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 6px;
+    width: 100%;
+    max-width: 280px;
+  }
+  .page-home .schedule-tab .nav-tabs .nav-item .nav-link {
+    padding: 10px 18px;
+  }
+  .page-home .schedule-tab .nav-tabs .nav-item .nav-link h5 {
+    font-size: 0.875rem;
+  }
+}
+
 .team-member-section {
   background: #ffffff;
 }
@@ -608,7 +797,7 @@
   letter-spacing: 0;
 }
 .options-section-headline-accent {
-  color: #c62828;
+  color: #CC0000;
 }
 .options-section-subheadline {
   font-family: "Plus Jakarta Sans", "Work Sans", sans-serif;
@@ -706,13 +895,160 @@
   }
 }
 
-/* Team section */
-.team-member-section .section-title-row {
-  margin-left: 5px;
-  margin-right: 2%;
+/* ========== Home: Jelajahi Inspirasi (card sama seperti Speakers) ========== */
+.home-experts-section .section-title {
+  margin-bottom: 2rem;
+}
+.home-experts-section .section-title h2 {
+  margin-bottom: 0.5rem;
+}
+.home-speakers-grid {
+  margin-left: -0.5rem;
+  margin-right: -0.5rem;
+}
+.home-speaker-card {
+  background: #fff;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+  border: 1px solid #f0efed;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  transition: box-shadow 0.2s;
+}
+.home-speaker-card:hover {
+  box-shadow: 0 6px 28px rgba(0, 0, 0, 0.1);
+}
+.home-speaker-card__photo {
+  position: relative;
+  display: block;
+  height: 280px;
+  width: 100%;
+  overflow: hidden;
+  background: #0a0a0a;
+}
+.home-speaker-card__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+.home-speaker-card__badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: #cc0000;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 2px 12px rgba(204, 0, 0, 0.35);
+}
+.home-speaker-card__badge i {
+  font-size: 14px;
+}
+.home-speaker-card__body {
+  padding: 1.25rem 1.25rem 1.5rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+.home-speaker-card__name {
+  font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: #111;
+  margin: 0 0 2px 0;
+  line-height: 1.3;
+}
+.home-speaker-card__name a {
+  color: inherit;
+  text-decoration: none;
+}
+.home-speaker-card__name a:hover {
+  color: #8b0000;
+}
+.home-speaker-card__role {
+  font-size: 0.875rem;
+  color: #888;
+  margin: 0 0 0.5rem 0;
+  line-height: 1.4;
+}
+.home-speaker-card__link {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: #cc0000;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: auto;
+  transition: color 0.2s;
+}
+.home-speaker-card__link:hover {
+  color: #8b0000;
+  text-decoration: underline;
+}
+.home-speaker-card__link i {
+  font-size: 0.75rem;
+  transition: transform 0.2s;
+}
+.home-speaker-card__link:hover i {
+  transform: translateX(3px);
 }
 
-.team-member-section .member-row {
-  margin-left: 5px;
-  margin-right: 2%;
+/* ========== Home mobile responsive ========== */
+@media (max-width: 991px) {
+  .page-home .team-member-section .container,
+  .page-home .home-about-section .container,
+  .page-home .schedule-section .container,
+  .page-home .latest-blog .container {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  .home-speakers-grid {
+    margin-left: 0;
+    margin-right: 0;
+  }
+  .home-speaker-card__photo {
+    height: 260px;
+  }
+}
+@media (max-width: 767px) {
+  .page-home .hero-section.hero-home .container {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  .page-home .home-hero-search-container {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  .page-home .options-section .container,
+  .page-home .team-member-section .container,
+  .page-home .latest-blog .container,
+  .page-home .contact-section .container {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+  .home-speaker-card__photo {
+    height: 240px;
+  }
+  .home-speaker-card__body {
+    padding: 1rem 1rem 1.25rem;
+  }
+  .home-speaker-card__name {
+    font-size: 1.1rem;
+  }
+  .page-home .spad,
+  .page-home .schedule-section.spad,
+  .page-home .latest-blog.spad {
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+  }
 }

@@ -1,49 +1,43 @@
-<!-- Team Member Section Begin -->
-<section class="team-member-section spad" data-aos="fade-up" data-aos-delay="200" data-aos-duration="2000">
+<!-- Team Member Section: card style sama seperti halaman Speakers -->
+<section class="team-member-section spad home-experts-section" data-aos="fade-up" data-aos-delay="200" data-aos-duration="2000">
 	<div class="container">
 		<div class="row section-title-row">
-			<div class="col-lg-12">
-				<div class="section-title">
-					<h2>{{ __('main.Explore_Inspiration_Expert') }}</h2>
+			<div class="col-12">
+				<div class="section-title text-center">
+					<h2>{{ __('main.Explore_Title_Before') }}<span class="section-title-accent">{{ __('main.Explore_Title_Accent') }}</span>{{ __('main.Explore_Title_After') }}</h2>
 					<p>{{ __('main.Explore_Inspiration_Desc') }}</p>
 				</div>
 			</div>
 		</div>
-	</div>
-	<div class="container">
-		<div class="row member-row">
+		<div class="row home-speakers-grid">
 			@forelse($speakers as $speaker)
-			<div class="member-item set-bg"
-				data-setbg="{{ asset($speaker['image']) }}">
-				<div class="mi-social">
-					<div class="mi-social-inner bg-gradient">
-						<a href="{{ $speaker['facebook'] ?? '#' }}" target="_blank" rel="noopener"><i class="fa fa-facebook"></i></a>
-						<a href="{{ $speaker['instagram'] ?? '#' }}" target="_blank" rel="noopener"><i class="fa fa-instagram"></i></a>
-						<a href="{{ $speaker['twitter'] ?? '#' }}" target="_blank" rel="noopener"><i class="fa fa-twitter"></i></a>
-						<a href="{{ $speaker['linkedin'] ?? '#' }}" target="_blank" rel="noopener"><i class="fa fa-linkedin"></i></a>
+			<div class="col-12 col-sm-6 col-lg-4 col-xl-3 mb-4">
+				<article class="home-speaker-card">
+					<a href="{{ !empty($speaker['slug']) ? route('speakers.show', $speaker['slug']) : url('/speakers') }}" class="home-speaker-card__photo">
+						<img src="{{ asset($speaker['image'] ?? 'assets/images/placeholder-speaker.jpg') }}" alt="{{ $speaker['name'] ?? 'Speaker' }}" loading="lazy">
+						<span class="home-speaker-card__badge"><i class="fa fa-certificate" aria-hidden="true"></i> Expert</span>
+					</a>
+					<div class="home-speaker-card__body">
+						<h3 class="home-speaker-card__name">
+							@if(!empty($speaker['slug']))
+								<a href="{{ route('speakers.show', $speaker['slug']) }}">{{ $speaker['name'] ?? 'Speaker' }}</a>
+							@else
+								{{ $speaker['name'] ?? 'Speaker' }}
+							@endif
+						</h3>
+						<p class="home-speaker-card__role">{{ $speaker['role'] ?? 'Speaker' }}</p>
+						<a href="{{ !empty($speaker['slug']) ? route('speakers.show', $speaker['slug']) : url('/speakers') }}" class="home-speaker-card__link">Lihat Detail <i class="fa fa-arrow-right" aria-hidden="true"></i></a>
 					</div>
-				</div>
-				<div class="mi-text">
-					@if(!empty($speaker['slug']))
-						<h5><a href="{{ route('speakers.show', $speaker['slug']) }}" class="text-white">{{ $speaker['name'] }}</a></h5>
-					@else
-						<h5>{{ $speaker['name'] }}</h5>
-					@endif
-					<span>{{ $speaker['role'] ?? 'Speaker' }}</span>
-				</div>
+				</article>
 			</div>
 			@empty
-			<div class="col-12 text-center py-4 text-muted">{{ __('main.No_Speakers_Yet') ?? 'No speakers yet. Add speakers in Dashboard.' }}</div>
+			<div class="col-12 text-center py-5 text-muted">{{ __('main.No_Speakers_Yet') ?? 'No speakers yet. Add speakers in Dashboard.' }}</div>
 			@endforelse
 		</div>
-	</div>
-	<div class="row mt-4">
-		<div class="col text-center">
-			<a href="/speakers" class="btn primary-btn">
-				{{ __('main.Discover_All') }}
-			</a>
+		<div class="row mt-4">
+			<div class="col-12 text-center">
+				<a href="{{ url('/speakers') }}" class="btn primary-btn">{{ __('main.Discover_All') }}</a>
+			</div>
 		</div>
 	</div>
-
 </section>
-<!-- Team Member Section End -->
