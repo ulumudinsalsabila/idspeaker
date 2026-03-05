@@ -4,6 +4,7 @@
 		<div class="row section-title-row">
 			<div class="col-12">
 				<div class="section-title text-center">
+					<span class="section-eyebrow section-eyebrow--experts">{{ __('main.Section_Label_Experts') }}</span>
 					<h2>{{ __('main.Explore_Title_Before') }}<span class="section-title-accent">{{ __('main.Explore_Title_Accent') }}</span>{{ __('main.Explore_Title_After') }}</h2>
 					<p>{{ __('main.Explore_Inspiration_Desc') }}</p>
 				</div>

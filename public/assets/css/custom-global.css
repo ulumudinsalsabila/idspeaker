@@ -211,9 +211,45 @@ li {
 
 .nav-menu .primary-btn.top-btn.top-btn-login {
     margin-right: 25px;
-    background: white;
-    color: #000;
-    border: 1px solid #bfbfbf;
+    background: white !important;
+    background-image: none !important;
+    color: #000 !important;
+    border: 1px solid #bfbfbf !important;
+}
+
+/* Satu style button untuk semua screen: primary-btn & site-btn */
+.primary-btn:not(.top-btn-login),
+.site-btn,
+a.primary-btn:not(.top-btn-login),
+.btn.primary-btn {
+    display: inline-block;
+    background: #CC0000 !important;
+    background-image: none !important;
+    color: #fff !important;
+    border: none !important;
+    border-radius: 50px;
+    padding: 14px 28px;
+    font-size: 1rem;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.25s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 4px 14px rgba(204, 0, 0, 0.35);
+}
+.primary-btn:not(.top-btn-login):hover,
+.site-btn:hover,
+a.primary-btn:not(.top-btn-login):hover,
+.btn.primary-btn:hover {
+    background: #a30000 !important;
+    background-image: none !important;
+    color: #fff !important;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(204, 0, 0, 0.4);
+}
+.primary-btn:active,
+.site-btn:active {
+    transform: translateY(0);
 }
 
 .contact-section .cs-map iframe {

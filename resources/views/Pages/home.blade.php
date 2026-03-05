@@ -122,6 +122,7 @@
 			</div>
 			<div class="col-lg-6">
 				<div class="ha-text">
+					<span class="section-eyebrow section-eyebrow--about">{{ __('main.Section_Label_About') }}</span>
 					<h2>{{ $aboutTitle }}</h2>
 					<p class="about-desc">{{ $aboutDesc }}</p>					
 					<!--<ul>-->
@@ -146,6 +147,7 @@
 		<div class="row">
 			<div class="col-lg-12">
 				<div class="section-title schedule-section-title">
+					<span class="section-eyebrow section-eyebrow--schedule">{{ __('main.Section_Label_Schedule') }}</span>
 					<h2>{{ __('main.Popular_Program_Before') }}<span class="schedule-section-title-accent">{{ __('main.Popular_Program_Accent') }}</span>{{ __('main.Popular_Program_After') }}</h2>
 					<p>{{ __('main.Popular_Program_Description')}}</p>
 				</div>

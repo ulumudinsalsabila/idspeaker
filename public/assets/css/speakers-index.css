@@ -640,20 +640,7 @@
     margin-top: 2rem;
 }
 
-.speakers-list-section .load-more .primary-btn {
-    background: var(--speakers-red);
-    color: var(--speakers-white);
-    border: none;
-    padding: 0.65rem 1.75rem;
-    border-radius: 8px;
-    font-weight: 600;
-    font-size: 0.9375rem;
-}
-
-.speakers-list-section .load-more .primary-btn:hover {
-    background: var(--speakers-red-dark);
-    color: var(--speakers-white);
-}
+/* Button style mengikuti global (custom-global.css) */
 
 /* ========== RESPONSIVE ========== */
 @media (max-width: 991px) {

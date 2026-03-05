@@ -35,12 +35,17 @@
   background-image: none;
 }
 
+/* Section pembeda: About / Schedule / Experts beda jelas (background + label) */
 .home-about-section {
   background: #ffffff;
+  border-top: 1px solid #e5e7eb;
 }
-
 .schedule-section {
-  background: #f9fafb;
+  background: #eef2f6;
+}
+.team-member-section.home-experts-section {
+  background: #f8fafc;
+  border-top: 1px solid #e2e8f0;
 }
 
 /* ========== Section title & subtitle seragam di semua section home ========== */
@@ -89,6 +94,63 @@
 .page-home .schedule-section-title-accent {
   color: #CC0000 !important;
   font-weight: 900;
+}
+
+/* Label section (eyebrow) supaya beda jelas: About vs Paket Program vs Para Ahli */
+.page-home .section-eyebrow {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #CC0000;
+  margin-bottom: 0.5rem;
+  position: relative;
+}
+/* Strip kiri untuk About (teks kiri) */
+.page-home .section-eyebrow::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 4px;
+  height: 0.875rem;
+  background: #CC0000;
+  border-radius: 2px;
+}
+.page-home .section-eyebrow--about { padding-left: 1rem; color: #CC0000; }
+.page-home .section-eyebrow--about::before { background: #CC0000; }
+.page-home .section-eyebrow--schedule { color: #b91c1c; }
+.page-home .section-eyebrow--schedule::before { background: #b91c1c; }
+.page-home .section-eyebrow--experts { color: #991b1b; }
+.page-home .section-eyebrow--experts::before { background: #991b1b; }
+/* Schedule & Experts (judul center): garis horizontal di atas teks, tidak menimpa */
+.page-home .section-title .section-eyebrow,
+.page-home .schedule-section-title .section-eyebrow {
+  text-align: center;
+  padding-left: 0;
+  padding-top: 0.25rem;
+}
+.page-home .section-title .section-eyebrow::before,
+.page-home .schedule-section-title .section-eyebrow::before {
+  left: 50%;
+  top: 0;
+  transform: translateX(-50%);
+  width: 32px;
+  height: 3px;
+  border-radius: 2px;
+}
+.page-home .home-about-section .ha-text .section-eyebrow {
+  text-align: left;
+  padding-left: 1rem;
+}
+.page-home .home-about-section .ha-text .section-eyebrow::before {
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 4px;
+  height: 0.875rem;
 }
 
 /* ---- Satu style untuk semua button di home ---- */
@@ -140,7 +202,7 @@
 
 /* ========== Redesign: Paket Program Terbaru & Terpopuler (kontras + tab jelas) ========== */
 .page-home .schedule-section {
-  background: #ffffff;
+  background: #eef2f6;
   padding-top: 3rem;
   padding-bottom: 3rem;
 }
