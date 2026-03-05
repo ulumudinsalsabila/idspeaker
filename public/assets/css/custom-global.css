@@ -187,6 +187,11 @@ li {
     }
     .slicknav_btn .slicknav_icon-bar {
         background-color: #fff;
+        box-shadow: none !important;
+    }
+    /* Hilangkan border/shadow hitam pada teks MENU dan ikon hamburger */
+    .slicknav_menu .slicknav_menutxt {
+        text-shadow: none !important;
     }
     /* Tombol Masuk/Login di menu mobile: full width, margin sejajar dengan nama menu */
     .slicknav_nav a.top-btn-login,
