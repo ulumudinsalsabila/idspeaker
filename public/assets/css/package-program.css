@@ -244,6 +244,14 @@
     display: block;
 }
 
+/* Mobile: margin kiri-kanan pada card paket */
+@media (max-width: 767px) {
+    .page-package-program .paket-box {
+        margin-left: 0.75rem;
+        margin-right: 0.75rem;
+    }
+}
+
 .paket-content {
     width: 100%;
     display: flex;
