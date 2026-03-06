@@ -333,9 +333,101 @@ class Reservations extends Controller
             $statusId = $status ? (int) $status->status_id : 0;
         }
         if ($statusId) {
+            $previousStatusId = (int) ($event->status_id ?? 0);
             $event->status_id = $statusId;
             $event->save();
             ActivityLog::log('updated', 'reservation', $event->event_id, $event->event_name . ' (completed)');
+
+            // Only send when status actually transitions to completed.
+            if ($previousStatusId !== $statusId) {
+                $data = $this->getReservationAndUserData($event);
+                $siteTitle = option('SiteTitle', 'IDSpeaker') ?: 'IDSpeaker';
+                $payload = array_merge($data, [
+                    'site_title' => $siteTitle,
+                    'user_name' => $data['user']['name'] ?? null,
+                    'event_name' => $data['reservation']['event_name'] ?? null,
+                    'event_category_name' => $data['reservation']['event_category_name'] ?? null,
+                ]);
+
+                $toEmail = (string) ($data['user']['email'] ?? '');
+                if ($toEmail !== '') {
+                    try {
+                        Mail::send('emails.reservation-completed', $payload, function ($message) use ($toEmail, $siteTitle, $event) {
+                            $message->to($toEmail);
+                            $message->subject(__('Reservasi Selesai') . ' — ' . ($event->event_name ?? $siteTitle));
+                        });
+                    } catch (\Throwable $e) {
+                        Log::warning('Failed sending reservation completed email', [
+                            'event_id' => $event->event_id ?? null,
+                            'email' => $toEmail,
+                            'exception' => get_class($e),
+                            'error' => $e->getMessage(),
+                        ]);
+                    }
+                }
+
+                // Also notify all speakers assigned to this reservation.
+                // Collect unique speaker emails across all schedules.
+                try {
+                    $event->load([
+                        'eventCategory',
+                        'schedules',
+                        'schedules.speakers',
+                        'schedules.speakers.speaker',
+                        'schedules.speakers.speaker.user',
+                    ]);
+                } catch (\Throwable $e) {
+                    // If eager loading fails, skip speaker email but keep reservation completion successful.
+                    Log::warning('Failed loading speaker relations for completed email', [
+                        'event_id' => $event->event_id ?? null,
+                        'exception' => get_class($e),
+                        'error' => $e->getMessage(),
+                    ]);
+                }
+
+                $speakerRecipients = [];
+                if ($event->relationLoaded('schedules')) {
+                    foreach ($event->schedules as $schedule) {
+                        if (!$schedule || !$schedule->relationLoaded('speakers')) {
+                            continue;
+                        }
+                        foreach ($schedule->speakers as $scheduleSpeaker) {
+                            $speaker = $scheduleSpeaker ? $scheduleSpeaker->speaker : null;
+                            if (!$speaker) {
+                                continue;
+                            }
+                            $speakerEmail = trim((string) (($speaker->user->email ?? '') ?: ($speaker->email ?? '')));
+                            if ($speakerEmail === '') {
+                                continue;
+                            }
+                            $speakerName = (string) ($speaker->speaker_name ?? ($speaker->user->fullname ?? 'Pembicara'));
+                            $speakerRecipients[$speakerEmail] = [
+                                'email' => $speakerEmail,
+                                'name' => $speakerName,
+                            ];
+                        }
+                    }
+                }
+
+                foreach ($speakerRecipients as $recipient) {
+                    try {
+                        Mail::send('emails.reservation-completed-speaker', array_merge($payload, [
+                            'speaker_name' => $recipient['name'] ?? 'Pembicara',
+                            'speaker_email' => $recipient['email'] ?? null,
+                        ]), function ($message) use ($recipient, $siteTitle, $event) {
+                            $message->to($recipient['email']);
+                            $message->subject(__('Acara Selesai') . ' — ' . ($event->event_name ?? $siteTitle));
+                        });
+                    } catch (\Throwable $e) {
+                        Log::warning('Failed sending reservation completed email to speaker', [
+                            'event_id' => $event->event_id ?? null,
+                            'email' => $recipient['email'] ?? null,
+                            'exception' => get_class($e),
+                            'error' => $e->getMessage(),
+                        ]);
+                    }
+                }
+            }
         }
         return response()->json(['success' => true, 'message' => __('Reservation completed.')]);
     }

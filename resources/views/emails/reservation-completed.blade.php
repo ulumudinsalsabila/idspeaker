@@ -19,7 +19,12 @@
                     <tr>
                         <td style="padding:28px;">
                             <p style="margin:0 0 16px; color:#333; font-size:15px; line-height:1.6;">
-                                Halo {{ $user_name ?? 'Bapak/Ibu' }},
+                                @php
+                                    $resolvedUserName = $user_name ?? ($user['name'] ?? 'Bapak/Ibu');
+                                    $resolvedEventName = $event_name ?? ($reservation['event_name'] ?? '-');
+                                    $resolvedEventCategoryName = $event_category_name ?? ($reservation['event_category_name'] ?? '');
+                                @endphp
+                                Halo {{ $resolvedUserName }},
                             </p>
                             <p style="margin:0 0 16px; color:#333; font-size:15px; line-height:1.6;">
                                 Kami ingin menginformasikan bahwa <strong>pembayaran Anda telah kami terima dan reservasi telah diselesaikan</strong>.
@@ -28,9 +33,9 @@
                                 <tr>
                                     <td style="padding:16px;">
                                         <p style="margin:0 0 8px; color:#555; font-size:13px;"><strong>Acara</strong></p>
-                                        <p style="margin:0; color:#333; font-size:15px; font-weight:600;">{{ $event_name ?? '-' }}</p>
-                                        @if(!empty($event_category_name))
-                                        <p style="margin:8px 0 0; color:#666; font-size:13px;">{{ $event_category_name }}</p>
+                                        <p style="margin:0; color:#333; font-size:15px; font-weight:600;">{{ $resolvedEventName }}</p>
+                                        @if(!empty($resolvedEventCategoryName))
+                                        <p style="margin:8px 0 0; color:#666; font-size:13px;">{{ $resolvedEventCategoryName }}</p>
                                         @endif
                                     </td>
                                 </tr>
