@@ -228,11 +228,14 @@ class Reservations extends Controller
                 $pdfFilename = null;
                 try {
                     $pdfFilename = 'Quotation-' . ($event->event_id ?? 'reservation') . '.pdf';
+                    $quotationNumber = 'QT-' . now()->format('Y') . '-' . str_pad((string) ($event->event_id ?? 0), 4, '0', STR_PAD_LEFT);
                     $pdfBytes = PDF::loadView('pdf.reservation-quotation', [
                         'reservation' => $data['reservation'],
                         'user' => $data['user'],
                         'quotation' => $data['quotation'],
                         'issued_at' => now(),
+                        'valid_until' => now()->addDays(30),
+                        'quotation_number' => $quotationNumber,
                         'site_title' => option('SiteTitle', 'IDSpeaker') ?: 'IDSpeaker',
                         'company_address' => option('Address', ''),
                         'company_phone' => option('PhoneNumber', ''),

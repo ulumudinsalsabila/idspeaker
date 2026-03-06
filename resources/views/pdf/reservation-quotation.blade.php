@@ -1,138 +1,433 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Quotation</title>
     <style>
-        body { font-family: Arial, sans-serif; font-size: 12px; color: #111827; }
-        .container { width: 100%; }
-        .header { border-bottom: 2px solid #111827; padding-bottom: 10px; margin-bottom: 14px; }
-        .header h1 { margin: 0; font-size: 18px; }
-        .header .meta { margin-top: 6px; color: #374151; }
-        .row { width: 100%; }
-        .muted { color: #6b7280; }
-        .block { margin-bottom: 14px; }
-        .kv { width: 100%; border-collapse: collapse; }
-        .kv td { padding: 3px 0; vertical-align: top; }
-        .kv td:first-child { width: 140px; color: #374151; }
-        .table { width: 100%; border-collapse: collapse; margin-top: 8px; }
-        .table th, .table td { border: 1px solid #111827; padding: 6px; }
-        .table th { background: #f3f4f6; text-align: left; }
+        /* DomPDF-friendly (no flex/grid). Inspired by provided template. */
+        * { box-sizing: border-box; }
+        :root {
+            --ink: #0d0d0d;
+            --ink-light: #4a4a4a;
+            --rule: #c8b98a;
+            --accent: #1a3a4a;
+            --paper: #ffffff;
+            --serif: "Times-Roman", "Times New Roman", Times, serif;
+            --sans: "Helvetica", Arial, sans-serif;
+        }
+        body {
+            margin: 0;
+            padding: 0;
+            background: var(--paper);
+            color: var(--ink);
+            font-family: var(--sans);
+            font-size: 12px;
+        }
+        .page {
+            width: 100%;
+            padding: 26px 28px;
+            border: 1px solid #e5e7eb;
+        }
+        .layout {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .accent {
+            width: 6px;
+            background: var(--accent);
+        }
+        .content {
+            padding-left: 18px;
+        }
+        .doc-header {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 18px;
+        }
+        .brand-name {
+            font-family: var(--serif);
+            font-size: 28px;
+            font-weight: bold;
+            color: var(--accent);
+            line-height: 1;
+        }
+        .brand-tagline {
+            font-family: var(--sans);
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--ink-light);
+            margin-top: 6px;
+        }
+        .doc-label {
+            font-family: var(--serif);
+            font-size: 34px;
+            font-style: italic;
+            font-weight: normal;
+            color: var(--ink);
+            line-height: 1;
+        }
+        .doc-number {
+            font-family: var(--sans);
+            font-size: 10px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--rule);
+            margin-top: 6px;
+        }
+        .rule {
+            height: 1px;
+            background: var(--rule);
+            margin: 14px 0 18px 0;
+        }
+        .info-grid {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 18px;
+        }
+        .info-col {
+            width: 33.33%;
+            vertical-align: top;
+            padding-right: 12px;
+        }
+        .info-label {
+            font-size: 9px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--rule);
+            margin-bottom: 6px;
+        }
+        .info-value {
+            font-family: var(--serif);
+            font-size: 14px;
+            color: var(--ink);
+            line-height: 1.55;
+        }
+        .info-small {
+            font-family: var(--sans);
+            font-size: 11px;
+            color: var(--ink-light);
+            line-height: 1.5;
+        }
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 6px;
+        }
+        .table thead th {
+            font-size: 9px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--accent);
+            padding: 0 0 10px 0;
+            border-bottom: 2px solid var(--accent);
+            text-align: left;
+        }
+        .table thead th.right { text-align: right; }
+        .table tbody td {
+            padding: 12px 0;
+            border-bottom: 1px solid #ede8df;
+            vertical-align: top;
+            font-family: var(--serif);
+            font-size: 14px;
+        }
+        .table tbody td.right { text-align: right; }
+        .item-desc {
+            font-family: var(--sans);
+            font-size: 10px;
+            color: var(--ink-light);
+            margin-top: 4px;
+            line-height: 1.4;
+        }
+        .totals {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 14px;
+            margin-bottom: 16px;
+        }
+        .totals td { vertical-align: top; }
+        .totals-box {
+            width: 280px;
+            margin-left: auto;
+            border-collapse: collapse;
+        }
+        .totals-row {
+            border-bottom: 1px solid #ede8df;
+        }
+        .totals-row td {
+            padding: 8px 0;
+            font-family: var(--sans);
+            font-size: 11px;
+            color: var(--ink-light);
+        }
+        .totals-row td.amount {
+            font-family: var(--serif);
+            font-size: 13px;
+            color: var(--ink);
+            text-align: right;
+        }
+        .totals-grand td {
+            padding: 12px 0 0 0;
+            border-top: 2px solid var(--accent);
+            font-family: var(--serif);
+            font-size: 18px;
+            font-weight: bold;
+            color: var(--accent);
+        }
+        .totals-grand td.amount { text-align: right; }
+        .bottom-grid {
+            width: 100%;
+            border-collapse: collapse;
+            border-top: 1px solid #ede8df;
+            margin-top: 14px;
+            padding-top: 14px;
+        }
+        .bottom-grid td {
+            width: 50%;
+            vertical-align: top;
+            padding-top: 14px;
+            padding-right: 14px;
+        }
+        .section-label {
+            font-size: 9px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--rule);
+            margin-bottom: 8px;
+        }
+        .section-text {
+            font-family: var(--serif);
+            font-size: 13px;
+            color: var(--ink-light);
+            line-height: 1.7;
+        }
+        .sig-row {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 18px;
+        }
+        .sig-row td { vertical-align: bottom; }
+        .sig-line {
+            border-bottom: 1px solid var(--ink);
+            height: 34px;
+            margin-bottom: 6px;
+        }
+        .sig-caption {
+            font-family: var(--sans);
+            font-size: 9px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--ink-light);
+        }
+        .badge {
+            background: #f0ede6;
+            border-left: 3px solid var(--rule);
+            padding: 10px 14px;
+            font-family: var(--sans);
+            font-size: 11px;
+            color: var(--ink-light);
+            line-height: 1.55;
+        }
+        .badge strong {
+            display: block;
+            font-family: var(--serif);
+            font-size: 12px;
+            color: var(--ink);
+            margin-bottom: 2px;
+        }
+        .page-footer {
+            width: 100%;
+            border-collapse: collapse;
+            border-top: 1px solid #ede8df;
+            margin-top: 16px;
+            padding-top: 12px;
+        }
+        .footer-text {
+            font-family: var(--sans);
+            font-size: 10px;
+            color: var(--ink-light);
+            letter-spacing: 1px;
+        }
         .right { text-align: right; }
-        .center { text-align: center; }
-        .total-row td { font-weight: bold; }
-        .footer { margin-top: 16px; font-size: 11px; color: #374151; }
     </style>
 </head>
 <body>
-    <div class="container">
-        <div class="header">
-            <h1>Quotation / Penawaran Harga</h1>
-            <div class="meta">
-                <div><strong>{{ $site_title ?? 'IDSpeaker' }}</strong></div>
-                @if(!empty($company_address)) <div class="muted">{{ $company_address }}</div> @endif
-                <div class="muted">
-                    @if(!empty($company_phone)) Telp. {{ $company_phone }} @endif
-                    @if(!empty($company_email)) | Email: {{ $company_email }} @endif
-                    @if(!empty($company_website)) | Website: {{ $company_website }} @endif
-                </div>
-            </div>
-        </div>
+    @php
+        $site = $site_title ?? 'IDSpeaker';
+        $qNo = $quotation_number ?? '';
+        $issued = isset($issued_at) ? \\Carbon\\Carbon::parse($issued_at) : null;
+        $until = isset($valid_until) ? \\Carbon\\Carbon::parse($valid_until) : null;
+        $subtotal = (int) (($quotation['total'] ?? 0));
+        $rows = [];
+        foreach (($quotation['items'] ?? []) as $item) {
+            foreach (($item['lines'] ?? []) as $line) {
+                $rows[] = [
+                    'session_index' => $item['session_index'] ?? '',
+                    'session_name' => $item['session_name'] ?? '',
+                    'topic_name' => $item['topic_name'] ?? '',
+                    'speaker_name' => $line['speaker_name'] ?? '-',
+                    'priority' => (int) ($line['priority'] ?? 1),
+                    'price' => (int) ($line['price'] ?? 0),
+                ];
+            }
+        }
+    @endphp
 
-        <div class="block">
-            <table class="kv">
-                <tr>
-                    <td>Diterbitkan</td>
-                    <td>: {{ isset($issued_at) ? \\Carbon\\Carbon::parse($issued_at)->locale('id')->isoFormat('D MMMM YYYY, HH:mm') : '-' }}</td>
-                </tr>
-                <tr>
-                    <td>Kepada Yth.</td>
-                    <td>: {{ $user['name'] ?? '-' }}</td>
-                </tr>
-                @if(!empty($user['email']))
-                <tr>
-                    <td>Email</td>
-                    <td>: {{ $user['email'] }}</td>
-                </tr>
-                @endif
-                @if(!empty($user['phone_number']))
-                <tr>
-                    <td>No. Telepon</td>
-                    <td>: {{ $user['phone_number'] }}</td>
-                </tr>
-                @endif
-                <tr>
-                    <td>Nama Acara</td>
-                    <td>: {{ $reservation['event_name'] ?? '-' }}</td>
-                </tr>
-                <tr>
-                    <td>Bidang Acara</td>
-                    <td>: {{ $reservation['event_category_name'] ?? '-' }}</td>
-                </tr>
-            </table>
-        </div>
-
-        <div class="block">
-            <div class="muted">Rincian biaya per sesi sesuai pilihan pembicara.</div>
-
-            @foreach(($quotation['items'] ?? []) as $item)
-                <div style="margin-top: 12px; font-weight: bold;">
-                    Sesi {{ $item['session_index'] }} — {{ $item['session_name'] }}
-                </div>
-                <div class="muted">Topik: {{ $item['topic_name'] }}</div>
-
-                <table class="table">
-                    <thead>
+    <div class="page">
+        <table class="layout">
+            <tr>
+                <td class="accent">&nbsp;</td>
+                <td class="content">
+                    <table class="doc-header">
                         <tr>
-                            <th style="width: 45%;">Pembicara</th>
-                            <th style="width: 15%;" class="center">Prioritas</th>
-                            <th style="width: 40%;" class="right">Harga</th>
+                            <td style="width: 60%; vertical-align: top;">
+                                <div class="brand-name">{{ $site }}</div>
+                                <div class="brand-tagline">Speaker &amp; Event Services</div>
+                            </td>
+                            <td style="width: 40%; vertical-align: top;" class="right">
+                                <div class="doc-label">Quotation</div>
+                                @if(!empty($qNo))
+                                    <div class="doc-number">{{ $qNo }}</div>
+                                @endif
+                            </td>
                         </tr>
-                    </thead>
-                    <tbody>
-                        @foreach(($item['lines'] ?? []) as $line)
+                    </table>
+
+                    <div class="rule"></div>
+
+                    <table class="info-grid">
+                        <tr>
+                            <td class="info-col">
+                                <div class="info-label">Prepared For</div>
+                                <div class="info-value">{{ $user['name'] ?? '-' }}</div>
+                                @if(!empty($user['email'])) <div class="info-small">{{ $user['email'] }}</div> @endif
+                                @if(!empty($user['phone_number'])) <div class="info-small">{{ $user['phone_number'] }}</div> @endif
+                            </td>
+                            <td class="info-col">
+                                <div class="info-label">Prepared By</div>
+                                <div class="info-value">{{ $site }}</div>
+                                @if(!empty($company_address)) <div class="info-small">{{ $company_address }}</div> @endif
+                                <div class="info-small">
+                                    @if(!empty($company_email)) {{ $company_email }} @endif
+                                    @if(!empty($company_phone)) @if(!empty($company_email)) · @endif {{ $company_phone }} @endif
+                                </div>
+                            </td>
+                            <td class="info-col" style="padding-right: 0;">
+                                <div class="info-label">Details</div>
+                                <div class="info-small">
+                                    @if($issued) Date: {{ $issued->format('d M Y') }} @endif<br>
+                                    @if($until) Valid Until: {{ $until->format('d M Y') }} @endif<br>
+                                    Currency: IDR
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
+
+                    <div class="info-small" style="margin-bottom: 10px;">
+                        Reservation: <strong>{{ $reservation['event_name'] ?? '-' }}</strong>
+                        @if(!empty($reservation['event_category_name'])) <span class="muted">({{ $reservation['event_category_name'] }})</span> @endif
+                    </div>
+
+                    <table class="table">
+                        <thead>
                             <tr>
-                                <td>{{ $line['speaker_name'] ?? '-' }}</td>
-                                <td class="center">{{ (int)($line['priority'] ?? 1) === 1 ? 'Utama' : 'Pengganti' }}</td>
-                                <td class="right">Rp {{ number_format((int)($line['price'] ?? 0), 0, ',', '.') }}</td>
+                                <th style="width: 45%;">Description</th>
+                                <th style="width: 12%;" class="right">Qty</th>
+                                <th style="width: 18%;" class="right">Unit Price</th>
+                                <th style="width: 25%;" class="right">Total</th>
                             </tr>
-                        @endforeach
-                        <tr class="total-row">
-                            <td colspan="2" class="right">Subtotal Sesi {{ $item['session_index'] }}</td>
-                            <td class="right">Rp {{ number_format((int)($item['subtotal'] ?? 0), 0, ',', '.') }}</td>
+                        </thead>
+                        <tbody>
+                            @forelse($rows as $r)
+                                <tr>
+                                    <td>
+                                        Sesi {{ $r['session_index'] }} — {{ $r['speaker_name'] }} ({{ $r['priority'] === 1 ? 'Utama' : 'Pengganti' }})
+                                        <div class="item-desc">{{ $r['session_name'] }} · Topic: {{ $r['topic_name'] }}</div>
+                                    </td>
+                                    <td class="right">1</td>
+                                    <td class="right">{{ number_format($r['price'], 0, ',', '.') }}</td>
+                                    <td class="right">{{ number_format($r['price'], 0, ',', '.') }}</td>
+                                </tr>
+                            @empty
+                                <tr>
+                                    <td colspan="4" class="info-small">No line items.</td>
+                                </tr>
+                            @endforelse
+                        </tbody>
+                    </table>
+
+                    <table class="totals">
+                        <tr>
+                            <td>&nbsp;</td>
+                            <td class="right">
+                                <table class="totals-box">
+                                    <tr class="totals-row">
+                                        <td>Subtotal</td>
+                                        <td class="amount">Rp {{ number_format($subtotal, 0, ',', '.') }}</td>
+                                    </tr>
+                                    <tr class="totals-grand">
+                                        <td>Total Due</td>
+                                        <td class="amount">Rp {{ number_format($subtotal, 0, ',', '.') }}</td>
+                                    </tr>
+                                </table>
+                            </td>
                         </tr>
-                    </tbody>
-                </table>
-            @endforeach
+                    </table>
 
-            <table class="table" style="margin-top: 14px;">
-                <tbody>
-                    <tr class="total-row">
-                        <td class="right">TOTAL ESTIMASI</td>
-                        <td class="right" style="width: 220px;">Rp {{ number_format((int)($quotation['total'] ?? 0), 0, ',', '.') }}</td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
+                    <table class="bottom-grid">
+                        <tr>
+                            <td>
+                                <div class="section-label">Payment Terms</div>
+                                <div class="section-text">
+                                    Payment via bank transfer to:<br>
+                                    <strong style="color: var(--ink); font-family: var(--serif);">{{ ($bank_name ?: 'Bank') }} — {{ ($account_number ?: '—') }}</strong><br>
+                                    <span class="muted">Please include the quotation number in transfer notes.</span>
+                                </div>
+                            </td>
+                            <td style="padding-right: 0;">
+                                <div class="section-label">Notes</div>
+                                <div class="section-text">
+                                    Quotation values are estimates based on selected speakers and sessions.<br>
+                                    Taxes (PPN) are not included unless stated otherwise.
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
 
-        <div class="block">
-            <div style="font-weight: bold; margin-bottom: 4px;">Informasi Pembayaran</div>
-            <table class="kv">
-                <tr>
-                    <td>Nomor rekening</td>
-                    <td>: {{ $account_number ?: '—' }}</td>
-                </tr>
-                <tr>
-                    <td>Bank</td>
-                    <td>: {{ $bank_name ?: '—' }}</td>
-                </tr>
-            </table>
-        </div>
+                    <table class="sig-row">
+                        <tr>
+                            <td style="width: 50%;">
+                                <div class="sig-line"></div>
+                                <div class="sig-caption">Authorized Signature · {{ $site }}</div>
+                            </td>
+                            <td style="width: 50%; padding-left: 14px;">
+                                <div class="badge">
+                                    <strong>Quotation Valid for 30 Days</strong>
+                                    To accept this quotation, please reply in writing or sign and return this document by
+                                    <em>{{ $until ? $until->format('d M Y') : '-' }}</em>.
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
 
-        <div class="footer">
-            Dokumen ini dihasilkan otomatis dari sistem. Apabila terdapat perbedaan data, mohon hubungi tim kami.
-        </div>
+                    <table class="page-footer">
+                        <tr>
+                            <td class="footer-text">
+                                {{ $site }}
+                                @if(!empty($company_email)) · {{ $company_email }} @endif
+                                @if(!empty($company_phone)) · {{ $company_phone }} @endif
+                            </td>
+                            <td class="footer-text right">Page 1 of 1</td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+        </table>
     </div>
 </body>
 </html>
