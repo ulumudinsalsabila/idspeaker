@@ -6,7 +6,74 @@
 <script src="{{ asset('Dashboard/assets/plugins/bootstrap/js/bootstrap.min.js') }}"></script>
 <script>
     $(document).ready(function() {
-        $('.btn-review').on('click', function() {
+        // View reservation detail in modal (content same as email)
+$(document).on('click', '.btn-view-reservation', function(e) {
+    e.preventDefault();
+    var id = $(this).data('event-id');
+    var $modal = $('#reservationDetailModal');
+    var $body = $modal.find('.modal-body');
+    $modal.data('event-id', id);
+    $body.html('<div class="text-center py-5"><span class="fa fa-spinner fa-spin fa-2x"></span><p class="mt-2">' + '{{ __("Loading...") }}' + '</p></div>');
+    $('#modal-footer-wa').empty();
+    $modal.modal('show');
+    $.get('{{ route("Reservations.detail", ["id" => "__ID__"]) }}'.replace('__ID__', id))
+        .done(function(html) {
+            $body.html(html);
+            var $wa = $body.find('#reservation-wa-url');
+            var url = $wa.length ? ($wa.attr('data-url') || $wa.data('url')) : '';
+            if (url) {
+                $('#modal-footer-wa').html('<a href="' + url + '" target="_blank" rel="noopener noreferrer" class="btn btn-success btn-sm">{{ __("Kontak WhatsApp") }}</a>');
+            } else {
+                $('#modal-footer-wa').empty();
+            }
+            // Tombol Approve/Completed/Reject dari partial (Blade if/else)
+            var $actions = $body.find('#reservation-modal-footer-actions');
+            if ($actions.length) {
+                $('#modal-footer-actions').html($actions.html());
+            } else {
+                $('#modal-footer-actions').empty();
+            }
+        })
+        .fail(function() {
+            $body.html('<p class="text-danger">' + '{{ __("Failed to load detail.") }}' + '</p>');
+        });
+});
+// Approve reservation from modal
+$(document).on('click', '#reservationDetailModal .btn-approve-reservation', function(e) {
+    e.preventDefault();
+    var id = $('#reservationDetailModal').data('event-id');
+    if (!id) return;
+    var $btn = $(this).prop('disabled', true);
+    var url = '{{ route("Reservations.approve", ["id" => "__ID__"]) }}'.replace('__ID__', id);
+    $.ajax({ url: url, method: 'POST', data: { _token: '{{ csrf_token() }}' } })
+        .done(function() { $('#reservationDetailModal').modal('hide'); location.reload(); })
+        .fail(function() { $btn.prop('disabled', false); alert('{{ __("Failed to approve.") }}'); });
+});
+// Reject reservation from modal
+$(document).on('click', '#reservationDetailModal .btn-reject-reservation', function(e) {
+    e.preventDefault();
+    var id = $('#reservationDetailModal').data('event-id');
+    if (!id) return;
+    if (!confirm('{{ __("Are you sure you want to reject this reservation?") }}')) return;
+    var $btn = $(this).prop('disabled', true);
+    var url = '{{ route("Reservations.reject", ["id" => "__ID__"]) }}'.replace('__ID__', id);
+    $.ajax({ url: url, method: 'POST', data: { _token: '{{ csrf_token() }}' } })
+        .done(function() { $('#reservationDetailModal').modal('hide'); location.reload(); })
+        .fail(function() { $btn.prop('disabled', false); alert('{{ __("Failed to reject.") }}'); });
+});
+// Completed (saat status sudah On Process)
+$(document).on('click', '#reservationDetailModal .btn-complete-reservation', function(e) {
+    e.preventDefault();
+    var id = $('#reservationDetailModal').data('event-id');
+    if (!id) return;
+    var $btn = $(this).prop('disabled', true);
+    var url = '{{ route("Reservations.complete", ["id" => "__ID__"]) }}'.replace('__ID__', id);
+    $.ajax({ url: url, method: 'POST', data: { _token: '{{ csrf_token() }}' } })
+        .done(function() { $('#reservationDetailModal').modal('hide'); location.reload(); })
+        .fail(function() { $btn.prop('disabled', false); alert('{{ __("Failed to complete.") }}'); });
+});
+
+$('.btn-review').on('click', function() {
             // Ambil data dari row terpilih
             var row = $(this).closest('tr');
             var eventName = row.find('td:nth-child(1)').text();
@@ -134,6 +201,25 @@
 
       <div class="card-body p-0">
         <div class="table-responsive">
+          <style>
+            #tableWithSearch .status-badge.status-on-progress { background-color: #FBC02D !important; color: #333 !important; border: none; }
+            #tableWithSearch .status-badge.status-requested { background-color: #2196F3 !important; color: #fff !important; border: none; }
+            #tableWithSearch .status-badge.status-completed { background-color: #4CAF50 !important; color: #fff !important; border: none; }
+            #tableWithSearch .status-badge.status-cancelled { background-color: #f44336 !important; color: #fff !important; border: none; }
+            #tableWithSearch .status-badge.status-paid { background-color: #0D47A1 !important; color: #fff !important; border: none; }
+            #tableWithSearch .status-badge.status-transfered { background-color: #FF5722 !important; color: #fff !important; border: none; }
+            #tableWithSearch .status-badge.status-waiting { background-color: #9C27B0 !important; color: #fff !important; border: none; }
+            #tableWithSearch .status-badge.status-default { background-color: #9e9e9e !important; color: #fff !important; border: none; }
+            /* Sama untuk badge status di modal detail */
+            #reservationDetailModal .status-badge.status-on-progress { background-color: #FBC02D !important; color: #333 !important; border: none; }
+            #reservationDetailModal .status-badge.status-requested { background-color: #2196F3 !important; color: #fff !important; border: none; }
+            #reservationDetailModal .status-badge.status-completed { background-color: #4CAF50 !important; color: #fff !important; border: none; }
+            #reservationDetailModal .status-badge.status-cancelled { background-color: #f44336 !important; color: #fff !important; border: none; }
+            #reservationDetailModal .status-badge.status-paid { background-color: #0D47A1 !important; color: #fff !important; border: none; }
+            #reservationDetailModal .status-badge.status-transfered { background-color: #FF5722 !important; color: #fff !important; border: none; }
+            #reservationDetailModal .status-badge.status-waiting { background-color: #9C27B0 !important; color: #fff !important; border: none; }
+            #reservationDetailModal .status-badge.status-default { background-color: #9e9e9e !important; color: #fff !important; border: none; }
+          </style>
           <table class="table table-hover demo-table-search mb-0 w-100" id="tableWithSearch" style="table-layout: auto; width: 100%;">
             <thead>
               <tr>
@@ -155,56 +241,30 @@
               <td class="v-align-middle semi-bold">
                 <p>{{ $Reservation->eventCategory?->event_category_name ?? '-' }}</p>
               </td>
-              <td class="v-align-middle semi-bold">
-                <p>{{ Str::limit($Reservation->description, 50) }}</p>
+              <td class="v-align-middle semi-bold" style="overflow: hidden; text-overflow: ellipsis;" title="{{ $Reservation->description }}">
+                <p class="mb-0" style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{ Str::limit($Reservation->description, 50) }}</p>
               </td>
               <td class="v-align-middle">
                 @php
-                  $statusName = $Reservation->status?->status_name ?? '-';
+                  $statusDisplay = \App\Services\StatusService::getDisplayForStatus($Reservation->status);
+                  $statusStyles = [
+                    'status-on-progress' => 'background-color:#FBC02D !important;color:#333 !important;',
+                    'status-requested' => 'background-color:#2196F3 !important;color:#fff !important;',
+                    'status-completed' => 'background-color:#4CAF50 !important;color:#fff !important;',
+                    'status-cancelled' => 'background-color:#f44336 !important;color:#fff !important;',
+                    'status-paid' => 'background-color:#0D47A1 !important;color:#fff !important;',
+                    'status-transfered' => 'background-color:#FF5722 !important;color:#fff !important;',
+                    'status-waiting' => 'background-color:#9C27B0 !important;color:#fff !important;',
+                    'status-default' => 'background-color:#9e9e9e !important;color:#fff !important;',
+                  ];
+                  $statusStyle = $statusStyles[$statusDisplay['class']] ?? $statusStyles['status-default'];
                 @endphp
-                @if ($statusName == 'Complate')
-                    <button style="background-color: #4CAF50; color: white; padding: 5px 10px; border: none; border-radius: 5px;">
-                        {{ Str::limit($statusName, 50) }}
-                    </button>
-                @elseif ($statusName == 'Cancelled')
-                    <button style="background-color: #f44336; color: white; padding: 5px 10px; border: none; border-radius: 5px;">
-                        {{ Str::limit($statusName, 50) }}
-                    </button>
-                @elseif ($statusName == 'Soon')
-                    <button style="background-color: #2196F3; color: white; padding: 5px 10px; border: none; border-radius: 5px;">
-                        {{ Str::limit($statusName, 50) }}
-                    </button>
-                @elseif ($statusName == 'Paid')
-                    <button style="background-color: #0D47A1; color: white; padding: 5px 10px; border: none; border-radius: 5px;">
-                        {{ Str::limit($statusName, 50) }}
-                    </button>
-                @elseif ($statusName == 'Transfered')
-                    <button style="background-color: #FF5722; color: white; padding: 5px 10px; border: none; border-radius: 5px;">
-                        {{ Str::limit($statusName, 50) }}
-                    </button>
-                @elseif ($statusName == 'On Progress')
-                    <button style="background-color: #FBC02D; color: white; padding: 5px 10px; border: none; border-radius: 5px;">
-                        {{ Str::limit($statusName, 50) }}
-                    </button>
-                @else
-                    <button style="background-color: #cccccc; color: white; padding: 5px 10px; border: none; border-radius: 5px;">
-                        {{ Str::limit($statusName, 50) }}
-                    </button>
-                @endif
+                <span class="badge status-badge d-inline-block px-2 py-1 {{ $statusDisplay['class'] }}" style="{{ $statusStyle }}">{{ $statusDisplay['label'] }}</span>
              </td>
               <td class="v-align-middle text-center">
-                <div class="d-flex justify-content-center flex-nowrap align-items-center gap-2">
-                    <a href="{{ route('Reservations.edit', $Reservation->slug) }}" class="btn btn-complete btn-cons btn-animated from-left fa fa-edit">
-                        <span>{{ __('View') }}</span>
-                    </a>
-                    <form action="{{ route('Reservations.destroy', $Reservation->event_id) }}" method="POST" class="d-inline">
-                        @csrf
-                        @method('DELETE')
-                        <button type="submit" class="btn btn-danger btn-cons btn-animated from-top fa fa-remove" onclick="return confirm('{{ __('Are you sure you want to delete this item?') }}');">
-                            <span>{{ __('Reject') }}</span>
-                        </button>
-                    </form>
-                </div>
+                <a href="#" class="btn btn-complete btn-cons btn-animated from-left fa fa-eye btn-view-reservation" data-event-id="{{ $Reservation->event_id }}" title="{{ __('View') }}">
+                    <span>{{ __('View') }}</span>
+                </a>
             </td>
               {{-- <td class="v-align-middle text-right">
                 <a href="{{ route('Reservations.edit', $Reservation->slug) }}" class="btn btn-complete btn-cons btn-animated from-left fa fa-edit">
@@ -231,6 +291,28 @@
           'perPageOptions' => $perPageOptions ?? [10, 25, 50, 100],
           'perPage' => $perPage ?? 10,
         ])
+      </div>
+    </div>
+  </div>
+</div>
+
+{{-- Modal: Reservation detail (content same as email), full width, Approve/Reject --}}
+<div class="modal fade" id="reservationDetailModal" tabindex="-1" role="dialog" aria-labelledby="reservationDetailModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-scrollable" role="document" style="max-width: 720px;">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="reservationDetailModalLabel">{{ __('Detail Reservasi') }}</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="text-center py-4 text-muted">{{ __('Klik View pada baris untuk melihat detail.') }}</div>
+      </div>
+      <div class="modal-footer">
+        <span id="modal-footer-wa" class="mr-auto"></span>
+        <div id="modal-footer-actions"></div>
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">{{ __('Tutup') }}</button>
       </div>
     </div>
   </div>

@@ -14,6 +14,9 @@ class Guest extends Model
      */
 
     protected $table = 'tbl_guest';
+    protected $primaryKey = 'guest_id';
+    public $incrementing = false;
+    protected $keyType = 'string';
 
     /**
      * The attributes that are mass assignable.

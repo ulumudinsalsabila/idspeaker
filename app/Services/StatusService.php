@@ -40,4 +40,56 @@ class StatusService {
             return Status::pluck('description', 'status_name')->toArray();
         });
     }
+
+    /**
+     * Satu sumber kebenaran untuk tampilan status di list (table) dan modal.
+     * Mengembalikan: code (untuk logic Approve/Completed), label (teks tampil), class (badge CSS).
+     *
+     * @param \App\Models\Status|null $status
+     * @return array{code: string, label: string, class: string}
+     */
+    public static function getDisplayForStatus($status)
+    {
+        $statusName = $status ? trim((string) ($status->status_name ?? '')) : '';
+        $systemCode = $status ? trim((string) ($status->system_code ?? '')) : '';
+
+        $key = $systemCode !== ''
+            ? strtolower($systemCode)
+            : strtolower(preg_replace('/[\s\-]+/u', '_', $statusName));
+        $key = preg_replace('/_+/', '_', $key);
+
+        $labels = [
+            'on_process' => 'On Progress',
+            'on_progress' => 'On Progress',
+            'completed' => 'Completed',
+            'complate' => 'Completed',
+            'cancelled' => 'Cancelled',
+            'requested' => 'Requested',
+            'soon' => 'Requested',
+            'paid' => 'Paid',
+            'transfered' => 'Transfered',
+            'waiting_for_payment' => 'Waiting for Payment',
+        ];
+        $label = $labels[$key] ?? ($statusName ?: '-');
+
+        $classes = [
+            'on_process' => 'status-on-progress',
+            'on_progress' => 'status-on-progress',
+            'completed' => 'status-completed',
+            'complate' => 'status-completed',
+            'cancelled' => 'status-cancelled',
+            'requested' => 'status-requested',
+            'soon' => 'status-requested',
+            'paid' => 'status-paid',
+            'transfered' => 'status-transfered',
+            'waiting_for_payment' => 'status-waiting',
+        ];
+        $class = $classes[$key] ?? 'status-default';
+
+        return [
+            'code' => $key ?: '',
+            'label' => $label,
+            'class' => $class,
+        ];
+    }
 }

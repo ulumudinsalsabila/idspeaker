@@ -40,4 +40,12 @@ class Schedule extends Model
     {
         return $this->hasMany(ScheduleSpeaker::class, 'schedule_id', 'schedule_id');
     }
+
+    /**
+     * Define relationship to Topic.
+     */
+    public function topic()
+    {
+        return $this->belongsTo(Topic::class, 'topic_id', 'topic_id');
+    }
 }

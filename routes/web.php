@@ -169,6 +169,10 @@ return view('404');
 // Route untuk Admin
 Route::group(['middleware' => ['auth', 'customRole:Admin']], function () {
     Route::get('/admin', [Dashboard::class, 'index']);
+    Route::get('Dashboard/Reservations/{id}/detail', [Reservations::class, 'detail'])->name('Reservations.detail');
+    Route::post('Dashboard/Reservations/{id}/approve', [Reservations::class, 'approve'])->name('Reservations.approve');
+    Route::post('Dashboard/Reservations/{id}/complete', [Reservations::class, 'complete'])->name('Reservations.complete');
+    Route::post('Dashboard/Reservations/{id}/reject', [Reservations::class, 'reject'])->name('Reservations.reject');
     Route::resource('Dashboard/Reservations', 'Dashboard\Reservations')->names('Reservations');
     Route::resource('Dashboard/Statuses','Dashboard\Statuses');
     Route::resource('Dashboard/Settings', 'Dashboard\Settings')->names('Settings');

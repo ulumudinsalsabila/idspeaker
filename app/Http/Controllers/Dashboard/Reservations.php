@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Dashboard;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Mail;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreReservation;
 use Spatie\Permission\Models\Role;
@@ -11,6 +12,9 @@ use App\Models\Event;
 use App\Models\EventCategory;
 use App\Models\Status;
 use App\Models\ActivityLog;
+use App\Models\Guest;
+use App\Services\StatusService;
+use Carbon\Carbon;
 use Auth;
 use File;
 use Validator;
@@ -111,6 +115,44 @@ class Reservations extends Controller
     }
 
     /**
+     * Return reservation detail HTML for modal (same content structure as email).
+     *
+     * @param  int  $id  event_id
+     * @return \Illuminate\Http\Response
+     */
+    public function detail($id)
+    {
+        $event = Event::findOrFail($id);
+        $data = $this->getReservationAndUserData($event);
+        $user = $data['user'];
+
+        $userPhone = $user['phone_number'] ?? '';
+        $phoneForWa = preg_replace('/\D/', '', $userPhone);
+        if ($phoneForWa !== '' && substr($phoneForWa, 0, 1) === '0') {
+            $phoneForWa = '62' . substr($phoneForWa, 1);
+        } elseif ($phoneForWa !== '' && substr($phoneForWa, 0, 2) !== '62') {
+            $phoneForWa = '62' . $phoneForWa;
+        }
+        $waMessage = rawurlencode(
+            'Halo ' . $user['name'] . ', ' . "\n\n" .
+            'Terkait reservasi acara *' . $event->event_name . '* di ' . (option('SiteTitle', 'IDSpeaker') ?: 'IDSpeaker') . ', ' . "\n\n" .
+            'Apakah ada yang bisa kami bantu?'
+        );
+        $user['whatsapp_url'] = $phoneForWa !== '' ? 'https://wa.me/' . $phoneForWa . '?text=' . $waMessage : '';
+
+        $event->load('status');
+        $statusDisplay = StatusService::getDisplayForStatus($event->status);
+
+        return view('Dashboard.Reservations.partials.detail-modal-content', [
+            'reservation' => $data['reservation'],
+            'user' => $user,
+            'currentStatusCode' => $statusDisplay['code'],
+            'currentStatusLabel' => $statusDisplay['label'],
+            'currentStatusClass' => $statusDisplay['class'],
+        ]);
+    }
+
+    /**
      * Show the form for editing the specified resource.
      *
      * @param  int  $slug
@@ -153,6 +195,150 @@ class Reservations extends Controller
 
         return redirect()->route('Reservations.index')
             ->with('success', __('Reservation updated successfully.'));
+    }
+
+    /**
+     * Approve reservation (set status to On Progress) and send approval email to requester.
+     *
+     * @param  int  $id  event_id
+     * @return \Illuminate\Http\JsonResponse
+     */
+    public function approve($id)
+    {
+        $event = Event::findOrFail($id);
+        $statusId = config('system.status.on_process');
+        if (!$statusId) {
+            $status = Status::where('status_name', 'On Progress')->first();
+            $statusId = $status ? $status->status_id : null;
+        }
+        if ($statusId) {
+            $event->status_id = $statusId;
+            $event->save();
+            ActivityLog::log('updated', 'reservation', $event->event_id, $event->event_name . ' (approved)');
+
+            $data = $this->getReservationAndUserData($event);
+            $data['account_number'] = option('BankAccountNumber', '');
+            $data['bank_name'] = option('BankName', 'BCA a/n Lifeguru');
+            if (!empty($data['user']['email'])) {
+                Mail::send('emails.reservation-approved', $data, function ($message) use ($data) {
+                    $message->to($data['user']['email']);
+                    $message->subject(__('Reservasi Anda telah disetujui') . ' — ' . (option('SiteTitle', 'IDSpeaker') ?: 'IDSpeaker'));
+                });
+            }
+        }
+        return response()->json(['success' => true, 'message' => __('Reservation approved.')]);
+    }
+
+    /**
+     * Build reservation and user data from event (for modal detail and approval email).
+     *
+     * @param  \App\Models\Event  $event
+     * @return array{reservation: array, user: array}
+     */
+    protected function getReservationAndUserData(Event $event): array
+    {
+        $event->load([
+            'eventCategory',
+            'schedules' => function ($q) {
+                $q->orderBy('date')->orderBy('time_start');
+            },
+            'schedules.topic',
+            'schedules.speakers' => function ($q) {
+                $q->orderBy('priority');
+            },
+            'schedules.speakers.speaker.topics',
+            'schedules.speakers.speaker.user',
+        ]);
+
+        $reservation = [
+            'event_name' => $event->event_name,
+            'event_category_name' => $event->eventCategory ? $event->eventCategory->event_category_name : '-',
+            'description' => $event->description ?? '-',
+            'price' => (int) $event->price,
+            'schedules' => [],
+        ];
+
+        foreach ($event->schedules as $schedule) {
+            $speakersArray = [];
+            foreach ($schedule->speakers as $ss) {
+                $sp = $ss->speaker;
+                $expertise = $sp && $sp->relationLoaded('topics') && $sp->topics
+                    ? $sp->topics->pluck('topic_name')->implode(', ')
+                    : ($sp->profession ?? '-');
+                $company = $sp && $sp->relationLoaded('user') && $sp->user
+                    ? $sp->user->fullname
+                    : ($sp->profession ?? 'Personal');
+                if (empty($company) || $company === ($sp->speaker_name ?? '')) {
+                    $company = 'Personal';
+                }
+                $speakersArray[] = [
+                    'speaker_id' => $sp ? $sp->speaker_id : 0,
+                    'name' => $sp ? $sp->speaker_name : '-',
+                    'expertise' => $expertise,
+                    'company' => $company,
+                    'price' => (int) $ss->price,
+                    'priority' => (int) $ss->priority,
+                ];
+            }
+            $reservation['schedules'][] = [
+                'session_name' => $schedule->session_name,
+                'is_offline' => (int) $schedule->is_offline,
+                'address' => $schedule->address ?? '',
+                'date' => $schedule->date,
+                'time_start' => Carbon::parse($schedule->time_start)->format('H:i'),
+                'time_end' => Carbon::parse($schedule->time_end)->format('H:i'),
+                'topic_name' => $schedule->topic ? $schedule->topic->topic_name : '-',
+                'speakers' => $speakersArray,
+            ];
+        }
+
+        $userName = '—';
+        $userEmail = '';
+        $userPhone = '';
+        $uid = $event->user_reservation_id;
+        if ($uid) {
+            if (is_numeric($uid)) {
+                $userModel = User::find($uid);
+                $userName = $userModel ? $userModel->fullname : $uid;
+                $userEmail = $userModel ? ($userModel->email ?? '') : '';
+                $userPhone = $userModel ? ($userModel->phone_number ?? '') : '';
+            } else {
+                $guest = Guest::find($uid);
+                $userName = $guest ? $guest->guest_name : $uid;
+                $userEmail = $guest ? ($guest->email ?? '') : '';
+                $userPhone = $guest ? ($guest->phone_number ?? '') : '';
+            }
+        }
+
+        $user = [
+            'name' => $userName,
+            'email' => $userEmail,
+            'phone_number' => $userPhone,
+        ];
+
+        return ['reservation' => $reservation, 'user' => $user];
+    }
+
+    /**
+     * Reject reservation (set status to Cancelled).
+     *
+     * @param  int  $id  event_id
+     * @return \Illuminate\Http\JsonResponse
+     */
+    public function reject($id)
+    {
+        $event = Event::findOrFail($id);
+        $statusId = config('system.status.cancelled');
+        if (!$statusId) {
+            $status = Status::where('status_name', 'Cancelled')->first();
+            $statusId = $status ? $status->status_id : null;
+        }
+        if ($statusId) {
+            $event->status_id = $statusId;
+            $event->save();
+            ActivityLog::log('updated', 'reservation', $event->event_id, $event->event_name . ' (rejected)');
+        }
+        return response()->json(['success' => true, 'message' => __('Reservation rejected.')]);
     }
 
     /**

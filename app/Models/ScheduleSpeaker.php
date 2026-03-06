@@ -28,4 +28,12 @@ class ScheduleSpeaker extends Model
     {
         return $this->belongsTo(Schedule::class, 'schedule_id', 'schedule_id');
     }
+
+    /**
+     * Define relationship to Speaker.
+     */
+    public function speaker()
+    {
+        return $this->belongsTo(Speaker::class, 'speaker_id', 'speaker_id');
+    }
 }

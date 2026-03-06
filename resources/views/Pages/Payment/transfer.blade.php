@@ -38,12 +38,12 @@
                         dengan melakukan transfer ke rekening berikut.
                     </p>
                     <h4>
-                        {{ config('system.status.account_number') }}
-                        <button class="btn btn-copy" onclick="copyToClipboard(`{{ config('system.status.account_number') }}`)" title="Copy to Clipboard">
+                        {{ option('BankAccountNumber', '') }}
+                        <button class="btn btn-copy" onclick="copyToClipboard(`{{ option('BankAccountNumber', '') }}`)" title="Copy to Clipboard">
                             <i class="fa fa-copy"></i> 
                         </button>
                     </h4>
-                    <h5>BCA a/n Lifeguru</h5>
+                    <h5>{{ option('BankName', 'BCA a/n Lifeguru') }}</h5>
                     <p>Setelah melakukan transfer, harap upload bukti pembayaran Anda.</p>
                     
                     <form id="uploadForm" action="{{ route('payment.upload') }}" method="POST" enctype="multipart/form-data">
