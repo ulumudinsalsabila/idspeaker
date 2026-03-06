@@ -208,10 +208,10 @@ class Reservations extends Controller
     public function approve($id)
     {
         $event = Event::findOrFail($id);
-        $statusId = config('system.status.on_process');
+        $statusId = (int) config('system.status.on_process');
         if (!$statusId) {
-            $status = Status::where('status_name', 'On Progress')->first();
-            $statusId = $status ? $status->status_id : null;
+            $status = Status::whereIn('status_name', ['on_process', 'on_progress', 'On Progress'])->first();
+            $statusId = $status ? (int) $status->status_id : 0;
         }
         if ($statusId) {
             $event->status_id = $statusId;
@@ -262,6 +262,28 @@ class Reservations extends Controller
             }
         }
         return response()->json(['success' => true, 'message' => __('Reservation approved.')]);
+    }
+
+    /**
+     * Mark reservation as completed.
+     *
+     * @param  int  $id  event_id
+     * @return \Illuminate\Http\JsonResponse
+     */
+    public function complete($id)
+    {
+        $event = Event::findOrFail($id);
+        $statusId = (int) config('system.status.completed');
+        if (!$statusId) {
+            $status = Status::whereIn('status_name', ['completed', 'Complate', 'Completed'])->first();
+            $statusId = $status ? (int) $status->status_id : 0;
+        }
+        if ($statusId) {
+            $event->status_id = $statusId;
+            $event->save();
+            ActivityLog::log('updated', 'reservation', $event->event_id, $event->event_name . ' (completed)');
+        }
+        return response()->json(['success' => true, 'message' => __('Reservation completed.')]);
     }
 
     /**
@@ -404,10 +426,10 @@ class Reservations extends Controller
     public function reject($id)
     {
         $event = Event::findOrFail($id);
-        $statusId = config('system.status.cancelled');
+        $statusId = (int) config('system.status.cancelled');
         if (!$statusId) {
-            $status = Status::where('status_name', 'Cancelled')->first();
-            $statusId = $status ? $status->status_id : null;
+            $status = Status::whereIn('status_name', ['cancelled', 'Cancelled'])->first();
+            $statusId = $status ? (int) $status->status_id : 0;
         }
         if ($statusId) {
             $event->status_id = $statusId;

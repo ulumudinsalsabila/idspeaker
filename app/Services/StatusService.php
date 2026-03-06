@@ -53,11 +53,6 @@ class StatusService {
         $statusName = $status ? trim((string) ($status->status_name ?? '')) : '';
         $systemCode = $status ? trim((string) ($status->system_code ?? '')) : '';
 
-        $key = $systemCode !== ''
-            ? strtolower($systemCode)
-            : strtolower(preg_replace('/[\s\-]+/u', '_', $statusName));
-        $key = preg_replace('/_+/', '_', $key);
-
         $labels = [
             'on_process' => 'On Progress',
             'on_progress' => 'On Progress',
@@ -70,7 +65,6 @@ class StatusService {
             'transfered' => 'Transfered',
             'waiting_for_payment' => 'Waiting for Payment',
         ];
-        $label = $labels[$key] ?? ($statusName ?: '-');
 
         $classes = [
             'on_process' => 'status-on-progress',
@@ -84,6 +78,24 @@ class StatusService {
             'transfered' => 'status-transfered',
             'waiting_for_payment' => 'status-waiting',
         ];
+        // In this project, tbl_status often uses status_name as the "code" (requested/on_process/etc),
+        // while system_code stores a numeric/string value (e.g. the status_id or other config value).
+        // For UI logic, prefer deriving the code from status_name when it matches known codes.
+        $keyFromName = strtolower(preg_replace('/[\s\-]+/u', '_', $statusName));
+        $keyFromName = preg_replace('/_+/', '_', $keyFromName);
+        $keyFromSystem = strtolower($systemCode);
+        $keyFromSystem = preg_replace('/_+/', '_', $keyFromSystem);
+
+        $key = '';
+        if ($keyFromName !== '' && (isset($labels[$keyFromName]) || isset($classes[$keyFromName]))) {
+            $key = $keyFromName;
+        } elseif ($keyFromSystem !== '' && (isset($labels[$keyFromSystem]) || isset($classes[$keyFromSystem]))) {
+            $key = $keyFromSystem;
+        } else {
+            $key = $keyFromName !== '' ? $keyFromName : $keyFromSystem;
+        }
+
+        $label = $labels[$key] ?? ($statusName ?: '-');
         $class = $classes[$key] ?? 'status-default';
 
         return [

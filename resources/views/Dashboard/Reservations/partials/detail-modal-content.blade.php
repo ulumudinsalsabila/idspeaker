@@ -110,14 +110,19 @@
     {{-- Tombol aksi modal footer (dipindah ke footer oleh JS) — if/else berdasarkan status --}}
     @php
         $code = strtolower(trim($currentStatusCode ?? ''));
-        $isOnProcess = ($code === 'on_process' || $code === 'on_progress');
+        $isRequested = in_array($code, ['requested', 'soon'], true);
+        $isOnProcess = in_array($code, ['on_process', 'on_progress'], true);
+        $isTerminal = in_array($code, ['completed', 'complate', 'cancelled'], true);
     @endphp
     <div id="reservation-modal-footer-actions" style="display:none;">
-        @if($isOnProcess)
-            <button type="button" class="btn btn-success btn-complete-reservation"><i class="fa fa-check"></i> {{ __('Completed') }}</button>
-        @else
+        @if($isRequested)
             <button type="button" class="btn btn-success btn-approve-reservation"><i class="fa fa-check"></i> {{ __('Approve') }}</button>
+            <button type="button" class="btn btn-danger btn-reject-reservation"><i class="fa fa-times"></i> {{ __('Reject') }}</button>
+        @elseif($isOnProcess)
+            <button type="button" class="btn btn-success btn-complete-reservation"><i class="fa fa-check"></i> {{ __('Completed') }}</button>
+            <button type="button" class="btn btn-danger btn-reject-reservation"><i class="fa fa-times"></i> {{ __('Reject') }}</button>
+        @elseif(!$isTerminal)
+            <button type="button" class="btn btn-danger btn-reject-reservation"><i class="fa fa-times"></i> {{ __('Reject') }}</button>
         @endif
-        <button type="button" class="btn btn-danger btn-reject-reservation"><i class="fa fa-times"></i> {{ __('Reject') }}</button>
     </div>
 </div>
