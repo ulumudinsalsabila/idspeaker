@@ -4,7 +4,7 @@ namespace App\Http\Controllers\Dashboard;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Log;
-use Barryvdh\DomPDF\Facade\PDF;
+use Barryvdh\DomPDF\Facade\Pdf;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreReservation;
 use Spatie\Permission\Models\Role;
@@ -229,7 +229,7 @@ class Reservations extends Controller
                 try {
                     $pdfFilename = 'Quotation-' . ($event->event_id ?? 'reservation') . '.pdf';
                     $quotationNumber = 'QT-' . now()->format('Y') . '-' . str_pad((string) ($event->event_id ?? 0), 4, '0', STR_PAD_LEFT);
-                    $pdfBytes = PDF::loadView('pdf.reservation-quotation', [
+                    $pdfBytes = Pdf::loadView('pdf.reservation-quotation', [
                         'reservation' => $data['reservation'],
                         'user' => $data['user'],
                         'quotation' => $data['quotation'],
@@ -247,6 +247,7 @@ class Reservations extends Controller
                 } catch (\Throwable $e) {
                     Log::warning('Failed generating reservation quotation PDF', [
                         'event_id' => $event->event_id ?? null,
+                        'exception' => get_class($e),
                         'error' => $e->getMessage(),
                     ]);
                 }
