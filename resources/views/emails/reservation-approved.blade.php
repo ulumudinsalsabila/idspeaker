@@ -24,6 +24,18 @@
             </div>
         </div>
 
+        @if(!empty($payment_confirm_url))
+        <!-- CTA: Konfirmasi Pembayaran -->
+        <div style="width: 100%; margin: 0 auto; background-color: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.06); margin-bottom: 20px;">
+            <div style="padding: 22px 24px; border-left: 4px solid #0ea5e9;">
+                <h2 style="margin: 0 0 10px 0; font-size: 16px; color: #1e293b; font-weight: 600;">Konfirmasi Pembayaran</h2>
+                <p style="margin: 0 0 14px 0; font-size: 13px; color: #475569; line-height: 1.6;">Setelah melakukan transfer, silakan unggah bukti pembayaran melalui tautan berikut.</p>
+                <a href="{{ $payment_confirm_url }}" style="display: inline-block; background: #0ea5e9; color: #fff; text-decoration: none; padding: 10px 14px; border-radius: 6px; font-size: 13px; font-weight: 600;">Buka Halaman Konfirmasi Pembayaran</a>
+                <p style="margin: 10px 0 0 0; font-size: 12px; color: #64748b; line-height: 1.5;">Jika tombol tidak bisa diklik, salin tautan ini: <br><span style="word-break: break-all;">{{ $payment_confirm_url }}</span></p>
+            </div>
+        </div>
+        @endif
+
         <!-- Detail Reservasi -->
         <div style="width: 100%; margin: 0 auto; background-color: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.06); margin-bottom: 20px;">
             <div style="padding: 24px;">

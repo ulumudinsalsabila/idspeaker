@@ -72,6 +72,15 @@ Route::post('Dashboard/image/delete', [ImageUploadController::class, 'fileDestro
 Route::get('/paypal', [PaymentPaypal::class, 'payWithpaypal']);
 // route for check status of the payment
 Route::get('/status', [PaymentPaypal::class, 'getPaymentStatus']);
+
+/*
+|--------------------------------------------------------------------------
+| Public payment confirmation (from approval email)
+|--------------------------------------------------------------------------
+| Accessible without login using encrypted token.
+*/
+Route::get('/payment/confirm', [Payment::class, 'confirmTransfer'])->name('payment.confirm');
+Route::post('/payment/confirm/upload', [Payment::class, 'uploadTransferProof'])->name('payment.confirm.upload');
 /*
 |--------------------------------------------------------------------------
 | LaravelLocalization

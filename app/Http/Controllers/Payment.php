@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\File;
 use Barryvdh\DomPDF\Facade\PDF;
+use Carbon\Carbon;
 
 use App\Models\Event;
 use App\Models\Payment as ModelsPayment;
@@ -17,6 +18,104 @@ use App\Models\Quotation;
 use App\Models\ViewEvents;
 
 class Payment extends Controller {
+    /**
+     * Public transfer confirmation page (from approval email).
+     * Token payload: {event_id:int, email?:string, exp:int}
+     */
+    public function confirmTransfer(Request $request)
+    {
+        $token = (string) $request->query('token', '');
+        if ($token === '') {
+            abort(403, 'Token tidak valid.');
+        }
+
+        try {
+            $payload = json_decode(Crypt::decryptString($token), true, 512, JSON_THROW_ON_ERROR);
+        } catch (\Throwable $e) {
+            abort(403, 'Token tidak valid.');
+        }
+
+        $eventId = (int) ($payload['event_id'] ?? 0);
+        $exp = (int) ($payload['exp'] ?? 0);
+        if ($eventId <= 0 || ($exp > 0 && time() > $exp)) {
+            abort(403, 'Token sudah kedaluwarsa atau tidak valid.');
+        }
+
+        $event = Event::find($eventId);
+        if (!$event) {
+            abort(404, 'Event tidak ditemukan.');
+        }
+
+        $uploadedFileUrl = null;
+        if ($event->payment_id) {
+            $receipt = PaymentReceipt::where('payment_id', $event->payment_id)->first();
+            $uploadedFileUrl = $receipt ? $receipt->img_path : null;
+        }
+
+        $deadlineDays = (int) config('system.status.payment_deadline');
+        $deadlineAt = $event->created_at ? Carbon::parse($event->created_at)->addDays(max($deadlineDays, 0)) : null;
+
+        return view('Pages.Payment.confirm-transfer', [
+            'token' => $token,
+            'event' => $event,
+            'uploadedFileUrl' => $uploadedFileUrl,
+            'deadlineAt' => $deadlineAt,
+        ]);
+    }
+
+    /**
+     * Public upload transfer proof (from approval email).
+     */
+    public function uploadTransferProof(Request $request)
+    {
+        $request->validate([
+            'token' => 'required|string',
+            'paymentProof' => 'required|image|mimes:jpeg,png,jpg|max:2048',
+        ]);
+
+        try {
+            $payload = json_decode(Crypt::decryptString($request->token), true, 512, JSON_THROW_ON_ERROR);
+        } catch (\Throwable $e) {
+            return back()->with('error', 'Token tidak valid.');
+        }
+
+        $eventId = (int) ($payload['event_id'] ?? 0);
+        $exp = (int) ($payload['exp'] ?? 0);
+        if ($eventId <= 0 || ($exp > 0 && time() > $exp)) {
+            return back()->with('error', 'Token sudah kedaluwarsa atau tidak valid.');
+        }
+
+        DB::beginTransaction();
+        try {
+            $paymentId = $this->generatePayment($eventId, 'transfer');
+
+            $receipt = PaymentReceipt::where('payment_id', $paymentId)->first();
+            if ($receipt && File::exists(public_path('assets/images/payment-proof/' . $receipt->img_path))) {
+                File::delete(public_path('assets/images/payment-proof/' . $receipt->img_path));
+            }
+
+            $fileName = Str::random(10) . '_proof.' . $request->file('paymentProof')->extension();
+            $request->file('paymentProof')->move(public_path('assets/images/payment-proof'), $fileName);
+
+            if ($receipt) {
+                $receipt->update(['img_path' => $fileName]);
+            } else {
+                PaymentReceipt::create([
+                    'payment_id' => $paymentId,
+                    'img_path' => $fileName,
+                ]);
+            }
+
+            DB::commit();
+            return redirect()->route('payment.confirm', ['token' => $request->token])
+                ->with('success', 'Bukti pembayaran berhasil diunggah. Tim kami akan melakukan verifikasi.');
+        } catch (\Throwable $e) {
+            DB::rollBack();
+            Log::error('Public upload payment failed: ' . $e->getMessage());
+            return back()->with('error', 'Gagal mengunggah bukti pembayaran. Silakan coba lagi.');
+        }
+    }
+
     public function transferMethod($eventId) {
         // Dekripsi event ID
         $eventId = Crypt::decrypt($eventId);

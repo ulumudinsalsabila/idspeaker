@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Dashboard;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Crypt;
 use Barryvdh\DomPDF\Facade\Pdf;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreReservation;
@@ -224,6 +225,15 @@ class Reservations extends Controller
             // Quotation: rincian per sesi (pembicara + harga) dan total
             $data['quotation'] = $this->buildQuotationFromReservation($data['reservation']);
             if (!empty($data['user']['email'])) {
+                // Public payment confirmation link (tokenized, no login required)
+                $payload = [
+                    'event_id' => (int) $event->event_id,
+                    'email' => (string) $data['user']['email'],
+                    'exp' => now()->addDays(14)->timestamp,
+                ];
+                $token = Crypt::encryptString(json_encode($payload));
+                $data['payment_confirm_url'] = url('/payment/confirm?token=' . urlencode($token));
+
                 $pdfBytes = null;
                 $pdfFilename = null;
                 try {
