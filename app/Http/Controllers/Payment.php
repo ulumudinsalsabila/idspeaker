@@ -12,10 +12,12 @@ use Barryvdh\DomPDF\Facade\PDF;
 use Carbon\Carbon;
 
 use App\Models\Event;
+use App\Models\Guest;
 use App\Models\Payment as ModelsPayment;
 use App\Models\PaymentReceipt;
 use App\Models\Quotation;
 use App\Models\ViewEvents;
+use App\User;
 
 class Payment extends Controller {
     /**
@@ -114,6 +116,180 @@ class Payment extends Controller {
             Log::error('Public upload payment failed: ' . $e->getMessage());
             return back()->with('error', 'Gagal mengunggah bukti pembayaran. Silakan coba lagi.');
         }
+    }
+
+    /**
+     * Public quotation PDF (from approval email / payment confirm page).
+     * Token payload: {event_id:int, email?:string, exp:int}
+     */
+    public function confirmQuotationPdf(Request $request)
+    {
+        $token = (string) $request->query('token', '');
+        if ($token === '') {
+            abort(403, 'Token tidak valid.');
+        }
+
+        try {
+            $payload = json_decode(Crypt::decryptString($token), true, 512, JSON_THROW_ON_ERROR);
+        } catch (\Throwable $e) {
+            abort(403, 'Token tidak valid.');
+        }
+
+        $eventId = (int) ($payload['event_id'] ?? 0);
+        $exp = (int) ($payload['exp'] ?? 0);
+        if ($eventId <= 0 || ($exp > 0 && time() > $exp)) {
+            abort(403, 'Token sudah kedaluwarsa atau tidak valid.');
+        }
+
+        $event = Event::find($eventId);
+        if (!$event) {
+            abort(404, 'Event tidak ditemukan.');
+        }
+
+        $data = $this->buildReservationAndUserDataForPdf($event);
+        $quotation = $this->buildQuotationFromReservationForPdf($data['reservation']);
+
+        $quotationNumber = 'QT-' . now()->format('Y') . '-' . str_pad((string) ($event->event_id ?? 0), 4, '0', STR_PAD_LEFT);
+        $filename = 'Quotation-' . ($event->event_id ?? 'reservation') . '.pdf';
+
+        $pdf = PDF::loadView('pdf.reservation-quotation', [
+            'reservation' => $data['reservation'],
+            'user' => $data['user'],
+            'quotation' => $quotation,
+            'issued_at' => now(),
+            'valid_until' => now()->addDays(30),
+            'quotation_number' => $quotationNumber,
+            'site_title' => option('SiteTitle', 'IDSpeaker') ?: 'IDSpeaker',
+            'company_address' => option('Address', ''),
+            'company_phone' => option('PhoneNumber', ''),
+            'company_email' => option('Email', ''),
+            'company_website' => option('Website', ''),
+            'account_number' => option('BankAccountNumber', ''),
+            'bank_name' => option('BankName', 'BCA a/n Lifeguru'),
+        ])->setPaper('A4', 'portrait');
+
+        // Stream inline so browser can print/save.
+        return $pdf->stream($filename);
+    }
+
+    protected function buildReservationAndUserDataForPdf(Event $event): array
+    {
+        $event->load([
+            'eventCategory',
+            'schedules' => function ($q) {
+                $q->orderBy('date')->orderBy('time_start');
+            },
+            'schedules.topic',
+            'schedules.speakers' => function ($q) {
+                $q->orderBy('priority');
+            },
+            'schedules.speakers.speaker.topics',
+            'schedules.speakers.speaker.user',
+        ]);
+
+        $reservation = [
+            'event_name' => $event->event_name,
+            'event_category_name' => $event->eventCategory ? $event->eventCategory->event_category_name : '-',
+            'description' => $event->description ?? '-',
+            'price' => (int) $event->price,
+            'schedules' => [],
+        ];
+
+        foreach ($event->schedules as $schedule) {
+            $speakersArray = [];
+            foreach ($schedule->speakers as $ss) {
+                $sp = $ss->speaker;
+                $expertise = $sp && $sp->relationLoaded('topics') && $sp->topics
+                    ? $sp->topics->pluck('topic_name')->implode(', ')
+                    : ($sp->profession ?? '-');
+                $company = $sp && $sp->relationLoaded('user') && $sp->user
+                    ? $sp->user->fullname
+                    : ($sp->profession ?? 'Personal');
+                if (empty($company) || $company === ($sp->speaker_name ?? '')) {
+                    $company = 'Personal';
+                }
+                $speakersArray[] = [
+                    'speaker_id' => $sp ? $sp->speaker_id : 0,
+                    'name' => $sp ? $sp->speaker_name : '-',
+                    'expertise' => $expertise,
+                    'company' => $company,
+                    'price' => (int) $ss->price,
+                    'priority' => (int) $ss->priority,
+                ];
+            }
+
+            $reservation['schedules'][] = [
+                'session_name' => $schedule->session_name,
+                'is_offline' => (int) $schedule->is_offline,
+                'address' => $schedule->address ?? '',
+                'date' => $schedule->date,
+                'time_start' => $schedule->time_start ? Carbon::parse($schedule->time_start)->format('H:i') : '',
+                'time_end' => $schedule->time_end ? Carbon::parse($schedule->time_end)->format('H:i') : '',
+                'topic_name' => $schedule->topic ? $schedule->topic->topic_name : '-',
+                'speakers' => $speakersArray,
+            ];
+        }
+
+        $userName = '—';
+        $userEmail = '';
+        $userPhone = '';
+        $uid = $event->user_reservation_id;
+        if ($uid) {
+            if (is_numeric($uid)) {
+                $userModel = User::find($uid);
+                $userName = $userModel ? $userModel->fullname : $uid;
+                $userEmail = $userModel ? ($userModel->email ?? '') : '';
+                $userPhone = $userModel ? ($userModel->phone_number ?? '') : '';
+            } else {
+                $guest = Guest::find($uid);
+                $userName = $guest ? $guest->guest_name : $uid;
+                $userEmail = $guest ? ($guest->email ?? '') : '';
+                $userPhone = $guest ? ($guest->phone_number ?? '') : '';
+            }
+        }
+
+        $user = [
+            'name' => $userName,
+            'email' => $userEmail,
+            'phone_number' => $userPhone,
+        ];
+
+        return ['reservation' => $reservation, 'user' => $user];
+    }
+
+    protected function buildQuotationFromReservationForPdf(array $reservation): array
+    {
+        $items = [];
+        $grandTotal = 0;
+
+        foreach (($reservation['schedules'] ?? []) as $index => $schedule) {
+            $lines = [];
+            $subtotal = 0;
+            foreach (($schedule['speakers'] ?? []) as $speaker) {
+                $price = (int) ($speaker['price'] ?? 0);
+                $subtotal += $price;
+                $lines[] = [
+                    'speaker_name' => $speaker['name'] ?? '-',
+                    'priority' => (int) ($speaker['priority'] ?? 1),
+                    'price' => $price,
+                ];
+            }
+            $grandTotal += $subtotal;
+            $items[] = [
+                'session_index' => $index + 1,
+                'session_name' => $schedule['session_name'] ?? '-',
+                'topic_name' => $schedule['topic_name'] ?? '-',
+                'lines' => $lines,
+                'subtotal' => $subtotal,
+            ];
+        }
+
+        $total = (int) ($reservation['price'] ?? 0);
+        if ($total <= 0 && $grandTotal > 0) {
+            $total = $grandTotal;
+        }
+
+        return ['items' => $items, 'total' => $total];
     }
 
     public function transferMethod($eventId) {

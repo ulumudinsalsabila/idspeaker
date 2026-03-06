@@ -81,6 +81,7 @@ Route::get('/status', [PaymentPaypal::class, 'getPaymentStatus']);
 */
 Route::get('/payment/confirm', [Payment::class, 'confirmTransfer'])->name('payment.confirm');
 Route::post('/payment/confirm/upload', [Payment::class, 'uploadTransferProof'])->name('payment.confirm.upload');
+Route::get('/payment/confirm/quotation', [Payment::class, 'confirmQuotationPdf'])->name('payment.confirm.quotation');
 /*
 |--------------------------------------------------------------------------
 | LaravelLocalization

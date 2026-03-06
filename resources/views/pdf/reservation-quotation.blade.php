@@ -7,6 +7,10 @@
     <style>
         /* DomPDF-friendly (no flex/grid). Inspired by provided template. */
         * { box-sizing: border-box; }
+        @page {
+            /* Keep original look (padding/border) but allow footer space. */
+            margin: 14mm 12mm 18mm 0mm; /* top right bottom left */
+        }
         :root {
             --ink: #0d0d0d;
             --ink-light: #4a4a4a;
@@ -26,19 +30,20 @@
         }
         .page {
             width: 100%;
-            padding: 26px 28px;
+            padding: 26px 28px 22px 28px;
             border: 1px solid #e5e7eb;
         }
         .layout {
             width: 100%;
             border-collapse: collapse;
+            table-layout: auto;
         }
         .accent {
             width: 6px;
             background: var(--accent);
         }
         .content {
-            padding-left: 18px;
+            padding-left: 16px;
         }
         .doc-header {
             width: 100%;
@@ -116,6 +121,7 @@
             width: 100%;
             border-collapse: collapse;
             margin-top: 6px;
+            table-layout: auto;
         }
         .table thead th {
             font-size: 9px;
@@ -134,6 +140,8 @@
             vertical-align: top;
             font-family: var(--serif);
             font-size: 14px;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
         }
         .table tbody td.right { text-align: right; }
         .item-desc {
@@ -246,6 +254,7 @@
             border-top: 1px solid #ede8df;
             margin-top: 16px;
             padding-top: 12px;
+            position: static;
         }
         .footer-text {
             font-family: var(--sans);
@@ -260,8 +269,8 @@
     @php
         $site = $site_title ?? 'IDSpeaker';
         $qNo = $quotation_number ?? '';
-        $issued = isset($issued_at) ? \\Carbon\\Carbon::parse($issued_at) : null;
-        $until = isset($valid_until) ? \\Carbon\\Carbon::parse($valid_until) : null;
+        $issued = isset($issued_at) ? \Carbon\Carbon::parse($issued_at) : null;
+        $until = isset($valid_until) ? \Carbon\Carbon::parse($valid_until) : null;
         $subtotal = (int) (($quotation['total'] ?? 0));
         $rows = [];
         foreach (($quotation['items'] ?? []) as $item) {
@@ -422,12 +431,25 @@
                                 @if(!empty($company_email)) · {{ $company_email }} @endif
                                 @if(!empty($company_phone)) · {{ $company_phone }} @endif
                             </td>
-                            <td class="footer-text right">Page 1 of 1</td>
+                            <td class="footer-text right">&nbsp;</td>
                         </tr>
                     </table>
                 </td>
             </tr>
         </table>
     </div>
+
+    <script type="text/php">
+        // Use DomPDF footer text so long tables don't get "cut off".
+        if (isset($pdf) && isset($fontMetrics)) {
+            $text = "Page {PAGE_NUM} of {PAGE_COUNT}";
+            $size = 9;
+            $font = $fontMetrics->get_font("Helvetica", "normal");
+            $width = $fontMetrics->get_text_width($text, $font, $size);
+            $x = $pdf->get_width() - $width - 28;
+            $y = $pdf->get_height() - 18;
+            $pdf->page_text($x, $y, $text, $font, $size, array(74/255, 74/255, 74/255));
+        }
+    </script>
 </body>
 </html>
