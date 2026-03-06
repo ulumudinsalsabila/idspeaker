@@ -145,13 +145,12 @@
                 <button type="button" class="btn-close" id="close-confirm" data-bs-dismiss="modal" data-target="{{ url('/') }}" aria-label="Close"><i class="fa fa-times" style="font-size: 13pt;"></i></button>
             </div>
             <div class="modal-body">
-                <p>
-                Anda memiliki draft acara yang belum tersimpan. Apakah Anda ingin menghapus draft saat ini dan menggantinya dengan paket program yang baru dipilih?
-                </p>
+                <p class="mb-2">Anda memiliki draft acara yang belum tersimpan.</p>
+                <p class="mb-0">Draft saat ini akan <strong>digantikan</strong> dengan data paket program yang dipilih. Lanjutkan?</p>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-line" data-bs-dismiss="modal">Batal</button>
-                <button type="button" class="btn btn-solid btn-confirm-package">Konfirmasi</button>
+                <button type="button" class="btn btn-solid btn-confirm-package">Ya, ganti dengan paket ini</button>
             </div>
         </div>
     </div>

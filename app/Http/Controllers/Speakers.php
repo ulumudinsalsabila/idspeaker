@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use Auth;
 use App\Models\ViewSpeaker;
 use App\Models\ViewEvents;
+use App\Models\Speaker;
 use App\Models\Category;
 use App\Models\Topic;
 
@@ -115,8 +116,9 @@ class Speakers extends Controller
 							->distinct()
 							->get();
 		$limitPackage = 3;
+		$speakerPrice = Speaker::where('speaker_id', $speaker->speaker_id)->value('base_price') ?? 0;
 
-	    return view('Pages.Speakers.show', compact('speaker', 'randomSpeakers', 'packagePrograms', 'limitPackage', 'eventId'));
+	    return view('Pages.Speakers.show', compact('speaker', 'randomSpeakers', 'packagePrograms', 'limitPackage', 'eventId', 'speakerPrice'));
 	}
 
 	public function search(Request $request) {

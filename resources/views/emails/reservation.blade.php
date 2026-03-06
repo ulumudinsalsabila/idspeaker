@@ -1,118 +1,105 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Konfirmasi Reservasi — {{ option('SiteTitle', 'IDSpeaker') }}</title>
 </head>
 
-<body style="font-family: Arial, sans-serif;color: #333;background-color: #f2f2f2;margin: 0;padding: 0;">
-    <div class="">
+<body style="font-family: Arial, sans-serif; color: #334155; background-color: #f1f5f9; margin: 0; padding: 0;">
+    <div style="min-height: 100%; padding: 24px 16px;">
         <!-- Header -->
-        <div class="content" style="padding: 0;">
-            <div class="header" style="text-align: center;padding: 1.5em;">
-                <img src="https://life-coach.id/assets/images/logo.png" alt="Lifeguru Logo" style="max-width: 170px;">
+        <div style="text-align: center; padding: 24px 16px; background-color: #fff; border-radius: 8px; margin-bottom: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.06);">
+            <img src="{{ asset(option('logo', 'assets/images/logo.png')) }}" alt="{{ option('SiteTitle', 'IDSpeaker') }}" style="max-width: 160px; height: auto; display: block; margin: 0 auto;">
+        </div>
+
+        <!-- Intro -->
+        <div style="width: 100%; margin: 0 auto; background-color: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.06); margin-bottom: 20px;">
+            <div style="padding: 28px 24px; border-left: 4px solid #dc2626;">
+                @if($isUpdate)
+                <h1 style="margin: 0 0 12px 0; font-size: 20px; color: #1e293b; font-weight: 600;">Reservasi Anda Telah Diperbarui</h1>
+                <p style="margin: 0 0 8px 0; font-size: 14px; color: #475569; line-height: 1.6;">Yth. <strong>{{ $user['name'] }}</strong>,</p>
+                <p style="margin: 0; font-size: 14px; color: #475569; line-height: 1.6;">Pembaruan data reservasi Anda telah kami terima. Berikut ringkasan reservasi yang tercatat dalam sistem kami.</p>
+                @else
+                <h1 style="margin: 0 0 12px 0; font-size: 20px; color: #1e293b; font-weight: 600;">Reservasi Anda Akan Kami Tinjau</h1>
+                <p style="margin: 0 0 8px 0; font-size: 14px; color: #475569; line-height: 1.6;">Yth. <strong>{{ $user['name'] }}</strong>,</p>
+                <p style="margin: 0 0 12px 0; font-size: 14px; color: #475569; line-height: 1.6;">Terima kasih telah mempercayakan acara Anda kepada kami. Reservasi yang Anda kirimkan telah kami terima dan sedang dalam proses peninjauan.</p>
+                <p style="margin: 0; font-size: 13px; color: #64748b; line-height: 1.5;"><strong>Langkah selanjutnya:</strong> Tim kami akan memverifikasi ketersediaan pembicara dan mengirimkan konfirmasi serta panduan pembayaran ke email ini dalam waktu 1–2 hari kerja.</p>
+                @endif
             </div>
         </div>
 
-        <!-- Content -->
-        <div class="content" style="padding: 0;">
-            <div class="container" style="max-width: 45%;margin: 0 auto;background-color: #fff;border-radius: 8px;overflow: hidden;box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);margin-bottom: 20px;">
-                <div class="booking-content" style="padding: 1.5em;border-radius: 3px;box-shadow: inset 0px 7px 0px 0px #f76363;font-size: 11pt;color: #555;line-height: 1.6;text-align: center;">
-                    @if($isUpdate)
-                    <h2 style="margin: 0;color: #f76363;margin-bottom: 1em;text-align: center;">Reservasi Anda Telah Diperbarui</h2>
-                    <p style="padding: 0;margin: 0 0 0.5em 0;">Halo <strong>{{ $user['name'] }}</strong>,</p>
-                    <p style="padding: 0;margin: 0 0 0.5em 0;">Kami telah mendeteksi adanya pembaruan data pada reservasi Anda dengan detail sebagai berikut.</p>
-                    @else
-                    <h2 style="margin: 0;color: #f76363;margin-bottom: 1em;text-align: center;">Reservasi Anda akan kami tinjau</h2>
-                    <p style="padding: 0;margin: 0 0 0.5em 0;">Halo <strong>{{ $user['name'] }}</strong>,</p>
-                    <p style="padding: 0;margin: 0 0 0.5em 0;">Terima kasih telah melakukan reservasi di platform kami. Kami akan segera meninjau reservasi Anda dengan detail sebagai berikut.</p>
-                    @endif
-                    <!-- Button untuk link ke reservasi saya. Lihat, edit, dan batalkan untuk user login -->
-                    <!-- <a href="#" class="button" style="display: inline-block;padding: 10px 20px;background-color: #f76363;color: #fff;text-decoration: none;border-radius: 4px;font-weight: bold;margin-top: 1em;">Reservasi Saya</a> -->
-                </div>
-            </div>
-
-            <div class="container" style="max-width: 45%;margin: 0 auto;background-color: #fff;border-radius: 8px;overflow: hidden;box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);margin-bottom: 20px;"> 
-                <div class="booking-info" style="padding: 1.5em;border-radius: 8px;">
-                    <h2 style="margin: 0 0 10px;font-size: 18px;color: #333;">Detail Reservasi</h2>
-                    <table class="reservation-detail" cellspacing="0" style="font-size: 14px;color: #333333;line-height: 1.6;">
+            <!-- Detail Reservasi -->
+            <div style="width: 100%; margin: 0 auto; background-color: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.06); margin-bottom: 20px;">
+                <div style="padding: 24px;">
+                    <h2 style="margin: 0 0 16px 0; font-size: 17px; color: #1e293b; font-weight: 600;">Detail Reservasi</h2>
+                    <p style="margin: 0 0 16px 0; font-size: 13px; color: #64748b; line-height: 1.5;">Ringkasan acara dan jadwal yang Anda reservasi.</p>
+                    <table class="reservation-detail" cellspacing="0" cellpadding="0" border="0" style="width: 100%;font-size: 14px;color: #333333;line-height: 1.6;border-collapse: collapse;">
                         <tbody>
                             <tr>
-                                <td style="border-bottom: 1px solid #DCDEE1;padding: 1em 0;vertical-align: top;color: #737373;width: 10em;">Nama Acara</td>
-                                <td style="border-bottom: 1px solid #DCDEE1;padding: 1em 0;vertical-align: top;color: #000;">&nbsp;</td>
-                                <td style="border-bottom: 1px solid #DCDEE1;padding: 1em 0;vertical-align: top;color: #000;">{{ $reservation['event_name'] }}</td>
+                                <td style="border-bottom: 1px solid #DCDEE1;padding: 0.6em 0.5em 0.6em 0;vertical-align: top;color: #737373;width: 9em;">Nama Acara</td>
+                                <td style="border-bottom: 1px solid #DCDEE1;padding: 0.6em 0;vertical-align: top;color: #000;">{{ $reservation['event_name'] }}</td>
                             </tr>
                             <tr>
-                                <td style="border-bottom: 1px solid #DCDEE1;padding: 1em 0;vertical-align: top;color: #737373;width: 10em;">Bidang Acara</td>
-                                <td style="border-bottom: 1px solid #DCDEE1;padding: 1em 0;vertical-align: top;color: #000;">&nbsp;</td>
-                                <td style="border-bottom: 1px solid #DCDEE1;padding: 1em 0;vertical-align: top;color: #000;">{{ $reservation['event_category_name'] }}</td>
-                            </tr>
-                            <tr class="end-session">
-                                <td style="border-bottom: none;padding: 1em 0;vertical-align: top;color: #737373;width: 10em;">Deskripsi</td>
-                                <td style="border-bottom: none;padding: 1em 0;vertical-align: top;color: #000;">&nbsp;</td>
-                                <td style="border-bottom: none;padding: 1em 0;vertical-align: top;color: #000;">{{ $reservation['description'] ?? '' }}</td>
+                                <td style="border-bottom: 1px solid #DCDEE1;padding: 0.6em 0.5em 0.6em 0;vertical-align: top;color: #737373;">Bidang Acara</td>
+                                <td style="border-bottom: 1px solid #DCDEE1;padding: 0.6em 0;vertical-align: top;color: #000;">{{ $reservation['event_category_name'] }}</td>
                             </tr>
                             <tr>
-                                <td colspan="3" class="text-jadwal" style="border-bottom: none;padding: 1em 0;vertical-align: top;color: #333333;width: 10em;font-weight: bold;font-size: 11pt;padding-top: 2em;padding-bottom: 0;">
-                                    Jadwal Acara
-                                </td>
+                                <td style="border-bottom: 1px solid #DCDEE1;padding: 0.6em 0.5em 0.6em 0;vertical-align: top;color: #737373;">Deskripsi</td>
+                                <td style="border-bottom: 1px solid #DCDEE1;padding: 0.6em 0;vertical-align: top;color: #000;">{{ $reservation['description'] ?? '-' }}</td>
+                            </tr>
+                            <tr>
+                                <td colspan="2" style="border-bottom: none;padding: 1em 0 0.3em 0;vertical-align: top;color: #333;font-weight: bold;font-size: 11pt;">Jadwal Acara</td>
                             </tr>
                             @foreach($reservation['schedules'] as $index => $schedule)
                             <tr>
-                                <td colspan="3" class="text-session" style="border-bottom: none;padding: 1em 0;vertical-align: top;color: #333333;width: 10em;font-weight: bold;padding-bottom: 0;">Sesi {{ $index+1 }}</td>
+                                <td colspan="2" style="border-bottom: none;padding: 0.5em 0 0.2em 0;vertical-align: top;color: #333;font-weight: bold;font-size: 10pt;">Sesi {{ $index + 1 }}</td>
                             </tr>
                             <tr>
-                                <td style="border-bottom: 1px solid #DCDEE1;padding: 1em 0;vertical-align: top;color: #737373;width: 10em;">Topik</td>
-                                <td style="border-bottom: 1px solid #DCDEE1;padding: 1em 0;vertical-align: top;color: #000;">&nbsp;</td>
-                                <td style="border-bottom: 1px solid #DCDEE1;padding: 1em 0;vertical-align: top;color: #000;">{{ $schedule['topic_name'] }}</td>
+                                <td style="border-bottom: 1px solid #DCDEE1;padding: 0.6em 0.5em 0.6em 0;vertical-align: top;color: #737373;">Topik</td>
+                                <td style="border-bottom: 1px solid #DCDEE1;padding: 0.6em 0;vertical-align: top;color: #000;">{{ $schedule['topic_name'] }}</td>
                             </tr>
                             <tr>
-                                <td style="border-bottom: 1px solid #DCDEE1;padding: 1em 0;vertical-align: top;color: #737373;width: 10em;">Judul Sesi</td>
-                                <td style="border-bottom: 1px solid #DCDEE1;padding: 1em 0;vertical-align: top;color: #000;">&nbsp;</td>
-                                <td style="border-bottom: 1px solid #DCDEE1;padding: 1em 0;vertical-align: top;color: #000;">{{ $schedule['session_name'] }}</td>
+                                <td style="border-bottom: 1px solid #DCDEE1;padding: 0.6em 0.5em 0.6em 0;vertical-align: top;color: #737373;">Judul Sesi</td>
+                                <td style="border-bottom: 1px solid #DCDEE1;padding: 0.6em 0;vertical-align: top;color: #000;">{{ $schedule['session_name'] }}</td>
                             </tr>
                             <tr>
-                                <td style="border-bottom: 1px solid #DCDEE1;padding: 1em 0;vertical-align: top;color: #737373;width: 10em;">Tipe</td>
-                                <td style="border-bottom: 1px solid #DCDEE1;padding: 1em 0;vertical-align: top;color: #000;">&nbsp;</td>
-                                <td style="border-bottom: 1px solid #DCDEE1;padding: 1em 0;vertical-align: top;color: #000;">{{ $schedule['is_offline'] == true ? 'Offline' : 'Online' }}</td>
+                                <td style="border-bottom: 1px solid #DCDEE1;padding: 0.6em 0.5em 0.6em 0;vertical-align: top;color: #737373;">Tipe</td>
+                                <td style="border-bottom: 1px solid #DCDEE1;padding: 0.6em 0;vertical-align: top;color: #000;">{{ isset($schedule['is_offline']) && $schedule['is_offline'] == 1 ? 'Offline' : 'Online' }}</td>
                             </tr>
-                            @if($schedule['is_offline'])
+                            @if(isset($schedule['is_offline']) && $schedule['is_offline'])
                             <tr>
-                                <td style="border-bottom: 1px solid #DCDEE1;padding: 1em 0;vertical-align: top;color: #737373;width: 10em;">Alamat</td>
-                                <td style="border-bottom: 1px solid #DCDEE1;padding: 1em 0;vertical-align: top;color: #000;">&nbsp;</td>
-                                <td style="border-bottom: 1px solid #DCDEE1;padding: 1em 0;vertical-align: top;color: #000;">{{ $schedule['address'] }}</td>
+                                <td style="border-bottom: 1px solid #DCDEE1;padding: 0.6em 0.5em 0.6em 0;vertical-align: top;color: #737373;">Alamat</td>
+                                <td style="border-bottom: 1px solid #DCDEE1;padding: 0.6em 0;vertical-align: top;color: #000;">{{ $schedule['address'] ?? '-' }}</td>
                             </tr>
                             @endif
                             <tr>
-                                <td style="border-bottom: 1px solid #DCDEE1;padding: 1em 0;vertical-align: top;color: #737373;width: 10em;">Tanggal</td>
-                                <td style="border-bottom: 1px solid #DCDEE1;padding: 1em 0;vertical-align: top;color: #000;">&nbsp;</td>
-                                <td style="border-bottom: 1px solid #DCDEE1;padding: 1em 0;vertical-align: top;color: #000;">{{ \Carbon\Carbon::parse($schedule['date'])->locale('id')->isoFormat('D MMMM YYYY') }}</td>
+                                <td style="border-bottom: 1px solid #DCDEE1;padding: 0.6em 0.5em 0.6em 0;vertical-align: top;color: #737373;">Tanggal</td>
+                                <td style="border-bottom: 1px solid #DCDEE1;padding: 0.6em 0;vertical-align: top;color: #000;">{{ \Carbon\Carbon::parse($schedule['date'])->locale('id')->isoFormat('D MMMM YYYY') }}</td>
                             </tr>
                             <tr>
-                                <td style="border-bottom: 1px solid #DCDEE1;padding: 1em 0;vertical-align: top;color: #737373;width: 10em;">Waktu</td>
-                                <td style="border-bottom: 1px solid #DCDEE1;padding: 1em 0;vertical-align: top;color: #000;">&nbsp;</td>
-                                <td style="border-bottom: 1px solid #DCDEE1;padding: 1em 0;vertical-align: top;color: #000;">{{ $schedule['time_start'] }} - {{ $schedule['time_end'] }}</td>
+                                <td style="border-bottom: 1px solid #DCDEE1;padding: 0.6em 0.5em 0.6em 0;vertical-align: top;color: #737373;">Waktu</td>
+                                <td style="border-bottom: 1px solid #DCDEE1;padding: 0.6em 0;vertical-align: top;color: #000;">{{ $schedule['time_start'] }} - {{ $schedule['time_end'] }}</td>
                             </tr>
-                            <tr class="end-session">
-                                <td style="border-bottom: none;padding: 1em 0;vertical-align: top;color: #737373;width: 10em;">Pembicara</td>
-                                <td style="border-bottom: none;padding: 1em 0;vertical-align: top;color: #000;">&nbsp;</td>
-                                <td style="border-bottom: none;padding: 1em 0;vertical-align: top;color: #000;">
-                                    <table class="speaker-detail" cellspacing="0" cellpadding="0" style="font-size: 14px;color: #000;line-height: 1.6;">
+                            <tr>
+                                <td style="border-bottom: none;padding: 0.6em 0.5em 0.6em 0;vertical-align: top;color: #737373;">Pembicara</td>
+                                <td style="border-bottom: none;padding: 0.6em 0 1em 0;vertical-align: top;color: #000;">
+                                    <table class="speaker-detail" cellspacing="0" cellpadding="0" border="0" style="width: 100%;font-size: 12px;color: #000;line-height: 1.5;border-collapse: collapse;border: 1px solid #DCDEE1;">
                                         <tr>
-                                            <td style="width: 6em;vertical-align: top;padding: 0.5em 1em;background-color: #ebebeb;font-size: 10pt; color: #fff; background-color: #919191;">Prioritas</td>
-                                            <td style="width: 7em;vertical-align: top;padding: 0.5em 1em;background-color: #ebebeb;font-size: 10pt; color: #fff; background-color: #919191;">Nama</td>
-                                            <td style="vertical-align: top;padding: 0.5em 1em;background-color: #ebebeb;font-size: 10pt; color: #fff; background-color: #919191;">Keahlian</td>
-                                            <td style="width: 6em;vertical-align: top;padding: 0.5em 1em;background-color: #ebebeb;font-size: 10pt; color: #fff; background-color: #919191;">Institusi</td>
-                                            <td style="vertical-align: top;padding: 0.5em 1em;background-color: #ebebeb;font-size: 10pt; color: #fff; background-color: #919191;">Harga</td>
+                                            <th style="padding: 0.5em 0.4em;text-align: left;background-color: #64748b;color: #fff;font-size: 10pt;border: 1px solid #475569;">Prioritas</th>
+                                            <th style="padding: 0.5em 0.4em;text-align: left;background-color: #64748b;color: #fff;font-size: 10pt;border: 1px solid #475569;">Nama</th>
+                                            <th style="padding: 0.5em 0.4em;text-align: left;background-color: #64748b;color: #fff;font-size: 10pt;border: 1px solid #475569;">Keahlian</th>
+                                            <th style="padding: 0.5em 0.4em;text-align: left;background-color: #64748b;color: #fff;font-size: 10pt;border: 1px solid #475569;">Institusi</th>
+                                            <th style="padding: 0.5em 0.4em;text-align: left;background-color: #64748b;color: #fff;font-size: 10pt;border: 1px solid #475569;">Harga</th>
                                         </tr>
                                         @foreach($schedule['speakers'] as $speaker)
                                         <tr>
-                                            <td style="vertical-align: top;padding: 0.5em 1em;background-color: #ebebeb;font-size: 10pt;">@if($speaker['priority'] == 1) Utama @else Pengganti {{ $speaker['priority'] - 1 }} @endif</td>
-                                            <td style="vertical-align: top;padding: 0.5em 1em;background-color: #ebebeb;font-size: 10pt;">{{ $speaker['name'] }}</td>
-                                            <td style="vertical-align: top;padding: 0.5em 1em;background-color: #ebebeb;font-size: 10pt;">{{ $speaker['expertise'] }}</td>
-                                            <td style="vertical-align: top;padding: 0.5em 1em;background-color: #ebebeb;font-size: 10pt;">@if($speaker['company'] == $speaker['name']) Personal @else {{ $speaker['company'] }} @endif</td>
-                                            <td style="vertical-align: top;padding: 0.5em 1em;background-color: #ebebeb;font-size: 10pt;">{{ 'Rp' . number_format($speaker['price'], 0, ',', '.') }}</td>
+                                            <td style="padding: 0.5em 0.4em;border: 1px solid #DCDEE1;background-color: #f8fafc;">@if($speaker['priority'] == 1) Utama @else Pengganti {{ ($speaker['priority'] ?? 1) - 1 }} @endif</td>
+                                            <td style="padding: 0.5em 0.4em;border: 1px solid #DCDEE1;background-color: #f8fafc;">{{ $speaker['name'] ?? '-' }}</td>
+                                            <td style="padding: 0.5em 0.4em;border: 1px solid #DCDEE1;background-color: #f8fafc;">{{ $speaker['expertise'] ?? '-' }}</td>
+                                            <td style="padding: 0.5em 0.4em;border: 1px solid #DCDEE1;background-color: #f8fafc;">@if(empty($speaker['company']) || (isset($speaker['company']) && $speaker['company'] == ($speaker['name'] ?? ''))) Personal @else {{ $speaker['company'] }} @endif</td>
+                                            <td style="padding: 0.5em 0.4em;border: 1px solid #DCDEE1;background-color: #f8fafc;">{{ 'Rp' . number_format($speaker['price'] ?? 0, 0, ',', '.') }}</td>
                                         </tr>
                                         @endforeach
                                     </table>
@@ -124,37 +111,27 @@
                 </div>
             </div>
 
-            <!-- Pricing Information -->
-            <div class="container" style="max-width: 45%;margin: 0 auto;background-color: #fff;border-radius: 8px;overflow: hidden;box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);margin-bottom: 20px;"> 
-                <div class="policy" style="padding: 1.5em;border-radius: 8px;">
-                    <h3 style="font-size: 18px;margin: 0 0 10px;color: #333;">Pembayaran</h3>
-                    <p style="padding: 0;margin: 0 0 0.5em 0;font-size: 14px;color: #333333;line-height: 1.6;"><strong>Estimasi biaya:</strong> Rp1.000.000</p>
-                    <p style="padding: 0;margin: 0 0 0.5em 0;font-size: 14px;color: #333333;line-height: 1.6;">Kami akan mengirimkan panduan pembayaran setelah pembicara mengonfirmasi reservasi Anda.</p>
-                    <p style="padding: 0;margin: 0 0 0.5em 0;font-size: 14px;color: #333333;line-height: 1.6;"><strong>Estimasi biaya</strong> adalah perkiraan total yang mencakup tarif pembicara utama dan PPN. 
-                        Apabila pembicara utama tidak tersedia, maka total pembayaran akan disesuaikan 
-                        berdasarkan tarif pembicara pengganti.</p>
+            <!-- Pembayaran -->
+            <div style="width: 100%; margin: 0 auto; background-color: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.06); margin-bottom: 20px;">
+                <div style="padding: 24px;">
+                    <h2 style="margin: 0 0 12px 0; font-size: 17px; color: #1e293b; font-weight: 600;">Informasi Pembayaran</h2>
+                    <p style="margin: 0 0 8px 0; font-size: 14px; color: #475569; line-height: 1.6;"><strong>Estimasi biaya:</strong> {{ isset($reservation['price']) && $reservation['price'] > 0 ? 'Rp ' . number_format($reservation['price'], 0, ',', '.') : 'Akan dikonfirmasi setelah ketersediaan pembicara disetujui.' }}</p>
+                    <p style="margin: 0; font-size: 13px; color: #64748b; line-height: 1.6;">Panduan pembayaran akan kami kirimkan melalui email setelah reservasi dikonfirmasi. Estimasi di atas mencakup tarif pembicara utama dan PPN; jika menggunakan pembicara pengganti, total akan disesuaikan.</p>
                 </div>
             </div>
 
-            <!-- Cancellation Policy -->
-            <div class="container" style="max-width: 45%;margin: 0 auto;background-color: #fff;border-radius: 8px;overflow: hidden;box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);margin-bottom: 20px;"> 
-                <div class="policy" style="padding: 1.5em;border-radius: 8px;">
-                    <h3 style="font-size: 18px;margin: 0 0 10px;color: #333;">Kebijakan Pembatalan</h3>
-                    <p style="padding: 0;margin: 0 0 0.5em 0;font-size: 14px;color: #333333;line-height: 1.6;">
-                        Jika Anda perlu membatalkan reservasi, Anda dapat menghubungi admin kami melalui WhatsApp. Silakan klik tautan berikut untuk memulai percakapan: 
-                        <a class="highlight" href="wa.me/+62895411149046" style="color: #f76363;">Hubungi Admin di WhatsApp</a>.</p>
-                    <!-- Kebijakan untuk user login -->
-                    <!-- <p style="padding: 0;margin: 0 0 0.5em 0;font-size: 14px;color: #333333;line-height: 1.6;">Anda dapat membatalkan reservasi langsung melalui aplikasi selama status reservasi masih 
-                        <strong>Requested</strong> atau <strong>On Process</strong>.</p> 
-                    <p style="padding: 0;margin: 0 0 0.5em 0;font-size: 14px;color: #333333;line-height: 1.6;">Apabila status reservasi telah melewati tahap <strong>On Process</strong>, 
-                        Anda dapat mengajukan pembatalan dengan menghubungi admin melalui WhatsApp di <a class="highlight" href="wa.me/+62895411149046" style="color: #f76363;">+62 895 4111 49046</a>.</p> -->
+            <!-- Kebijakan Pembatalan -->
+            <div style="width: 100%; margin: 0 auto; background-color: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.06); margin-bottom: 20px;">
+                <div style="padding: 24px;">
+                    <h2 style="margin: 0 0 12px 0; font-size: 17px; color: #1e293b; font-weight: 600;">Pembatalan</h2>
+                    <p style="margin: 0; font-size: 13px; color: #475569; line-height: 1.6;">Untuk membatalkan atau mengubah reservasi, silakan hubungi tim kami melalui WhatsApp: <a href="{{ option('WhatsApp', 'https://wa.me/62895411149046') }}" style="color: #dc2626; text-decoration: none; font-weight: 500;">Hubungi via WhatsApp</a>.</p>
                 </div>
             </div>
         </div>
 
         <!-- Footer -->
-        <div class="footer" style="text-align: center;padding: 15px;font-size: 12px;color: #666;">
-            <p style="padding: 0;margin: 0 0 0.5em 0;">&copy; 2024 Lifeguru. Hak cipta dilindungi.</p>
+        <div style="text-align: center; padding: 20px 16px; font-size: 12px; color: #94a3b8;">
+            <p style="margin: 0;">&copy; {{ date('Y') }} {{ option('SiteTitle', 'IDSpeaker') }}. Semua hak dilindungi.</p>
         </div>
     </div>
 </body>

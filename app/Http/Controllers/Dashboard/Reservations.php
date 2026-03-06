@@ -105,24 +105,9 @@ class Reservations extends Controller
      */
     public function store(Request $request)
     {
-        // GET validate
-        $request->validate([
-        'Title_en' => 'required',
-        'body_en' => 'required',
-        ]);
-
-        Reservation::create([
-            'Title_id' => $request->Title_id,
-            'Title_en' => $request->Title_en,
-            'Title_fr' => $request->Title_fr,
-            'body_id' => $request->body_id,
-            'body_en' => $request->body_en,
-            'body_fr' => $request->body_fr,
-            'category' => $request->category,
-            'status' => $request->type
-        ]);
-            return redirect()->route('Reservations.index')
-                        ->with('success','Reservation Store successfully.');
+        // Reservasi dibuat dari front (Event Planner / Pilih Paket). Dashboard hanya list & edit.
+        return redirect()->route('Reservations.index')
+            ->with('info', __('Create reservation from the website (Event Planner or Package Program).'));
     }
 
     /**
@@ -150,26 +135,24 @@ class Reservations extends Controller
 
     public function update(Request $request, $slug)
     {
-        // GET Reservation
-        $Reservation = Reservation::where('slug', '=', $slug)->firstOrFail();
-        // GET request
+        $event = Event::where('slug', '=', $slug)->firstOrFail();
         $request->validate([
-        'Title_en' => 'required',
-        'body_en' => 'required',
+            'event_name' => 'required|string|max:255',
+            'description' => 'nullable|string',
+            'event_category_id' => 'required|exists:tbl_event_category,event_category_id',
+            'status_id' => 'required|exists:tbl_status,status_id',
         ]);
 
-        $Reservation->Title_id = $request->input('Title_id');
-        $Reservation->Title_en = $request->input('Title_en');
-        $Reservation->Title_fr = $request->input('Title_fr');
-        $Reservation->body_id = $request->input('body_id');
-        $Reservation->body_en = $request->input('body_en');
-        $Reservation->body_fr = $request->input('body_fr');
-        $Reservation->category = $request->input('category');
-        $Reservation->status = $request->input('status');
-        $Reservation->save();
-        return redirect()->route('Reservations.index')
+        $event->event_name = $request->input('event_name');
+        $event->description = $request->input('description');
+        $event->event_category_id = $request->input('event_category_id');
+        $event->status_id = $request->input('status_id');
+        $event->save();
 
-                        ->with('success','Reservation Updated successfully.');
+        ActivityLog::log('updated', 'reservation', $event->event_id, $event->event_name);
+
+        return redirect()->route('Reservations.index')
+            ->with('success', __('Reservation updated successfully.'));
     }
 
     /**

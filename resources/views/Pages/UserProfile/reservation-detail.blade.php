@@ -130,29 +130,40 @@
                     </div>
                 </div>
                 <hr>
-                <div class="actions">
-                    @if($event['status_id'] < config('system.status.waiting_for_payment'))
-                    <a href="{{ route('user.update-reservation', ['eventId' => $event['encrypted_event_id']]) }}" class="btn btn-line">
-                        Ubah Reservasi
-                    </a>
-                    @endif
-                    @if($event['status_id'] == config('system.status.waiting_for_payment'))
-                    <button class="btn btn-line" id="btn-payment-method">Pembayaran</button>
-                    @elseif($event['status_id'] > config('system.status.waiting_for_payment'))
-                        @if($event['payment_method'] == 'transfer')
+                <div class="reservation-detail-actions">
+                    <p class="reservation-detail-next-step text-muted small mb-2">
+                        @if($event['status_id'] < config('system.status.waiting_for_payment'))
+                            Langkah berikutnya: lengkapi rancangan lalu submit, atau tunggu admin mengubah status ke &quot;Menunggu pembayaran&quot;.
+                        @elseif($event['status_id'] == config('system.status.waiting_for_payment'))
+                            Langkah berikutnya: lakukan pembayaran lalu upload bukti transfer di bawah.
+                        @else
+                            Pembayaran telah diproses. Hubungi admin jika ada pertanyaan.
+                        @endif
+                    </p>
+                    <div class="actions d-flex flex-wrap gap-2">
+                        @if($event['status_id'] < config('system.status.waiting_for_payment'))
+                        <a href="{{ route('user.update-reservation', ['eventId' => $event['encrypted_event_id']]) }}" class="btn btn-solid">
+                            Ubah Reservasi
+                        </a>
+                        @endif
+                        @if($event['status_id'] == config('system.status.waiting_for_payment'))
+                        <button class="btn btn-solid" id="btn-payment-method"><i class="fa fa-credit-card" aria-hidden="true"></i> Pembayaran / Upload Bukti</button>
+                        @elseif($event['status_id'] > config('system.status.waiting_for_payment'))
+                            @if(isset($event['payment_method']) && $event['payment_method'] == 'transfer')
                             <button class="btn btn-line" 
                                 id="btn-receipt" 
                                 data-bs-toggle="modal" 
                                 data-bs-target="#zoomModal">
-                                    Lihat Bukti Pembayaran
+                                <i class="fa fa-file-image-o" aria-hidden="true"></i> Lihat Bukti Pembayaran
                             </button>
-                        @elseif($event['payment_method'] == 'quotation')
+                            @elseif(isset($event['payment_method']) && $event['payment_method'] == 'quotation')
                             <button class="btn btn-line" id="btn-download-quotation" data-url="{{ route('download.quotation', ['eventId' => $event['event_id']]) }}">
-                                Unduh Surat Penawaran
+                                <i class="fa fa-download" aria-hidden="true"></i> Unduh Surat Penawaran
                             </button>
+                            @endif
                         @endif
-                    @endif
-                    <a href="https://wa.me/+62895411149046" target="_blank" class="btn btn-line">Hubungi Admin</a>
+                        <a href="{{ option('WhatsApp', 'https://wa.me/62895411149046') }}" target="_blank" rel="noopener" class="btn btn-line"><i class="fa fa-whatsapp" aria-hidden="true"></i> Hubungi Admin</a>
+                    </div>
                 </div>
             </div>
         </div>

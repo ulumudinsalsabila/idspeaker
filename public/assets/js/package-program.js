@@ -164,15 +164,17 @@ $(document).ready(function() {
             };
 
             response.forEach(function(schedule, index) {
+                var scheduleDate = (schedule.date || schedule.session_date) ? moment(schedule.date || schedule.session_date).format('DD-MM-YYYY') : moment().format('DD-MM-YYYY');
                 formData.schedules[index] = {
                     is_offline: schedule.is_offline,
-                    address: schedule.address,
+                    address: schedule.address || '',
                     topic_id: schedule.topic_id,
                     topic_name: schedule.topic_name,
                     session_id: index,
                     session_name: schedule.session_name,
-                    time_start: moment(schedule.time_start, 'HH:mm:ss').format('HH:mm'),
-                    time_end: moment(schedule.time_end, 'HH:mm:ss').format('HH:mm')
+                    date: scheduleDate,
+                    time_start: schedule.time_start ? moment(schedule.time_start, 'HH:mm:ss').format('HH:mm') : '09:00',
+                    time_end: schedule.time_end ? moment(schedule.time_end, 'HH:mm:ss').format('HH:mm') : '12:00'
                 };
 
                 schedule.speakers.forEach(function(speaker) {

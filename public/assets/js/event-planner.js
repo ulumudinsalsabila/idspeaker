@@ -1,5 +1,67 @@
 let formInitialized = false; // Flag to prevent first-load trigger
+var _epLang = function(key) {
+    return (window.__eventPlannerLang && window.__eventPlannerLang[key]) || '';
+};
+
+/**
+ * Konversi tanggal dari format datepicker (dd/mm/yyyy) ke format backend (d-m-Y).
+ * @param {string} dateStr - Tanggal dari input, e.g. "07/03/2026"
+ * @returns {string} - "07-03-2026" atau as-is jika sudah pakai dash / invalid
+ */
+function epDateToBackend(dateStr) {
+    if (!dateStr || typeof dateStr !== 'string') return dateStr || '';
+    if (dateStr.indexOf('-') !== -1) return dateStr; // sudah d-m-Y
+    var parts = dateStr.trim().split('/');
+    if (parts.length !== 3) return dateStr;
+    return parts.join('-'); // dd/mm/yyyy -> dd-mm-yyyy (d-m-Y)
+}
+
+/**
+ * Normalisasi event.schedules[].date ke format d-m-Y sebelum kirim ke server.
+ */
+function epNormalizeEventDates(event) {
+    if (!event || !event.schedules || !event.schedules.length) return;
+    event.schedules.forEach(function(schedule) {
+        if (schedule.date) schedule.date = epDateToBackend(schedule.date);
+    });
+}
+
+/**
+ * Tampilkan modal konfirmasi (ganti alert/confirm native).
+ * Kompatibel Bootstrap 4 (jQuery) dan Bootstrap 5 (native).
+ * @param {string} message - Teks pesan konfirmasi
+ * @param {function} onConfirm - Callback saat user klik Ya/OK
+ */
+function epShowConfirm(message, onConfirm) {
+    var modalEl = document.getElementById('epConfirmModal');
+    if (!modalEl) return;
+    var msgEl = modalEl.querySelector('.ep-confirm-message');
+    if (msgEl) msgEl.textContent = message || '';
+    window.__epConfirmCallback = onConfirm;
+    if (typeof bootstrap !== 'undefined' && bootstrap.Modal) {
+        bootstrap.Modal.getOrCreateInstance(modalEl).show();
+    } else if ($(modalEl).modal) {
+        $(modalEl).modal('show');
+    }
+}
+
 $(document).ready(function() {
+    // Satu handler untuk modal konfirmasi (Bootstrap 4/5 compatible)
+    $(document).on('click', '#epConfirmModal .ep-confirm-ok', function() {
+        var modalEl = document.getElementById('epConfirmModal');
+        if (modalEl) {
+            if (typeof bootstrap !== 'undefined' && bootstrap.Modal) {
+                var inst = bootstrap.Modal.getInstance(modalEl);
+                if (inst) inst.hide();
+            } else if ($(modalEl).modal) {
+                $(modalEl).modal('hide');
+            }
+        }
+        if (typeof window.__epConfirmCallback === 'function') {
+            window.__epConfirmCallback();
+            window.__epConfirmCallback = null;
+        }
+    });
     let scheduleIndex = 0;
     let isFormDirty = false; // Flag to track if the form is changed
 
@@ -11,13 +73,13 @@ $(document).ready(function() {
     // When the page tries to reload or the user navigates away
     window.onbeforeunload = function(e) {
         if (isFormDirty) {
-            // Custom message for the alert (some browsers may not show this)
-            return 'Perubahan yang belum disimpan akan hilang. Apakah Anda yakin ingin meninggalkan halaman ini?';
+            return _epLang('leavePageUnsaved') || 'Unsaved changes will be lost.';
         }
     };
 
     // Clone the hidden schedule form and reset the fields
     $('.new-schedule').click(function() {
+        epShowConfirm(_epLang('confirmAddSchedule') || 'Add a new session schedule?', function() {
         scheduleIndex++;
 
         var newSchedule = $('.set-schedule-hidden').first().clone().removeClass('set-schedule-hidden').addClass('set-schedule');
@@ -39,21 +101,35 @@ $(document).ready(function() {
         });
 
         newSchedule.hide(); // for animation purpose
-        $('.clone').append(newSchedule); 
+        $('.clone').append(newSchedule);
         newSchedule.slideDown(300);
 
         initEventHandlers(scheduleIndex);
         newSchedule.find('table tbody tr td a').attr('data-session', scheduleIndex);
 
-        if(formInitialized) { // Ketika klik Tambah Jadwal
+        if(formInitialized) {
             for(var priority = 1; priority <= 4; priority++) {
                 $(`#link-${priority}_${scheduleIndex}`).css('display', 'none');
             }
         }
+        updateSessionCounter();
+        });
+    });
+
+    // Simpan Draft — force save to localStorage and show feedback
+    $(document).on('click', '#btn-save-draft', function() {
+        $('#eventForm').trigger('change');
+        $('#text-draft').text(_epLang('draftSaved') || 'Draft tersimpan!');
+        $('.info-saving-draft').fadeIn();
+        setTimeout(function() { $('.info-saving-draft').fadeOut(); }, 2000);
     });
 
     // submit from event planner
-    $('.btn-book').click(function() {
+    $(document).on('click', '.btn-book, #btn-kirim-rancangan', function() {
+        var $btn = $(this);
+        epShowConfirm(_epLang('confirmReservation') || 'Submit this reservation?', function() {
+        var origText = $btn.text();
+        $btn.prop('disabled', true).text(_epLang('submitLoading') || 'Mengirim...');
         var event = JSON.parse(localStorage.getItem(stgEventKey)) || [];
         var reservations = JSON.parse(localStorage.getItem(stgReservationsKey)) || [];
 
@@ -70,6 +146,8 @@ $(document).ready(function() {
             });
         }
 
+        epNormalizeEventDates(event);
+
         var eventPoster = $('#event_poster')[0].files[0];
         var formData = new FormData();
         formData.append('_token', $('input[name="_token"]').val());
@@ -83,31 +161,43 @@ $(document).ready(function() {
 
         if(userLogin == null) {
             $.ajax({
-                url: $('#eventForm').data('url'), 
-                method: 'POST', 
+                url: $('#eventForm').data('url'),
+                method: 'POST',
                 data: formData,
                 processData: false,
                 contentType: false,
                 success: function(response) {
                     if (response.success) {
-                        $('#guestFormModal').modal('show');
+                        var guestModal = document.getElementById('guestFormModal');
+                        if (guestModal && typeof bootstrap !== 'undefined' && bootstrap.Modal) {
+                            bootstrap.Modal.getOrCreateInstance(guestModal).show();
+                        } else if (guestModal && $(guestModal).modal) {
+                            $(guestModal).modal('show');
+                        }
                     } else {
-                        showMessage(response.message, 'danger');
+                        if (typeof showMessage === 'function') showMessage(response.message, 'danger');
                     }
                 },
                 error: function(xhr, status, error) {
-                    var err = JSON.parse(xhr.responseText);
-                    showMessage(err.message, 'danger');
+                    var msg = 'Error';
+                    try {
+                        var err = xhr.responseJSON || (xhr.responseText ? JSON.parse(xhr.responseText) : {});
+                        msg = err.message || msg;
+                    } catch (e) {}
+                    if (typeof showMessage === 'function') showMessage(msg, 'danger');
+                    $btn.prop('disabled', false).text(origText);
+                },
+                complete: function() {
+                    $btn.prop('disabled', false).text(origText);
                 }
             });
         } else {
             if(!$.isEmptyObject(event) && event.schedules.length > 0) {
                 event.user_reservation_id = userLogin.user_id;
             }
-    
             $.ajax({
-                url: $('#guestForm').data('url'), 
-                method: 'POST', 
+                url: $('#guestForm').data('url'),
+                method: 'POST',
                 data: formData,
                 processData: false,
                 contentType: false,
@@ -119,26 +209,38 @@ $(document).ready(function() {
                         isFormDirty = false;
                         localStorage.removeItem(stgEventKey);
                         localStorage.removeItem(stgReservationsKey);
-                        $('#reservationSuccessModal').modal('show');
+                        var successModal = document.getElementById('reservationSuccessModal');
+                        if (successModal && typeof bootstrap !== 'undefined' && bootstrap.Modal) {
+                            bootstrap.Modal.getOrCreateInstance(successModal).show();
+                        } else if (successModal && $(successModal).modal) {
+                            $(successModal).modal('show');
+                        }
                     } else {
-                        showMessage(response.message, 'danger');
+                        if (typeof showMessage === 'function') showMessage(response.message, 'danger');
                     }
                 },
                 error: function(xhr, status, error) {
-                    var err = JSON.parse(xhr.responseText);
-                    showMessage(err.message, 'danger');
+                    var msg = 'Error';
+                    try {
+                        var err = xhr.responseJSON || (xhr.responseText ? JSON.parse(xhr.responseText) : {});
+                        msg = err.message || msg;
+                    } catch (e) {}
+                    if (typeof showMessage === 'function') showMessage(msg, 'danger');
+                    $btn.prop('disabled', false).text(origText);
                 },
                 complete: function() {
                     $("#overlay").css('display', 'none');
+                    $btn.prop('disabled', false).text(origText);
                 }
             });
         }
+        });
     });
 
-    // submit guest form
-    $('.btn-submit').click(function(e) {
+    // submit guest form (modal)
+    $(document).on('click', '#submit-reservation', function(e) {
         e.preventDefault();
-
+        epShowConfirm(_epLang('confirmReservation') || 'Submit this reservation?', function() {
         var event = JSON.parse(localStorage.getItem(stgEventKey)) || [];
         var reservations = JSON.parse(localStorage.getItem(stgReservationsKey)) || [];
         var guestData = {
@@ -161,6 +263,8 @@ $(document).ready(function() {
                 });
             });
         }
+
+        epNormalizeEventDates(event);
 
         var eventPoster = $('#event_poster')[0].files[0];
         var formData = new FormData();
@@ -188,24 +292,41 @@ $(document).ready(function() {
                     localStorage.removeItem(stgEventKey);
                     localStorage.removeItem(stgReservationsKey);
                     localStorage.removeItem('guest_id');
-                    $('#guestFormModal').modal('hide');
-                    $('#reservationSuccessModal').modal('show');
+                    var guestModalEl = document.getElementById('guestFormModal');
+                    var successModalEl = document.getElementById('reservationSuccessModal');
+                    if (guestModalEl && typeof bootstrap !== 'undefined' && bootstrap.Modal) {
+                        var gInst = bootstrap.Modal.getInstance(guestModalEl);
+                        if (gInst) gInst.hide();
+                    } else if (guestModalEl && $(guestModalEl).modal) {
+                        $(guestModalEl).modal('hide');
+                    }
+                    if (successModalEl && typeof bootstrap !== 'undefined' && bootstrap.Modal) {
+                        bootstrap.Modal.getOrCreateInstance(successModalEl).show();
+                    } else if (successModalEl && $(successModalEl).modal) {
+                        $(successModalEl).modal('show');
+                    }
                 } else {
                     showMessage(response.message, 'danger');
                 }
             },
             error: function(xhr, status, error) {
-                var err = JSON.parse(xhr.responseText);
-                showMessage(err.message, 'danger');
+                var msg = 'Error';
+                try {
+                    var err = xhr.responseJSON || (xhr.responseText ? JSON.parse(xhr.responseText) : {});
+                    msg = err.message || msg;
+                } catch (e) {}
+                if (typeof showMessage === 'function') showMessage(msg, 'danger');
             },
             complete: function() {
                 $("#overlay").css('display', 'none');
             }
         });
+        });
     });
 
     // submit update form
     $('.btn-update').click(function() {
+        epShowConfirm(_epLang('confirmSaveChanges') || 'Save changes?', function() {
         var event = JSON.parse(localStorage.getItem(stgEventKey)) || [];
         var reservations = JSON.parse(localStorage.getItem(stgReservationsKey)) || [];
 
@@ -221,6 +342,8 @@ $(document).ready(function() {
                 });
             });
         }
+
+        epNormalizeEventDates(event);
 
         var eventPoster = $('#event_poster')[0].files[0];
         var formData = new FormData();
@@ -253,12 +376,17 @@ $(document).ready(function() {
                 location.replace(response.backUrl);
             },
             error: function(xhr, status, error) {
-                var err = JSON.parse(xhr.responseText);
-                showMessage(err.message, 'danger');
+                var msg = 'Error';
+                try {
+                    var err = xhr.responseJSON || (xhr.responseText ? JSON.parse(xhr.responseText) : {});
+                    msg = err.message || msg;
+                } catch (e) {}
+                if (typeof showMessage === 'function') showMessage(msg, 'danger');
             },
             complete: function() {
                 $("#overlay").css('display', 'none');
             }
+        });
         });
     });
 
@@ -304,9 +432,10 @@ $(document).ready(function() {
 
             for(var i = 0; i <= scheduleIndex; i++) {
                 // Additional schedule from user input
+                var isOff = $('input[name=is_offline_' + i + ']:checked').val();
                 formData.schedules[i] = {
-                    is_offline: $(`input[name=is_offline_${i}]:checked`).val(),
-                    address: $('#address_' + i).val(),
+                    is_offline: isOff,
+                    address: isOff == 1 ? ($('#address_' + i).val() || '') : ($('#link_meeting_' + i).val() || $('#address_' + i).val() || ''),
                     topic_id: $('#topic_' + i).val(),
                     topic_name: $('#topic_' + i).find(':selected').data('name'),
                     session_id: i,
@@ -335,10 +464,10 @@ $(document).ready(function() {
             if (formInitialized) {
                 isFormDirty = false;
 
-                $('#text-draft').text('Sedang menyimpan draft...');
+                $('#text-draft').text(_epLang('draftSaving') || 'Saving draft...');
                 $('.info-saving-draft').fadeIn();
                 setTimeout(function() {
-                    $('#text-draft').text('Draft tersimpan!');
+                    $('#text-draft').text(_epLang('draftSaved') || 'Draft saved!');
                 }, 700);
                 setTimeout(function() {
                     $('.info-saving-draft').fadeOut();
@@ -388,50 +517,64 @@ $(document).ready(function() {
         $('#alert-package').removeClass('display-zero');
     }
 
+    $(document).on('click', '.clear-speaker', function(e) {
+        e.preventDefault();
+        var session = $(this).data('session');
+        var priority = $(this).data('priority');
+        epShowConfirm(_epLang('confirmClearSpeaker') || 'Remove this speaker from the session?', function() {
+            clearSpeaker(session, priority);
+        });
+    });
+
     fetchFormData();
     fetchSpeakerData();
     initEventHandlers(0);
+    updateSessionCounter();
 });
 
 function initEventHandlers(index) {
+    var topicPlaceholder = $('#topic_' + index).data('placeholder') || 'Pilih kategori acara...';
     $('#topic_' + index).select2({
-        placeholder: "-- Pilih --",
+        placeholder: topicPlaceholder,
         allowClear: true,
     });
 
-    // Online/Offline toggle
-    $('.btn-group-toggle input[type="radio"]').on('click', function() {
+    updateAddressGroupForIndex(index);
+
+    // Datepicker untuk tanggal sesi (agar kalender jalan di form & clone)
+    var $dateInput = $('#datepicker_' + index);
+    if ($dateInput.length && !$dateInput.hasClass('hasDatepicker')) {
+        $dateInput.datepicker(getDatepickerOptions());
+    }
+
+    // Online/Offline toggle — change label/placeholder, keep field visible
+    $('.set-schedule[data-index="' + index + '"] .btn-group-toggle input[type="radio"]').on('click', function() {
         var event = JSON.parse(localStorage.getItem(stgEventKey)) || [];
         if($(this).is(':checked')) {
             $(this).parent().addClass('btn-solid').removeClass('btn-default');
         }
 
         if($('#online_' + index).is(':checked')) {
-            $(this).parent().prev().removeClass('btn-solid').addClass('btn-default');
-            if($('#address-group_' + index).is(':visible')) {
-                $('#offline_' + index).prop('checked', false);
-                $('#online_' + index).prop('checked', true).trigger('change');
-            }
-
-            $('#address-group_' + index).hide();
+            $('.set-schedule[data-index="' + index + '"] .btn-group-toggle label').first().removeClass('btn-solid').addClass('btn-default');
+            $('.set-schedule[data-index="' + index + '"] .btn-group-toggle label').last().addClass('btn-solid').removeClass('btn-default');
             $('#address_' + index).val('');
+            event.schedules[index] = event.schedules[index] || {};
             event.schedules[index].address = '';
-        } else if($('#offline_' + index).is(':checked')) {
-            $(this).parent().next().removeClass('btn-solid').addClass('btn-default');
-            if($('#address-group_' + index).is(':hidden')) {
-                $('#online_' + index).prop('checked', false);
-                $('#offline_' + index).prop('checked', true).trigger('change');
-            }
-
-            $('#address-group_' + index).show();
+        } else {
+            $('.set-schedule[data-index="' + index + '"] .btn-group-toggle label').last().removeClass('btn-solid').addClass('btn-default');
+            $('.set-schedule[data-index="' + index + '"] .btn-group-toggle label').first().addClass('btn-solid').removeClass('btn-default');
         }
 
-        event.schedules[index].is_offline = $(`input[name=is_offline_${index}]:checked`).val();
+        updateAddressGroupForIndex(index);
+        event.schedules[index] = event.schedules[index] || {};
+        event.schedules[index].is_offline = $('input[name=is_offline_' + index + ']:checked').val();
         localStorage.setItem(stgEventKey, JSON.stringify(event));
     });
     
     $('#remove_' + index).on('click', function() {
-        removeSchedule(index);
+        epShowConfirm(_epLang('confirmRemoveSchedule') || 'Remove this schedule?', function() {
+            removeSchedule(index);
+        });
     });
 
     $('.find-speaker').on('click', function(e) {
@@ -446,13 +589,37 @@ function initEventHandlers(index) {
         window.location.href = newUrl;
     });
     
+    function updateDurationAndValidation(idx) {
+        var start = $('#time_start_' + idx).val();
+        var end = $('#time_end_' + idx).val();
+        var $err = $('#ep-time-error_' + idx);
+        var $wrap = $('#ep-duration-wrap_' + idx);
+        var $dur = $('#ep-duration_' + idx);
+        if (!start || !end) { $err.hide(); $wrap.hide(); return; }
+        var startMin = parseTimeToMinutes(start);
+        var endMin = parseTimeToMinutes(end);
+        if (isNaN(startMin) || isNaN(endMin)) { $err.hide(); $wrap.hide(); return; }
+        if (endMin <= startMin) {
+            $err.text(_epLang('timeEndError') || 'Waktu selesai harus setelah waktu mulai.').show();
+            $wrap.hide();
+            return;
+        }
+        $err.hide();
+        var mins = endMin - startMin;
+        var h = Math.floor(mins / 60);
+        var m = mins % 60;
+        var durText = (h ? h + ' jam ' : '') + (m ? m + ' menit' : '').trim() || '0 menit';
+        $dur.text(durText);
+        $wrap.show();
+    }
     $(`#time_start_${index}, #time_end_${index}`).timepicker({
-        timeFormat: 'HH:mm', 
+        timeFormat: 'HH:mm',
         interval: 30,
-        dynamic: false, 
+        dynamic: false,
         dropdown: true,
         change: function() {
-            let reservations = JSON.parse(localStorage.getItem(stgReservationsKey)) || [];
+            updateDurationAndValidation(index);
+            var reservations = JSON.parse(localStorage.getItem(stgReservationsKey)) || [];
             if (reservations.length > 0) {
                 reservations.forEach(function (speaker, key) {
                     if(index == speaker.session) {
@@ -461,18 +628,11 @@ function initEventHandlers(index) {
                     }
                 });
             }
-
-            let lastCurrentPath = $(location).attr('href').split('/').pop();
-            if(lastCurrentPath != 'event-planner') {
-                let element = $(this);
-                element.trigger('change');
-            }
+            var lastCurrentPath = $(location).attr('href').split('/').pop();
+            if(lastCurrentPath != 'event-planner') $(this).trigger('change');
         }
     });
-
-    $(document).on('click', '.clear-speaker', function(e) {
-        clearSpeaker($(this).data('session'), $(this).data('priority'));
-    });
+    updateDurationAndValidation(index);
 
     var event = JSON.parse(localStorage.getItem(stgEventKey)) || [];
     if(!$.isEmptyObject(event) && event.is_package_program) {
@@ -485,12 +645,21 @@ function initEventHandlers(index) {
     }
 }
     
-$(document).on('focus', '.datepicker', function() {
-    $(this).datepicker($.extend({}, $.datepicker.regional['id'], { 
-        dateFormat: 'dd-mm-yy',
+function getDatepickerOptions() {
+    var regional = ($.datepicker && $.datepicker.regional && $.datepicker.regional['id']) ? $.datepicker.regional['id'] : {};
+    return $.extend({}, regional, {
+        dateFormat: 'dd/mm/yy',
         minDate: 0,
-        dayNamesMin: $.datepicker.regional['id'].dayNamesShort
-    }));
+        dayNamesMin: (regional.dayNamesShort || ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'])
+    });
+}
+
+$(document).on('focus', '.datepicker', function() {
+    var $el = $(this);
+    if (!$el.hasClass('hasDatepicker')) {
+        $el.datepicker(getDatepickerOptions());
+    }
+    $el.datepicker('show');
 });
 
 function removeSchedule(index) {
@@ -503,9 +672,41 @@ function removeSchedule(index) {
     localStorage.setItem(stgEventKey, JSON.stringify(event));
     localStorage.setItem(stgReservationsKey, JSON.stringify(reservations));
 
-    $('#schedule_' + index).slideUp(300, function() { 
-        $(this).remove(); 
+    $('#schedule_' + index).slideUp(300, function() {
+        $(this).remove();
+        updateSessionCounter();
     });
+}
+
+function updateSessionCounter() {
+    var total = $('.set-schedule').length;
+    var sessionOf = _epLang('sessionOf') || 'Sesi :n dari :total';
+    var text = total <= 0 ? '' : (sessionOf.replace(':n', '1').replace(':total', total));
+    $('#epSessionCounter').text(text);
+}
+
+function parseTimeToMinutes(timeStr) {
+    if (!timeStr || typeof timeStr !== 'string') return NaN;
+    var parts = timeStr.trim().split(/[:\s]/);
+    if (parts.length < 2) return NaN;
+    var h = parseInt(parts[0], 10);
+    var m = parseInt(parts[1], 10);
+    if (isNaN(h) || isNaN(m)) return NaN;
+    return h * 60 + m;
+}
+
+function updateAddressGroupForIndex(idx) {
+    var isOnline = $('#online_' + idx).is(':checked');
+    var $address = $('#address-group_' + idx);
+    var $online = $('#online-fields-group_' + idx);
+    if ($address.length) {
+        if (isOnline) { $address.hide(); $('#address_' + idx).val(''); } else { $address.show(); }
+        if ($('#platform_' + idx).length) $('#platform_' + idx).val('');
+        if ($('#link_meeting_' + idx).length) $('#link_meeting_' + idx).val('');
+    }
+    if ($online.length) {
+        if (isOnline) $online.slideDown(200); else $online.slideUp(200);
+    }
 }
 
 // Speaker table js
@@ -528,7 +729,6 @@ function fetchFormData() {
             }
             
             if($('#online_' + index).is(':checked')) {
-                $('#address-group_' + index).hide();
                 $('#online_' + index).parent().addClass('btn-solid').removeClass('btn-default');
                 $('#offline_' + index).parent().addClass('btn-default').removeClass('btn-solid');
             } else {
@@ -536,7 +736,14 @@ function fetchFormData() {
                 $('#online_' + index).parent().addClass('btn-default').removeClass('btn-solid');
             }
 
-            $('#address_' + index).val(schedule.address);
+            updateAddressGroupForIndex(index);
+            if (schedule.is_offline == 1 || !schedule.is_offline) {
+                $('#address_' + index).val(schedule.address || '');
+                if ($('#link_meeting_' + index).length) $('#link_meeting_' + index).val('');
+            } else {
+                if ($('#link_meeting_' + index).length) $('#link_meeting_' + index).val(schedule.address || '');
+                $('#address_' + index).val('');
+            }
             $('#topic_' + index).val(schedule.topic_id).trigger('change');
             $('#session_name_' + index).val(schedule.session_name);
             $('#datepicker_' + index).val(schedule.date);
@@ -574,8 +781,9 @@ function fetchSpeakerData() {
             $('#expertise-' + suffix).text(speaker.expertise);
             $('#company-' + suffix).text(speaker.company);
             $('#price-' + suffix).text(formatRupiah(speaker.price));
-            $('#link-' + suffix).text('Ubah');
-            $('#clear-' + suffix).html(`<a class="clear-speaker" data-priority="${speaker.priority}" data-session="${speaker.session}">Clear</a>`);
+            $('#link-' + suffix).text(_epLang('changeSpeaker') || 'Ubah');
+            $('#clear-' + suffix).html('<a class="clear-speaker" data-priority="' + speaker.priority + '" data-session="' + speaker.session + '">' + (_epLang('clear') || 'Clear') + '</a>');
+            $('#speaker-name-' + suffix).closest('td.ep-speaker-name-cell').addClass('has-speaker');
 
             if(!speaker.schedule_speaker_id) {
                 // Hanya kalkulasi ketika buat event baru
@@ -597,8 +805,9 @@ function clearSpeaker(session, priority) {
             $('#expertise-' + suffix).text('');
             $('#company-' + suffix).text('');
             $('#price-' + suffix).text('');
-            $('#link-' + suffix).text('Cari');
+            $('#link-' + suffix).text(priority === 1 ? (_epLang('searchSpeaker') || 'Cari') : (_epLang('addBackupShort') || '+ Tambah'));
             $('#clear-' + suffix).html('');
+            $('#speaker-name-' + suffix).closest('td.ep-speaker-name-cell').removeClass('has-speaker');
 
             delete reservations[slot];
             reservations = reservations.filter(function(item) {
@@ -608,7 +817,7 @@ function clearSpeaker(session, priority) {
             // Save the updated reservations back to localStorage
             localStorage.setItem(stgReservationsKey, JSON.stringify(reservations));
 
-            showMessage('Reservasi untuk ' + deletedSpeaker + ' berhasil dihapus.', 'success');
+            showMessage((_epLang('speakerRemoved') || 'Speaker removed from session.'), 'success');
             return;
         }
     }
@@ -616,6 +825,6 @@ function clearSpeaker(session, priority) {
 
 function displayFileName() {
     const input = document.getElementById('event_poster');
-    const fileName = input.files[0]?.name || 'Belum ada file yang dipilih';
+    const fileName = input.files[0] ? input.files[0].name : (_epLang('noFileChosen') || 'No file chosen');
     document.getElementById('fileName').textContent = fileName;
 }

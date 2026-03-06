@@ -45,7 +45,7 @@
                             data-speaker-name="{{ $speaker->speaker_name }}"
                             data-speaker-expertise="{{ $speaker->topic_names }}"
                             data-speaker-company="{{ $speaker->under }}"
-                            data-speaker-price="950000"
+                            data-speaker-price="{{ $speakerPrice ?? 0 }}"
                         >
                             Booking untuk Seminar
                         </button>
@@ -182,7 +182,7 @@
                             data-speaker-name="{{ $speaker->speaker_name }}"
                             data-speaker-expertise="{{ $speaker->topic_names }}"
                             data-speaker-company="{{ $speaker->under }}"
-                            data-speaker-price="950000"
+                            data-speaker-price="{{ $speakerPrice ?? 0 }}"
                         >
                             Booking Sekarang
                         </button>
@@ -204,7 +204,7 @@
                             data-speaker-name="{{ $speaker->speaker_name }}"
                             data-speaker-expertise="{{ $speaker->topic_names }}"
                             data-speaker-company="{{ $speaker->under }}"
-                            data-speaker-price="950000"
+                            data-speaker-price="{{ $speakerPrice ?? 0 }}"
                         >
                             Booking untuk Seminar
                         </button>
@@ -244,7 +244,7 @@
             data-speaker-name="{{ $speaker->speaker_name }}"
             data-speaker-expertise="{{ $speaker->topic_names }}"
             data-speaker-company="{{ $speaker->under }}"
-            data-speaker-price="950000"
+            data-speaker-price="{{ $speakerPrice ?? 0 }}"
         >
             Booking untuk Seminar
         </button>

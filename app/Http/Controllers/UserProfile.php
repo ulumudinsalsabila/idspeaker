@@ -14,6 +14,7 @@ use Illuminate\Pagination\LengthAwarePaginator;
 use App\Models\EventCategory;
 use App\Models\Category;
 use App\Models\Event;
+use App\Models\Payment;
 use App\Models\PaymentReceipt;
 use App\Models\Topic;
 use App\Models\ViewEvents;
@@ -75,7 +76,7 @@ class UserProfile extends Controller {
                 'ongoing' => [
                     $status['requested'],
                     $status['on_process'],
-                    $status['waiting_for_payment'].
+                    $status['waiting_for_payment'],
                     $status['transfered'],
                     $status['paid']
                 ],
@@ -239,11 +240,15 @@ class UserProfile extends Controller {
         }
 
         $uploadedFileUrl = null;
+        $paymentMethod = null;
         if ($event->payment_id) {
             $receipt = PaymentReceipt::where('payment_id', $event->payment_id)->first();
             $uploadedFileUrl = $receipt ? $receipt->img_path : null;
+            $payment = Payment::find($event->payment_id);
+            $paymentMethod = $payment ? $payment->payment_method : null;
         }
-		
+        $event->payment_method = $paymentMethod;
+
         $params = ['event', 'eventDetail', 'uploadedFileUrl'];
 
         return view('Pages.UserProfile.reservation-detail', compact($params));

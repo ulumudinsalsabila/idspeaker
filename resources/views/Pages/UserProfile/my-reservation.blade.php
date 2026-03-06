@@ -57,6 +57,10 @@
 
                     <div class="title-my-reservation">Reservasi Saya</div>
 
+                    <div class="reservation-flow-hint">
+                        <strong>Alur reservasi:</strong> Rancang acara (Event Planner atau Pilih Paket) → Submit → Admin tinjau → Menunggu pembayaran → Upload bukti / bayar → Selesai.
+                    </div>
+
                     <div class="reservation-filter">
                         <form id="filterForm">
                             @csrf
@@ -103,8 +107,8 @@
     </div>
 </section>
 
-@section('scripts')
-<script src="{{ asset('assets/js/my-reservation.js') }}"></script>
 @endsection
 
+@section('scripts')
+<script src="{{ asset('assets/js/my-reservation.js') }}"></script>
 @endsection
