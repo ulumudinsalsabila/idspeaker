@@ -27,6 +27,46 @@ function epNormalizeEventDates(event) {
 }
 
 /**
+ * Normalisasi waktu ke format HH:mm agar validasi backend (date_format:H:i) lulus.
+ * Contoh: "9:00" -> "09:00", "00:00" -> "00:00".
+ */
+function epNormalizeTime(val) {
+    var s = (val || '').trim();
+    if (!s) return '';
+    var parts = s.match(/^(\d{1,2}):(\d{2})(?::\d{2})?$/);
+    if (parts) {
+        var h = ('0' + parseInt(parts[1], 10)).slice(-2);
+        var m = ('0' + parseInt(parts[2], 10)).slice(-2);
+        return h + ':' + m;
+    }
+    return s;
+}
+
+/**
+ * Sinkronkan event.schedules dari nilai form saat ini (agar time_start/time_end dll terisi).
+ * Mencegah validasi gagal karena localStorage belum ter-update dari timepicker.
+ */
+function epSyncSchedulesFromForm(event) {
+    if (!event) return;
+    if (!event.schedules) event.schedules = [];
+    var scheduleCount = $('.set-schedule').length;
+    for (var i = 0; i < scheduleCount; i++) {
+        if (!event.schedules[i]) event.schedules[i] = { session_id: i, speakers: [] };
+        var isOff = $('input[name=is_offline_' + i + ']:checked').val();
+        event.schedules[i].is_offline = isOff;
+        event.schedules[i].address = isOff == 1 ? ($('#address_' + i).val() || '') : ($('#link_meeting_' + i).val() || $('#address_' + i).val() || '');
+        event.schedules[i].topic_id = $('#topic_' + i).val();
+        event.schedules[i].topic_name = $('#topic_' + i).find(':selected').data('name');
+        event.schedules[i].session_id = i;
+        event.schedules[i].session_name = $('#session_name_' + i).val();
+        event.schedules[i].date = $('#datepicker_' + i).val();
+        event.schedules[i].time_start = epNormalizeTime($('#time_start_' + i).val());
+        event.schedules[i].time_end = epNormalizeTime($('#time_end_' + i).val());
+    }
+    event.schedules = event.schedules.slice(0, scheduleCount);
+}
+
+/**
  * Tampilkan modal konfirmasi (ganti alert/confirm native).
  * Kompatibel Bootstrap 4 (jQuery) dan Bootstrap 5 (native).
  * @param {string} message - Teks pesan konfirmasi
@@ -146,6 +186,7 @@ $(document).ready(function() {
             });
         }
 
+        epSyncSchedulesFromForm(event);
         epNormalizeEventDates(event);
 
         var eventPoster = $('#event_poster')[0].files[0];
@@ -264,6 +305,7 @@ $(document).ready(function() {
             });
         }
 
+        epSyncSchedulesFromForm(event);
         epNormalizeEventDates(event);
 
         var eventPoster = $('#event_poster')[0].files[0];
@@ -343,6 +385,7 @@ $(document).ready(function() {
             });
         }
 
+        epSyncSchedulesFromForm(event);
         epNormalizeEventDates(event);
 
         var eventPoster = $('#event_poster')[0].files[0];
