@@ -911,10 +911,21 @@
   .home-hero-search-grid {
     grid-template-columns: 1fr;
     gap: 2rem;
+    min-width: 0;
+  }
+
+  .home-hero-search-content {
+    min-width: 0;
   }
 
   .home-hero-search-visual {
     order: -1;
+    min-width: 0;
+  }
+
+  .home-hero-visual-frame {
+    max-width: 220px;
+    margin: 0 auto;
   }
 
   .home-hero-speaker-collage {
@@ -938,6 +949,10 @@
     margin-right: auto;
   }
 
+  .home-search-card {
+    min-width: 0;
+  }
+
   .home-search-btn {
     align-self: stretch;
   }
@@ -946,19 +961,77 @@
 @media (max-width: 767px) {
   .home-hero-search {
     padding: 2rem 0 3rem;
+    overflow-x: hidden;
+  }
+
+  .home-hero-search-container {
+    padding-left: 1rem;
+    padding-right: 1rem;
+    min-width: 0;
+  }
+
+  .home-hero-search-grid {
+    min-width: 0;
+    gap: 1.5rem;
+  }
+
+  .home-hero-search-content {
+    min-width: 0;
   }
 
   .home-hero-headline {
     font-size: 1.65rem;
+    word-break: break-word;
+  }
+
+  .home-hero-subheadline {
+    max-width: 100%;
+  }
+
+  .home-search-card {
+    min-width: 0;
+    padding: 1rem 1.1rem 1.2rem;
+  }
+
+  .home-search-form {
+    min-width: 0;
   }
 
   .home-search-row {
     grid-template-columns: 1fr;
+    gap: 0.75rem;
+    min-width: 0;
+  }
+
+  .home-search-input-wrap {
+    min-width: 0;
+  }
+
+  .home-search-filter-wrap {
+    min-width: 0;
+  }
+
+  .home-search-filter {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .home-search-btn {
+    align-self: stretch;
+    width: 100%;
+    justify-content: center;
   }
 
   .home-search-trending {
     flex-direction: column;
     align-items: flex-start;
+    min-width: 0;
+    width: 100%;
+  }
+
+  .home-search-trending-tags {
+    width: 100%;
+    min-width: 0;
   }
 
   .home-trust-grid {
@@ -969,16 +1042,31 @@
 }
 
 @media (max-width: 480px) {
+  .home-hero-headline {
+    font-size: 1.4rem;
+  }
+
+  .home-search-card {
+    padding: 0.9rem 1rem 1rem;
+  }
+
+  .home-search-input-wrap .home-search-input {
+    font-size: 16px; /* avoids zoom on focus on iOS */
+  }
+
   .home-search-trending-tags {
     max-width: 100%;
     overflow-x: auto;
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
     padding-bottom: 0.25rem;
     -webkit-overflow-scrolling: touch;
+    gap: 0.35rem;
   }
 
   .home-search-trending-tag {
     flex-shrink: 0;
+    padding: 0.35rem 0.7rem;
+    font-size: 0.75rem;
   }
 }
 
