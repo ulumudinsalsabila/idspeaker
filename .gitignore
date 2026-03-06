@@ -18,6 +18,10 @@
 .env.backup
 .env.production
 .phpunit.result.cache
+
+# Uploaded payment proofs (keep directory via .gitkeep)
+/public/assets/images/payment-proof/*
+!/public/assets/images/payment-proof/.gitkeep
 Homestead.json
 Homestead.yaml
 npm-debug.log

@@ -10,6 +10,7 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\File;
 use Barryvdh\DomPDF\Facade\PDF;
 use Carbon\Carbon;
+use Illuminate\Database\QueryException;
 
 use App\Models\Event;
 use App\Models\Guest;
@@ -87,9 +88,16 @@ class Payment extends Controller {
             return back()->with('error', 'Token sudah kedaluwarsa atau tidak valid.');
         }
 
+        $fileName = null;
+        $uploadDir = public_path('assets/images/payment-proof');
+
         DB::beginTransaction();
         try {
             $paymentId = $this->generatePayment($eventId, 'transfer');
+
+            if (!File::exists($uploadDir)) {
+                File::makeDirectory($uploadDir, 0755, true);
+            }
 
             $receipt = PaymentReceipt::where('payment_id', $paymentId)->first();
             if ($receipt && File::exists(public_path('assets/images/payment-proof/' . $receipt->img_path))) {
@@ -97,15 +105,32 @@ class Payment extends Controller {
             }
 
             $fileName = Str::random(10) . '_proof.' . $request->file('paymentProof')->extension();
-            $request->file('paymentProof')->move(public_path('assets/images/payment-proof'), $fileName);
+            $request->file('paymentProof')->move($uploadDir, $fileName);
 
             if ($receipt) {
                 $receipt->update(['img_path' => $fileName]);
             } else {
-                PaymentReceipt::create([
-                    'payment_id' => $paymentId,
-                    'img_path' => $fileName,
-                ]);
+                try {
+                    PaymentReceipt::create([
+                        'payment_id' => $paymentId,
+                        'img_path' => $fileName,
+                    ]);
+                } catch (QueryException $e) {
+                    $msg = $e->getMessage();
+                    if (str_contains($msg, "Field 'receipt_id'") && str_contains($msg, "doesn't have a default value")) {
+                        $maxId = (int) DB::table('tbl_receipt_payment')->max('receipt_id');
+                        $newId = $maxId + 1;
+                        DB::table('tbl_receipt_payment')->insert([
+                            'receipt_id' => $newId,
+                            'payment_id' => $paymentId,
+                            'img_path' => $fileName,
+                            'created_at' => now(),
+                            'updated_at' => now(),
+                        ]);
+                    } else {
+                        throw $e;
+                    }
+                }
             }
 
             DB::commit();
@@ -113,7 +138,14 @@ class Payment extends Controller {
                 ->with('success', 'Bukti pembayaran berhasil diunggah. Tim kami akan melakukan verifikasi.');
         } catch (\Throwable $e) {
             DB::rollBack();
-            Log::error('Public upload payment failed: ' . $e->getMessage());
+            if (!empty($fileName) && File::exists($uploadDir . '/' . $fileName)) {
+                File::delete($uploadDir . '/' . $fileName);
+            }
+            Log::error('Public upload payment failed', [
+                'event_id' => $eventId ?? null,
+                'exception' => get_class($e),
+                'error' => $e->getMessage(),
+            ]);
             return back()->with('error', 'Gagal mengunggah bukti pembayaran. Silakan coba lagi.');
         }
     }
@@ -325,6 +357,11 @@ class Payment extends Controller {
     
             // Tangani file bukti pembayaran
             if ($request->hasFile('paymentProof')) {
+                $uploadDir = public_path('assets/images/payment-proof');
+                if (!File::exists($uploadDir)) {
+                    File::makeDirectory($uploadDir, 0755, true);
+                }
+
                 $receipt = PaymentReceipt::where('payment_id', $paymentId)->first();
     
                 // Hapus file bukti bayar sebelumnya jika ada
@@ -336,7 +373,7 @@ class Payment extends Controller {
                 $fileName = Str::random(10) . '_proof.' . $request->paymentProof->extension();
     
                 // Simpan file baru ke direktori
-                $request->paymentProof->move(public_path('assets/images/payment-proof'), $fileName);
+                $request->paymentProof->move($uploadDir, $fileName);
     
                 if ($receipt) {
                     // Update data bukti pembayaran jika sudah ada
@@ -367,9 +404,33 @@ class Payment extends Controller {
         // Periksa apakah pembayaran sudah ada
         $payment = $event->payment_id ? ModelsPayment::findOrFail($event->payment_id) : null;
         if (!$payment) {
-            $payment = ModelsPayment::create([
-                'payment_method' => $method
-            ]);
+            try {
+                $payment = ModelsPayment::create([
+                    'payment_method' => $method
+                ]);
+            } catch (QueryException $e) {
+                // Some environments have non-AUTO_INCREMENT payment_id (legacy schema).
+                // Fallback: insert with explicit payment_id.
+                $msg = $e->getMessage();
+                if (str_contains($msg, "Field 'payment_id'") && str_contains($msg, "doesn't have a default value")) {
+                    $maxId = (int) DB::table('tbl_payment')->max('payment_id');
+                    $newId = $maxId + 1;
+                    DB::table('tbl_payment')->insert([
+                        'payment_id' => $newId,
+                        'payment_method' => $method,
+                        'created_at' => now(),
+                        'updated_at' => now(),
+                    ]);
+                    $payment = ModelsPayment::find($newId);
+                    if (!$payment) {
+                        // As a last resort, return the new id for downstream usage.
+                        $payment = new ModelsPayment(['payment_method' => $method]);
+                        $payment->payment_id = $newId;
+                    }
+                } else {
+                    throw $e;
+                }
+            }
             $event->payment_id = $payment->payment_id;
             $event->save();
         }

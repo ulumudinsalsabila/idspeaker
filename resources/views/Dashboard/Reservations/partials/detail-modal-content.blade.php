@@ -102,6 +102,39 @@
         </div>
     </div>
 
+    {{-- Bukti pembayaran (muncul jika sudah upload) --}}
+    <div class="card border-0 bg-light mb-4">
+        <div class="card-body">
+            <h6 class="font-weight-bold mb-2">{{ __('Bukti Pembayaran') }}</h6>
+            @if(!empty($paymentProofUrl))
+                <div class="small text-muted mb-2">
+                    {{ __('Payment ID') }}: <strong>{{ $paymentId }}</strong>
+                    @if(!empty($paymentReceipt) && !empty($paymentReceipt->receipt_id))
+                        · {{ __('Receipt ID') }}: <strong>{{ $paymentReceipt->receipt_id }}</strong>
+                    @endif
+                    @if(!empty($paymentReceipt) && !empty($paymentReceipt->created_at))
+                        · {{ __('Uploaded') }}: <strong>{{ \Carbon\Carbon::parse($paymentReceipt->created_at)->locale('id')->isoFormat('D MMM YYYY, HH:mm') }}</strong>
+                    @endif
+                </div>
+                <div class="mb-2">
+                    <a href="{{ $paymentProofUrl }}" target="_blank" rel="noopener" class="btn btn-sm btn-primary">
+                        <i class="fa fa-external-link"></i> {{ __('Lihat Bukti Transfer') }}
+                    </a>
+                    <a href="{{ $paymentProofUrl }}" download class="btn btn-sm btn-outline-secondary">
+                        <i class="fa fa-download"></i> {{ __('Download') }}
+                    </a>
+                </div>
+                <div class="border rounded p-2 bg-white">
+                    <img src="{{ $paymentProofUrl }}" alt="Payment proof" style="width:100%; height:auto; display:block;">
+                </div>
+            @else
+                <p class="small text-muted mb-0">
+                    {{ __('Belum ada bukti pembayaran yang diunggah.') }}
+                </p>
+            @endif
+        </div>
+    </div>
+
     {{-- Pembatalan --}}
     <div class="small text-muted">
         <strong class="text-dark">{{ __('Pembatalan') }}.</strong> {{ __('Untuk membatalkan atau mengubah reservasi, silakan hubungi tim kami melalui WhatsApp.') }}
@@ -112,14 +145,17 @@
         $code = strtolower(trim($currentStatusCode ?? ''));
         $isRequested = in_array($code, ['requested', 'soon'], true);
         $isOnProcess = in_array($code, ['on_process', 'on_progress'], true);
+        $isTransfered = in_array($code, ['transfered', 'paid'], true);
         $isTerminal = in_array($code, ['completed', 'complate', 'cancelled'], true);
     @endphp
     <div id="reservation-modal-footer-actions" style="display:none;">
         @if($isRequested)
             <button type="button" class="btn btn-success btn-approve-reservation"><i class="fa fa-check"></i> {{ __('Approve') }}</button>
             <button type="button" class="btn btn-danger btn-reject-reservation"><i class="fa fa-times"></i> {{ __('Reject') }}</button>
-        @elseif($isOnProcess)
+        @elseif($isTransfered)
             <button type="button" class="btn btn-success btn-complete-reservation"><i class="fa fa-check"></i> {{ __('Completed') }}</button>
+            <button type="button" class="btn btn-danger btn-reject-reservation"><i class="fa fa-times"></i> {{ __('Reject') }}</button>
+        @elseif($isOnProcess)
             <button type="button" class="btn btn-danger btn-reject-reservation"><i class="fa fa-times"></i> {{ __('Reject') }}</button>
         @elseif(!$isTerminal)
             <button type="button" class="btn btn-danger btn-reject-reservation"><i class="fa fa-times"></i> {{ __('Reject') }}</button>

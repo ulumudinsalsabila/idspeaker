@@ -16,6 +16,7 @@ use App\Models\EventCategory;
 use App\Models\Status;
 use App\Models\ActivityLog;
 use App\Models\Guest;
+use App\Models\PaymentReceipt;
 use App\Services\StatusService;
 use Carbon\Carbon;
 use Auth;
@@ -146,12 +147,27 @@ class Reservations extends Controller
         $event->load('status');
         $statusDisplay = StatusService::getDisplayForStatus($event->status);
 
+        $paymentId = $event->payment_id ?? null;
+        $paymentReceipt = null;
+        $paymentProofUrl = null;
+        if (!empty($paymentId)) {
+            $paymentReceipt = PaymentReceipt::where('payment_id', $paymentId)
+                ->orderByDesc('receipt_id')
+                ->first();
+            if ($paymentReceipt && !empty($paymentReceipt->img_path)) {
+                $paymentProofUrl = asset('assets/images/payment-proof/' . $paymentReceipt->img_path);
+            }
+        }
+
         return view('Dashboard.Reservations.partials.detail-modal-content', [
             'reservation' => $data['reservation'],
             'user' => $user,
             'currentStatusCode' => $statusDisplay['code'],
             'currentStatusLabel' => $statusDisplay['label'],
             'currentStatusClass' => $statusDisplay['class'],
+            'paymentId' => $paymentId,
+            'paymentReceipt' => $paymentReceipt,
+            'paymentProofUrl' => $paymentProofUrl,
         ]);
     }
 
