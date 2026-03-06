@@ -3,6 +3,8 @@
 namespace App\Http\Controllers\Dashboard;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Log;
+use Barryvdh\DomPDF\Facade\PDF;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreReservation;
 use Spatie\Permission\Models\Role;
@@ -219,10 +221,39 @@ class Reservations extends Controller
             $data = $this->getReservationAndUserData($event);
             $data['account_number'] = option('BankAccountNumber', '');
             $data['bank_name'] = option('BankName', 'BCA a/n Lifeguru');
+            // Quotation: rincian per sesi (pembicara + harga) dan total
+            $data['quotation'] = $this->buildQuotationFromReservation($data['reservation']);
             if (!empty($data['user']['email'])) {
-                Mail::send('emails.reservation-approved', $data, function ($message) use ($data) {
+                $pdfBytes = null;
+                $pdfFilename = null;
+                try {
+                    $pdfFilename = 'Quotation-' . ($event->event_id ?? 'reservation') . '.pdf';
+                    $pdfBytes = PDF::loadView('pdf.reservation-quotation', [
+                        'reservation' => $data['reservation'],
+                        'user' => $data['user'],
+                        'quotation' => $data['quotation'],
+                        'issued_at' => now(),
+                        'site_title' => option('SiteTitle', 'IDSpeaker') ?: 'IDSpeaker',
+                        'company_address' => option('Address', ''),
+                        'company_phone' => option('PhoneNumber', ''),
+                        'company_email' => option('Email', ''),
+                        'company_website' => option('Website', ''),
+                        'account_number' => $data['account_number'],
+                        'bank_name' => $data['bank_name'],
+                    ])->setPaper('A4', 'portrait')->output();
+                } catch (\Throwable $e) {
+                    Log::warning('Failed generating reservation quotation PDF', [
+                        'event_id' => $event->event_id ?? null,
+                        'error' => $e->getMessage(),
+                    ]);
+                }
+
+                Mail::send('emails.reservation-approved', $data, function ($message) use ($data, $pdfBytes, $pdfFilename) {
                     $message->to($data['user']['email']);
                     $message->subject(__('Reservasi Anda telah disetujui') . ' — ' . (option('SiteTitle', 'IDSpeaker') ?: 'IDSpeaker'));
+                    if (!empty($pdfBytes) && !empty($pdfFilename)) {
+                        $message->attachData($pdfBytes, $pdfFilename, ['mime' => 'application/pdf']);
+                    }
                 });
             }
         }
@@ -317,6 +348,47 @@ class Reservations extends Controller
         ];
 
         return ['reservation' => $reservation, 'user' => $user];
+    }
+
+    /**
+     * Bangun data quotation dari array reservation (per sesi: pembicara + harga, subtotal, total).
+     *
+     * @param  array  $reservation
+     * @return array{items: array, total: int}
+     */
+    protected function buildQuotationFromReservation(array $reservation): array
+    {
+        $items = [];
+        $grandTotal = 0;
+
+        foreach (($reservation['schedules'] ?? []) as $index => $schedule) {
+            $lines = [];
+            $subtotal = 0;
+            foreach (($schedule['speakers'] ?? []) as $speaker) {
+                $price = (int) ($speaker['price'] ?? 0);
+                $subtotal += $price;
+                $lines[] = [
+                    'speaker_name' => $speaker['name'] ?? '-',
+                    'priority' => (int) ($speaker['priority'] ?? 1),
+                    'price' => $price,
+                ];
+            }
+            $grandTotal += $subtotal;
+            $items[] = [
+                'session_index' => $index + 1,
+                'session_name' => $schedule['session_name'] ?? '-',
+                'topic_name' => $schedule['topic_name'] ?? '-',
+                'lines' => $lines,
+                'subtotal' => $subtotal,
+            ];
+        }
+
+        $total = (int) ($reservation['price'] ?? 0);
+        if ($total <= 0 && $grandTotal > 0) {
+            $total = $grandTotal;
+        }
+
+        return ['items' => $items, 'total' => $total];
     }
 
     /**

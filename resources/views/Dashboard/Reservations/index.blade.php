@@ -43,11 +43,17 @@ $(document).on('click', '#reservationDetailModal .btn-approve-reservation', func
     e.preventDefault();
     var id = $('#reservationDetailModal').data('event-id');
     if (!id) return;
-    var $btn = $(this).prop('disabled', true);
+    var $btn = $(this);
+    var originalHtml = $btn.html();
+    var loadingHtml = '<i class="fa fa-spinner fa-spin"></i> {{ __("Loading...") }}';
+    $btn.prop('disabled', true).html(loadingHtml);
     var url = '{{ route("Reservations.approve", ["id" => "__ID__"]) }}'.replace('__ID__', id);
     $.ajax({ url: url, method: 'POST', data: { _token: '{{ csrf_token() }}' } })
         .done(function() { $('#reservationDetailModal').modal('hide'); location.reload(); })
-        .fail(function() { $btn.prop('disabled', false); alert('{{ __("Failed to approve.") }}'); });
+        .fail(function() {
+            $btn.prop('disabled', false).html(originalHtml);
+            alert('{{ __("Failed to approve.") }}');
+        });
 });
 // Reject reservation from modal
 $(document).on('click', '#reservationDetailModal .btn-reject-reservation', function(e) {
@@ -55,22 +61,34 @@ $(document).on('click', '#reservationDetailModal .btn-reject-reservation', funct
     var id = $('#reservationDetailModal').data('event-id');
     if (!id) return;
     if (!confirm('{{ __("Are you sure you want to reject this reservation?") }}')) return;
-    var $btn = $(this).prop('disabled', true);
+    var $btn = $(this);
+    var originalHtml = $btn.html();
+    var loadingHtml = '<i class="fa fa-spinner fa-spin"></i> {{ __("Loading...") }}';
+    $btn.prop('disabled', true).html(loadingHtml);
     var url = '{{ route("Reservations.reject", ["id" => "__ID__"]) }}'.replace('__ID__', id);
     $.ajax({ url: url, method: 'POST', data: { _token: '{{ csrf_token() }}' } })
         .done(function() { $('#reservationDetailModal').modal('hide'); location.reload(); })
-        .fail(function() { $btn.prop('disabled', false); alert('{{ __("Failed to reject.") }}'); });
+        .fail(function() {
+            $btn.prop('disabled', false).html(originalHtml);
+            alert('{{ __("Failed to reject.") }}');
+        });
 });
 // Completed (saat status sudah On Process)
 $(document).on('click', '#reservationDetailModal .btn-complete-reservation', function(e) {
     e.preventDefault();
     var id = $('#reservationDetailModal').data('event-id');
     if (!id) return;
-    var $btn = $(this).prop('disabled', true);
+    var $btn = $(this);
+    var originalHtml = $btn.html();
+    var loadingHtml = '<i class="fa fa-spinner fa-spin"></i> {{ __("Loading...") }}';
+    $btn.prop('disabled', true).html(loadingHtml);
     var url = '{{ route("Reservations.complete", ["id" => "__ID__"]) }}'.replace('__ID__', id);
     $.ajax({ url: url, method: 'POST', data: { _token: '{{ csrf_token() }}' } })
         .done(function() { $('#reservationDetailModal').modal('hide'); location.reload(); })
-        .fail(function() { $btn.prop('disabled', false); alert('{{ __("Failed to complete.") }}'); });
+        .fail(function() {
+            $btn.prop('disabled', false).html(originalHtml);
+            alert('{{ __("Failed to complete.") }}');
+        });
 });
 
 $('.btn-review').on('click', function() {

@@ -105,6 +105,48 @@
             </div>
         </div>
 
+        <!-- Quotation / Rincian Penawaran -->
+        @if(isset($quotation) && !empty($quotation['items']))
+        <div style="width: 100%; margin: 0 auto; background-color: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.06); margin-bottom: 20px;">
+            <div style="padding: 24px;">
+                <h2 style="margin: 0 0 8px 0; font-size: 17px; color: #1e293b; font-weight: 600;">Quotation / Penawaran Harga</h2>
+                <p style="margin: 0 0 16px 0; font-size: 13px; color: #64748b;">Rincian biaya per sesi sesuai pemilihan pembicara.</p>
+                @foreach($quotation['items'] as $qItem)
+                <div style="margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid #e2e8f0;">
+                    <p style="margin: 0 0 8px 0; font-size: 13px; font-weight: 600; color: #334155;">Sesi {{ $qItem['session_index'] }} — {{ $qItem['session_name'] }}</p>
+                    <p style="margin: 0 0 8px 0; font-size: 12px; color: #64748b;">Topik: {{ $qItem['topic_name'] }}</p>
+                    <table cellspacing="0" cellpadding="0" border="0" style="width: 100%; font-size: 13px; border-collapse: collapse;">
+                        <thead>
+                            <tr style="background-color: #f1f5f9;">
+                                <th style="padding: 8px 10px; text-align: left; border: 1px solid #e2e8f0;">Pembicara</th>
+                                <th style="padding: 8px 10px; text-align: right; border: 1px solid #e2e8f0; width: 100px;">Harga</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach($qItem['lines'] as $line)
+                            <tr>
+                                <td style="padding: 8px 10px; border: 1px solid #e2e8f0;">{{ $line['speaker_name'] }} @if($line['priority'] == 1) (Utama) @else (Pengganti) @endif</td>
+                                <td style="padding: 8px 10px; border: 1px solid #e2e8f0; text-align: right;">Rp {{ number_format($line['price'], 0, ',', '.') }}</td>
+                            </tr>
+                            @endforeach
+                            <tr style="background-color: #f8fafc;">
+                                <td style="padding: 8px 10px; border: 1px solid #e2e8f0; font-weight: 600;">Subtotal Sesi {{ $qItem['session_index'] }}</td>
+                                <td style="padding: 8px 10px; border: 1px solid #e2e8f0; text-align: right; font-weight: 600;">Rp {{ number_format($qItem['subtotal'], 0, ',', '.') }}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                @endforeach
+                <table cellspacing="0" cellpadding="0" border="0" style="width: 100%; font-size: 15px; margin-top: 8px;">
+                    <tr>
+                        <td style="padding: 12px 0; border-top: 2px solid #334155; font-weight: 700; color: #1e293b;">Total Estimasi</td>
+                        <td style="padding: 12px 0; border-top: 2px solid #334155; text-align: right; font-weight: 700; color: #1e293b;">Rp {{ number_format($quotation['total'], 0, ',', '.') }}</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+        @endif
+
         <!-- Informasi Pembayaran -->
         <div style="width: 100%; margin: 0 auto; background-color: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.06); margin-bottom: 20px;">
             <div style="padding: 24px;">
