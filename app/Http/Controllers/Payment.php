@@ -402,7 +402,8 @@ class Payment extends Controller {
         $event = Event::findOrFail($eventId); // Pastikan event ada
 
         // Periksa apakah pembayaran sudah ada
-        $payment = $event->payment_id ? ModelsPayment::findOrFail($event->payment_id) : null;
+        // Jangan pakai findOrFail: beberapa environment punya data legacy (event.payment_id ada, tapi record payment tidak ada).
+        $payment = $event->payment_id ? ModelsPayment::find($event->payment_id) : null;
         if (!$payment) {
             try {
                 $payment = ModelsPayment::create([
@@ -435,8 +436,12 @@ class Payment extends Controller {
             $event->save();
         }
 
-        $event->status_id = config('system.status.transfered'); // Update status menjadi 'Sudah Transfer'
-        $event->save();
+        // Update status hanya untuk alur transfer proof.
+        // Generate quotation tidak berarti user sudah transfer.
+        if ($method === 'transfer') {
+            $event->status_id = config('system.status.transfered'); // Update status menjadi 'Sudah Transfer'
+            $event->save();
+        }
 
         return $payment->payment_id;
     }
@@ -499,8 +504,14 @@ class Payment extends Controller {
 
     public function downloadQuotation($eventId) {
         $event = Event::find($eventId);
+        if (!$event) {
+            abort(404, 'Event tidak ditemukan.');
+        }
         $events = ViewEvents::where('event_id', $eventId)->get(); 
-        $quotation = Quotation::where('payment_id', $event->payment_id)->first();
+        $quotation = $event->payment_id ? Quotation::where('payment_id', $event->payment_id)->first() : null;
+        if (!$quotation) {
+            abort(404, 'Quotation tidak ditemukan.');
+        }
         
         $data = [
             'client_name' => $quotation['company_name'],

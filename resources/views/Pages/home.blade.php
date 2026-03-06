@@ -233,14 +233,14 @@
 
 @include('partials.teams')
 
-<!-- Topik Populer Section Begin -->
-<section class="spad home-popular-topics" data-aos="fade-up" data-aos-delay="200" data-aos-duration="2000">
+<!-- Trending Topics Section Begin -->
+<section class="latest-blog spad" data-aos="fade-up" data-aos-delay="200" data-aos-duration="2000">
 	<div class="container">
 		<div class="row">
 			<div class="col-lg-12">
 				<div class="section-title">
-					<h2>Topik Populer</h2>
-					<p>Ikuti terus topik terpopuler mengenai acara kami</p>
+					<h2>{{ __('main.Trending_Title_Before') }}<span class="section-title-accent">{{ __('main.Trending_Title_Accent') }}</span>{{ __('main.Trending_Title_After') }}</h2>
+					<p>{{ __('main.Follow_Trending_Topics') }}</p>
 				</div>
 			</div>
 		</div>
@@ -262,53 +262,7 @@
 		</div>
 	</div>
 </section>
-<!-- Topik Populer Section End -->
-
-<!-- Trending Topics Section Begin -->
-<section class="latest-blog spad" data-aos="fade-up" data-aos-delay="200" data-aos-duration="2000">
-	<div class="container">
-		<div class="row">
-			<div class="col-lg-12">
-				<div class="section-title">
-					<h2>{{ __('main.Trending_Title_Before') }}<span class="section-title-accent">{{ __('main.Trending_Title_Accent') }}</span>{{ __('main.Trending_Title_After') }}</h2>
-					<p>{{ __('main.Follow_Trending_Topics') }}</p>
-				</div>
-			</div>
-		</div>
-		<div class="row">
-			@foreach($trendingTopics as $index => $topic)
-			@if($index == 0)
-			<div class="col-lg-6">
-				<div class="latest-item set-bg large-item"
-					data-setbg="{{ asset('assets/images/blog/' . ($topic->img_path ?: 'default.jpg')) }}">
-					<div class="li-tag">{{ $topic->topic_name }}</div>
-					<div class="li-text">
-						<h4><a href="{{ route('trending-topic', ['slug' => $topic->trending_slug]) }}">{{ $topic->trending_title }}</a></h4>
-						<span><i class="fa fa-clock-o"></i> {{ \Carbon\Carbon::parse($topic->created_at)->locale('id')->isoFormat('D MMMM YYYY') }}</span>
-					</div>
-				</div>
-			</div>
-			@endif
-			@endforeach
-
-			@if($trendingTopics->count() > 1)
-			<div class="col-lg-6">
-				@foreach($trendingTopics->skip(1) as $topic)
-				<div class="latest-item set-bg"
-					data-setbg="{{ asset('assets/images/blog/' . ($topic->img_path ?: 'default.jpg')) }}">
-					<div class="li-tag">{{ $topic->topic_name }}</div>
-					<div class="li-text">
-						<h5><a href="{{ route('trending-topic', ['slug' => $topic->trending_slug]) }}">{{ $topic->trending_title }}</a></h5>
-						<span><i class="fa fa-clock-o"></i> {{ \Carbon\Carbon::parse($topic->created_at)->locale('id')->isoFormat('D MMMM YYYY') }}</span>
-					</div>
-				</div>
-				@endforeach
-			</div>
-			@endif
-		</div>
-	</div>
-</section>
-<!-- latest BLog Section End -->
+<!-- Trending Topics Section End -->
 
 @include('partials.contact')
 
