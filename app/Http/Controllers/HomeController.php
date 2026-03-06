@@ -9,6 +9,7 @@ use App\Models\ViewEvents;
 use App\Models\ViewSpeaker;
 use App\Models\ViewTrendingTopics;
 use App\Models\Category;
+use App\Models\Topic;
 use App\Models\AboutMain;
 use App\Models\AboutStory;
 use App\Models\AboutTestimonial;
@@ -46,6 +47,14 @@ class HomeController extends Controller
 
         $trendingTopics = ViewTrendingTopics::orderBy('views', 'desc')
             ->limit(6)
+            ->get();
+
+        // Popular topics (from tbl_topic) for Home "Topik Populer" section and search quick tags.
+        $popularTopics = Topic::query()
+            ->whereNotNull('topic_name')
+            ->where('topic_name', '<>', '')
+            ->orderBy('topic_name', 'asc')
+            ->limit(12)
             ->get();
 
         $categories = Category::orderBy('category_name', 'asc')->get();
@@ -106,6 +115,7 @@ class HomeController extends Controller
             'speakers',
             'events',
             'trendingTopics',
+            'popularTopics',
             'categories'
         ));
     }

@@ -52,7 +52,7 @@
 							<span class="home-search-trending-label"><i class="fa fa-fire"></i> {{ __('main.Trending_Section_Title') }}</span>
 							<div class="home-search-trending-tags">
 								@php
-									$searchTrendingTags = isset($trendingTopics) ? $trendingTopics->pluck('topic_name')->take(5)->toArray() : [];
+									$searchTrendingTags = isset($popularTopics) ? $popularTopics->pluck('topic_name')->take(5)->toArray() : [];
 									if (empty($searchTrendingTags)) {
 										$searchTrendingTags = ['AI & Technology', 'Leadership', 'Digital Marketing', 'Startup'];
 									}
@@ -232,6 +232,37 @@
 </section>
 
 @include('partials.teams')
+
+<!-- Topik Populer Section Begin -->
+<section class="spad home-popular-topics" data-aos="fade-up" data-aos-delay="200" data-aos-duration="2000">
+	<div class="container">
+		<div class="row">
+			<div class="col-lg-12">
+				<div class="section-title">
+					<h2>Topik Populer</h2>
+					<p>Ikuti terus topik terpopuler mengenai acara kami</p>
+				</div>
+			</div>
+		</div>
+		<div class="row">
+			<div class="col-lg-12">
+				<div class="home-popular-topics-tags">
+					@php
+						$topicsForHome = isset($popularTopics) ? $popularTopics : collect();
+					@endphp
+					@forelse($topicsForHome as $topic)
+						<a class="home-search-trending-tag" href="{{ route('speakers', array_filter(['keyword' => $topic->topic_name])) }}">
+							{{ $topic->topic_name }}
+						</a>
+					@empty
+						<span class="home-popular-topics-empty">Topik akan segera tersedia.</span>
+					@endforelse
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+<!-- Topik Populer Section End -->
 
 <!-- Trending Topics Section Begin -->
 <section class="latest-blog spad" data-aos="fade-up" data-aos-delay="200" data-aos-duration="2000">

@@ -755,6 +755,19 @@
   color: var(--home-primary);
 }
 
+/* Home: Topik Populer section */
+.home-popular-topics-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+}
+
+.home-popular-topics-empty {
+  color: #64748b;
+  font-size: 0.95rem;
+}
+
 /* Right column: overlapping speaker cards */
 .home-hero-search-visual {
   display: flex;

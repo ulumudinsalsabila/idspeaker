@@ -43,6 +43,10 @@ li {
     color: #171822 !important;
 }
 
+.header-section .nav-menu .mainmenu ul li .dropdown li a {
+    color: #171822 !important;
+}
+
 .language-switcher .dropdown li a:hover {
     background-color: #dddddd;
     color: #f44949 !important;
