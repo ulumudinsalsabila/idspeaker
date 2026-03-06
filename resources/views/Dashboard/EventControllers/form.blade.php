@@ -286,6 +286,14 @@
       this.value = format(this.value);
       this.setSelectionRange(start + (this.value.length - len), start + (this.value.length - len));
     });
+    // On submit: send only digits so nominal never gets extra "00" (e.g. "5.000.000" or "5000000.00" -> "5000000")
+    var form = document.getElementById('package-form');
+    if (form) {
+      form.addEventListener('submit', function() {
+        var p = document.getElementById('price');
+        if (p && p.value) p.value = (p.value || '').replace(/\D/g, '');
+      });
+    }
   }
 
   function initDetailItems() {

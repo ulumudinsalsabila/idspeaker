@@ -66,11 +66,19 @@ class EventControllers extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    /** Normalize price to digits only for storage */
+    /**
+     * Normalize price to integer (rupiah) for storage.
+     * Handles: "5.000.000", "5000000", "5000000.00" (trailing .00 must not become extra digits).
+     */
     private function normalizePrice($value)
     {
         if ($value === null || $value === '') {
             return '0';
+        }
+        $value = trim((string) $value);
+        // If value ends with .XX or ,XX (exactly 2 digits = decimal/cents), use only integer part to avoid "5000000.00" -> 500000000
+        if (preg_match('/^(.+)[.,](\d{2})$/', $value, $m)) {
+            $value = $m[1];
         }
         $digits = preg_replace('/\D/', '', $value);
         return $digits !== '' ? $digits : '0';
