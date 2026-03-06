@@ -137,15 +137,43 @@ class Reservations extends Controller
         } elseif ($phoneForWa !== '' && substr($phoneForWa, 0, 2) !== '62') {
             $phoneForWa = '62' . $phoneForWa;
         }
-        $waMessage = rawurlencode(
-            'Halo ' . $user['name'] . ', ' . "\n\n" .
-            'Terkait reservasi acara *' . $event->event_name . '* di ' . (option('SiteTitle', 'IDSpeaker') ?: 'IDSpeaker') . ', ' . "\n\n" .
-            'Apakah ada yang bisa kami bantu?'
-        );
-        $user['whatsapp_url'] = $phoneForWa !== '' ? 'https://wa.me/' . $phoneForWa . '?text=' . $waMessage : '';
 
         $event->load('status');
         $statusDisplay = StatusService::getDisplayForStatus($event->status);
+        $statusCode = $statusDisplay['code'] ?? '';
+
+        $siteTitle = option('SiteTitle', 'IDSpeaker') ?: 'IDSpeaker';
+        
+        $waClosings = [
+            'requested' => 'Terima kasih telah mempercayakan momen spesial Anda kepada kami 🙏 Reservasi Anda telah berhasil kami terima dan sedang dalam antrian proses. Tim kami akan segera menghubungi Anda untuk konfirmasi lebih lanjut.',
+        
+            'soon' => 'Terima kasih telah mempercayakan momen spesial Anda kepada kami 🙏 Reservasi Anda telah berhasil kami terima dan sedang dalam antrian proses. Tim kami akan segera menghubungi Anda untuk konfirmasi lebih lanjut.',
+        
+            'waiting_for_payment' => 'Reservasi Anda hampir selesai! 🎉 Untuk mengamankan jadwal pilihan Anda, mohon segera lakukan pembayaran sesuai quotation yang telah kami kirimkan. Jangan sampai tanggal impian Anda diambil orang lain ya! Butuh bantuan? Kami siap membantu Anda.',
+        
+            'paid' => 'Pembayaran Anda telah kami terima dengan baik ✅ Reservasi Anda kini resmi terkonfirmasi! Kami sangat antusias untuk mewujudkan momen tak terlupakan bersama Anda. Jika ada perubahan jadwal atau kebutuhan tambahan, jangan ragu untuk menghubungi kami.',
+        
+            'transfered' => 'Pembayaran Anda telah kami terima dengan baik ✅ Reservasi Anda kini resmi terkonfirmasi! Kami sangat antusias untuk mewujudkan momen tak terlupakan bersama Anda. Jika ada perubahan jadwal atau kebutuhan tambahan, jangan ragu untuk menghubungi kami.',
+        
+            'on_process' => 'Reservasi Anda sedang kami persiapkan dengan sepenuh hati 💼 Tim profesional kami bekerja keras untuk memastikan semua detail sempurna. Ada pertanyaan atau permintaan khusus? Kami selalu siap melayani Anda.',
+        
+            'on_progress' => 'Reservasi Anda sedang kami persiapkan dengan sepenuh hati 💼 Tim profesional kami bekerja keras untuk memastikan semua detail sempurna. Ada pertanyaan atau permintaan khusus? Kami selalu siap melayani Anda.',
+        
+            'completed' => 'Terima kasih telah mempercayakan momen berharga Anda kepada kami 🌟 Semoga acara berjalan dengan luar biasa dan meninggalkan kenangan indah! Kami akan sangat senang jika Anda bersedia berbagi kesan & ulasan. Sampai jumpa di momen spesial berikutnya!',
+        
+            'complate' => 'Terima kasih telah mempercayakan momen berharga Anda kepada kami 🌟 Semoga acara berjalan dengan luar biasa dan meninggalkan kenangan indah! Kami akan sangat senang jika Anda bersedia berbagi kesan & ulasan. Sampai jumpa di momen spesial berikutnya!',
+        
+            'cancelled' => 'Kami menerima pembatalan reservasi Anda dan memahami bahwa setiap situasi bisa berubah 🙏 Jika di lain waktu Anda membutuhkan layanan kami kembali, kami akan dengan senang hati membantu. Semoga dapat bekerja sama lagi di kesempatan mendatang!',
+        ];
+
+        $waClosing = $waClosings[$statusCode] ?? 'Apakah ada yang bisa kami bantu?';
+
+        $waMessage = rawurlencode(
+            'Halo ' . $user['name'] . ", \n\n" .
+            'Terkait reservasi acara *' . $event->event_name . '* di ' . $siteTitle . ", \n\n" .
+            $waClosing
+        );
+        $user['whatsapp_url'] = $phoneForWa !== '' ? 'https://wa.me/' . $phoneForWa . '?text=' . $waMessage : '';
 
         $paymentId = $event->payment_id ?? null;
         $paymentReceipt = null;
