@@ -242,13 +242,34 @@
 
 .package-program-list {
     display: block;
+    margin-left: 0;
+    margin-right: 0;
 }
 
-/* Mobile: margin kiri-kanan pada card paket */
+/* Mobile: jarak kiri-kanan card paket agar tidak mepet */
+@media (max-width: 991px) {
+    .page-package-program .speakers-list-section .container {
+        padding-left: 1.25rem;
+        padding-right: 1.25rem;
+    }
+}
+
 @media (max-width: 767px) {
+    .page-package-program .speakers-list-section .container {
+        padding-left: 1.25rem;
+        padding-right: 1.25rem;
+    }
+
     .page-package-program .paket-box {
-        margin-left: 0.75rem;
-        margin-right: 0.75rem;
+        margin-left: 0;
+        margin-right: 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .page-package-program .speakers-list-section .container {
+        padding-left: 1.125rem;
+        padding-right: 1.125rem;
     }
 }
 
