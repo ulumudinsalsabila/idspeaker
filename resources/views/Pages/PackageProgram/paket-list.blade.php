@@ -64,29 +64,59 @@
                         </div>
                         <div class="timeline-component timeline-content">
                             <div class="detail-event">
-                                <p><i class="fa fa-comment" title="Nama Sesi"></i> &nbsp; {{ $schedule['session_name'] }}</p>
-                                <p>
-                                    <i class="fa fa-hourglass" title="Lama Sesi"></i> &nbsp; 
-                                    @php
-                                        $startTime = Carbon::parse($schedule['time_start']);
-                                        $endTime = Carbon::parse($schedule['time_end']);
 
-                                        $diff = $endTime->diff($startTime);
-                                        $hours = $diff->h; 
-                                        $minutes = $diff->i;
-                                    @endphp
-                                    {{ $hours }} jam @if($minutes > 0) {{ $minutes }} menit @endif 
-                                    ({{ $schedule['is_offline'] == true ? 'Offline' : 'Online' }})
-                                </p>
-                                @if($schedule['is_offline']) <p><i class="fa fa-map-marker" aria-hidden="true" title="Lokasi"></i> &nbsp; {{ $schedule['address'] }}</p> @endif
-                                <p><i class="fa fa-user" title="Pembicara Utama"></i> &nbsp; {{ $schedule['main_speaker'] }}</p>
-                                <p><i class="fa fa-refresh" title="Pembicara Pengganti"></i> &nbsp; 
-                                    @if(!empty($schedule['other_speakers']))
-                                        {{ $schedule['other_speakers'] }}
-                                    @else 
-                                        -
-                                    @endif
-                                </p>
+                                {{-- Nama sesi --}}
+                                @if(!empty($schedule['session_name']))
+                                    <p>
+                                        <i class="fa fa-comment" title="Nama Sesi"></i>
+                                        &nbsp; {{ $schedule['session_name'] }}
+                                    </p>
+                                @endif
+
+                                {{-- Durasi sesi --}}
+                                @if(!empty($schedule['time_start']) && !empty($schedule['time_end']))
+                                    <p>
+                                        <i class="fa fa-hourglass" title="Lama Sesi"></i>
+                                        &nbsp;
+
+                                        @php
+                                            $startTime = \Carbon\Carbon::parse($schedule['time_start']);
+                                            $endTime = \Carbon\Carbon::parse($schedule['time_end']);
+
+                                            $diff = $endTime->diff($startTime);
+                                            $hours = $diff->h;
+                                            $minutes = $diff->i;
+                                        @endphp
+
+                                        {{ $hours }} jam @if($minutes > 0) {{ $minutes }} menit @endif
+                                        ({{ $schedule['is_offline'] ? 'Offline' : 'Online' }})
+                                    </p>
+                                @endif
+
+                                {{-- Lokasi --}}
+                                @if(!empty($schedule['address']) && $schedule['is_offline'])
+                                    <p>
+                                        <i class="fa fa-map-marker" title="Lokasi"></i>
+                                        &nbsp; {{ $schedule['address'] }}
+                                    </p>
+                                @endif
+
+                                {{-- Pembicara utama --}}
+                                @if(!empty($schedule['main_speaker']))
+                                    <p>
+                                        <i class="fa fa-user" title="Pembicara Utama"></i>
+                                        &nbsp; {{ $schedule['main_speaker'] }}
+                                    </p>
+                                @endif
+
+                                {{-- Pembicara pengganti --}}
+                                @if(!empty($schedule['other_speakers']))
+                                    <p>
+                                        <i class="fa fa-refresh" title="Pembicara Pengganti"></i>
+                                        &nbsp; {{ $schedule['other_speakers'] }}
+                                    </p>
+                                @endif
+
                             </div>
                         </div>
                         @endforeach
