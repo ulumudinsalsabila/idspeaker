@@ -20,7 +20,7 @@
         <article class="speaker-card-v2">
             <a href="{{ $detailUrl }}" class="speaker-card-v2-photo">
                 <img src="{{ $speaker->img_speaker ? asset($speaker->img_speaker) : asset('images/6207bf1db095b5ed03009757b35.jpg') }}" alt="{{ $speaker->speaker_name }}">
-                <span class="speaker-card-v2-badge"><i class="fa fa-certificate" aria-hidden="true"></i> Verified Expert</span>
+                <!-- <span class="speaker-card-v2-badge"><i class="fa fa-certificate" aria-hidden="true"></i> Verified Expert</span> -->
             </a>
             <div class="speaker-card-v2-body">
                 <h3 class="speaker-card-v2-name">{!! $speaker->speaker_name !!}</h3>

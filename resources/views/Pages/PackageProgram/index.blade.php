@@ -60,7 +60,7 @@
                     </button>
                 </div>
                 <div class="home-search-trending">
-                    <span class="home-search-trending-label"><i class="fa fa-fire"></i> Kategori</span>
+                    <!-- <span class="home-search-trending-label"><i class="fa fa-fire"></i> Kategori</span> -->
                     <div class="home-search-trending-tags home-search-trending-tags-speakers">
                         <button type="button" class="home-search-trending-tag home-search-trending-tag-package {{ !request('topic_category') || request('topic_category') == 'all' ? 'active' : '' }}" data-category="all">Semua</button>
                         @foreach($categories as $category)

@@ -20,33 +20,71 @@
 <section class="home-hero-search">
 	<div class="home-hero-search-bg"></div>
 	<div class="container home-hero-search-container">
-		<div class="home-hero-search-grid">
-			<div class="home-hero-search-content">
-				<h1 class="home-hero-headline" data-aos="fade-up" data-aos-duration="700" data-aos-easing="ease-out" data-aos-offset="80">{{ __('main.Hero_Headline_Before') }}<span class="home-hero-headline-accent">{{ __('main.Hero_Headline_Accent') }}</span>{{ __('main.Hero_Headline_After') }}</h1>
-				<p class="home-hero-subheadline" data-aos="fade-up" data-aos-duration="700" data-aos-easing="ease-out" data-aos-delay="100" data-aos-offset="80">{{ __('main.Hero_Subheadline') }}</p>
+		<div class="home-hero-search-content">
+			<div class="home-hero-search-grid">
 				<div class="home-search-card" data-aos="fade-up" data-aos-duration="700" data-aos-easing="ease-out" data-aos-delay="200" data-aos-offset="80">
+					<h1 class="home-hero-headline" data-aos="fade-up" data-aos-duration="700" data-aos-easing="ease-out" data-aos-offset="80">{{ __('main.Hero_Headline_Before') }}<span class="home-hero-headline-accent">{{ __('main.Hero_Headline_Accent') }}</span>{{ __('main.Hero_Headline_After') }}</h1>
+					<p class="home-hero-subheadline" data-aos="fade-up" data-aos-duration="700" data-aos-easing="ease-out" data-aos-delay="100" data-aos-offset="80">{{ __('main.Hero_Subheadline') }}</p>
 					<form action="{{ route('speakers') }}" method="GET" id="home-search-form" class="home-search-form">
-						<div class="home-search-row">
-							<div class="home-search-input-wrap">
-								<span class="home-search-icon" aria-hidden="true"><i class="fa fa-search"></i></span>
-								<input type="text" id="keyword" name="keyword" value="{{ request('keyword') }}" class="home-search-input" placeholder="{{ __('main.Search_Placeholder_Home') }}" autocomplete="off">
+						
+						<div class="home-search-group">
+							<div class="home-search-input-new">
+
+								<input
+									type="text"
+									id="keyword"
+									name="keyword"
+									value="{{ request('keyword') }}"
+									placeholder="{{ __('main.Search_Placeholder_Home') }}"
+									autocomplete="off"
+								>
 							</div>
-							<div class="home-search-filter-wrap">
-								<label for="home-category" class="home-search-label"><i class="fa fa-folder-open-o" aria-hidden="true"></i> {{ __('main.Filter_Category') }}</label>
-								<select name="category" id="home-category" class="home-search-filter">
-									<option value="all">{{ __('main.Filter_All_Categories') }}</option>
-									@isset($categories)
-										@foreach($categories as $cat)
-											<option value="{{ $cat->category_name }}" {{ request('category') == $cat->category_name ? 'selected' : '' }}>{{ $cat->category_name }}</option>
-										@endforeach
-									@endisset
-								</select>
-							</div>
+
+							<select name="category" id="home-category" class="home-search-category-new">
+								<option value="all">{{ __('main.Filter_All_Categories') }}</option>
+
+								@isset($categories)
+									@foreach($categories as $cat)
+										<option
+											value="{{ $cat->category_name }}"
+											{{ request('category') == $cat->category_name ? 'selected' : '' }}>
+											{{ $cat->category_name }}
+										</option>
+									@endforeach
+								@endisset
+							</select>
+
+							<button type="submit" class="home-search-btn-new">
+								<span class="home-search-icon-new">
+									<i class="fa fa-search"></i>
+								</span>
+							</button>
 						</div>
-						<button type="submit" class="home-search-btn">
-							<i class="fa fa-search"></i>
-							<span>{{ __('main.CTA_Search_Button') }}</span>
-						</button>
+						
+						<div class="home-search-new"> 
+							<div class="home-search-row">
+								<div class="home-search-input-wrap">
+									<span class="home-search-icon" aria-hidden="true"><i class="fa fa-search"></i></span>
+									<input type="text" id="keyword" name="keyword" value="{{ request('keyword') }}" class="home-search-input" placeholder="{{ __('main.Search_Placeholder_Home') }}" autocomplete="off">
+								</div>
+								<div class="home-search-filter-wrap">
+									<!-- <label for="home-category" class="home-search-label"><i class="fa fa-folder-open-o" aria-hidden="true"></i> {{ __('main.Filter_Category') }}</label> -->
+									<select name="category" id="home-category" class="home-search-filter">
+										<option value="all">{{ __('main.Filter_All_Categories') }}</option>
+										@isset($categories)
+											@foreach($categories as $cat)
+												<option value="{{ $cat->category_name }}" {{ request('category') == $cat->category_name ? 'selected' : '' }}>{{ $cat->category_name }}</option>
+											@endforeach
+										@endisset
+									</select>
+								</div>
+							</div>
+							<button type="submit" class="home-search-btn">
+								<i class="fa fa-search"></i>
+								<span>{{ __('main.CTA_Search_Button') }}</span>
+							</button>
+						</div>
+
 						<p class="home-search-cta-micro">{{ __('main.CTA_Micro_Copy') }}</p>
 						<div class="home-search-trending">
 							<span class="home-search-trending-label"><i class="fa fa-fire"></i> {{ __('main.Trending_Section_Title') }}</span>
@@ -64,20 +102,21 @@
 						</div>
 					</form>
 				</div>
-			</div>
-			<div class="home-hero-search-visual">
-				<div class="home-hero-visual-frame" data-aos="fade-left" data-aos-duration="700" data-aos-easing="ease-out" data-aos-delay="250" data-aos-offset="80">
-					@if(!empty($speakers) && count($speakers) >= 2)
-						<div class="home-hero-speaker-collage">
-							@foreach(array_slice($speakers, 0, 4) as $s)
-								<a href="{{ route('speakers.show', ['slug' => $s['slug']]) }}" class="home-hero-collage-item" aria-label="{{ $s['name'] }}">
-									<img src="{{ asset($s['image']) }}" alt="{{ $s['name'] }}" loading="lazy">
-								</a>
-							@endforeach
-						</div>
-					@else
-						<div class="home-hero-visual-placeholder"></div>
-					@endif
+				
+				<div class="home-hero-search-visual">
+					<div class="home-hero-visual-frame" data-aos="fade-left" data-aos-duration="700" data-aos-easing="ease-out" data-aos-delay="250" data-aos-offset="80">
+						@if(!empty($speakers) && count($speakers) >= 2)
+							<div class="home-hero-speaker-collage">
+								@foreach(array_slice($speakers, 0, 4) as $s)
+									<a href="{{ route('speakers.show', ['slug' => $s['slug']]) }}" class="home-hero-collage-item" aria-label="{{ $s['name'] }}">
+										<img src="{{ asset($s['image']) }}" alt="{{ $s['name'] }}" loading="lazy">
+									</a>
+								@endforeach
+							</div>
+						@else
+							<div class="home-hero-visual-placeholder"></div>
+						@endif
+					</div>
 				</div>
 			</div>
 		</div>

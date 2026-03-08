@@ -13,10 +13,10 @@
 <section class="speakers-hero">
     <div class="speakers-hero-container">
         <div class="speakers-hero-inner">
-            <div class="speakers-hero-tag">
+            <!-- <div class="speakers-hero-tag">
                 <i class="fa fa-trophy" aria-hidden="true"></i>
                 <span>{{ $main->hero_tag ?? 'Platform Speaker #1 di Indonesia' }}</span>
-            </div>
+            </div> -->
             <h1 class="speakers-hero-title">
                 {{ $main->hero_headline ?? 'Di Balik Ribuan Acara Luar Biasa' }}
                 <span class="speakers-hero-accent">{{ $main->hero_headline_accent ?? 'Ada Kami' }}</span>

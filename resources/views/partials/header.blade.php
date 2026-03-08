@@ -52,7 +52,8 @@
                         </form>
                     </li>
                     @else
-                    <a class="primary-btn top-btn top-btn-login" href="{{ route('login') }}">{{ __('main.Login') }}</a>
+                    <li class="@if(last(request()->segments()) == 'speakers') active @else @endif"><a href="{{ route('login') }}">{{ __('main.Login') }}</a>
+                    <!-- <a class="primary-btn top-btn top-btn-login" href="{{ route('login') }}">{{ __('main.Login') }}</a> -->
                     @endif
                 </ul>
             </nav>

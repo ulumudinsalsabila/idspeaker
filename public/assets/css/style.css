@@ -90,7 +90,7 @@ h6 {
 p {
     font-size: 18px;
     font-family: "Work Sans", sans-serif;
-    color: #6a6b7c;
+    color: #272727;
     font-weight: 400;
     line-height: 28px;
     margin: 0 0 15px 0;
@@ -138,7 +138,7 @@ ol {
 
 .section-title p {
     font-size: 18px;
-    color: #6a6b7c;
+    color: #272727;
     margin-bottom: 0;
 }
 
@@ -579,7 +579,7 @@ ol {
     list-style: none;
     font-size: 16px;
     line-height: 30px;
-    color: #6a6b7c;
+    color: #272727;
 }
 
 .ha-text ul li span {
@@ -807,7 +807,7 @@ ol {
     list-style: none;
     display: inline-block;
     font-size: 16px;
-    color: #6a6b7c;
+    color: #272727;
     margin-right: 25px;
     position: relative;
 }
@@ -835,7 +835,7 @@ ol {
 .schedule-tab .st-content .sc-widget li {
     list-style: none;
     font-size: 16px;
-    color: #6a6b7c;
+    color: #272727;
     line-height: 32px;
     position: relative;
     padding-left: 22px;
@@ -931,7 +931,7 @@ ol {
 .price-item ul li {
     list-style: none;
     font-size: 16px;
-    color: #6a6b7c;
+    color: #272727;
     line-height: 38px;
 }
 
@@ -1160,7 +1160,7 @@ ol {
 
 .cs-text .ct-address span {
     font-size: 16px;
-    color: #6a6b7c;
+    color: #272727;
 }
 
 .cs-text .ct-address p {
@@ -1189,13 +1189,13 @@ ol {
 
 .cs-text ul li span {
     font-size: 16px;
-    color: #6a6b7c;
+    color: #272727;
     display: block;
 }
 
 .cs-text .ct-links span {
     font-size: 16px;
-    color: #6a6b7c;
+    color: #272727;
 }
 
 .cs-text .ct-links p {
@@ -1350,7 +1350,7 @@ ol {
 
 .breadcrumb-text .bt-option a {
     font-size: 18px;
-    color: #6a6b7c;
+    color: #272727;
     display: inline-block;
     margin-right: 25px;
     position: relative;
@@ -1366,7 +1366,7 @@ ol {
 
 .breadcrumb-text .bt-option span {
     display: inline-block;
-    color: #6a6b7c;
+    color: #272727;
     font-size: 18px;
 }
 
@@ -1420,7 +1420,7 @@ ol {
 
 .about-text ul li {
     font-size: 16px;
-    color: #6a6b7c;
+    color: #272727;
     line-height: 30px;
     list-style: none;
 }
@@ -2278,7 +2278,7 @@ h5 {
     display: inline-block;
     font-size: 14px;
     background: #ebebeb;
-    color: #6a6b7c;
+    color: #272727;
     padding: 2px 17px 4px;
     -webkit-transition: all 0.3s;
     -o-transition: all 0.3s;
@@ -2971,7 +2971,7 @@ h5 {
 
 .trending-title-text .bt-option {
     font-size: 11pt;
-    color: #6a6b7c;
+    color: #272727;
     display: inline-block;
     position: relative;
 }

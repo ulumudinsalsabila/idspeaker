@@ -234,7 +234,7 @@
 
 .topic-card-desc {
     font-size: 0.85rem;
-    color: #6a6b7c;
+    color: #272727;
     line-height: 1.5;
     margin: 0;
 }
@@ -278,7 +278,7 @@
 
 .testimonials-placeholder {
     font-size: 0.9rem;
-    color: #6a6b7c;
+    color: #272727;
     font-style: italic;
     margin: 0;
 }
@@ -364,7 +364,7 @@
 
 .package-meta {
     font-size: 0.82rem;
-    color: #6a6b7c;
+    color: #272727;
     margin: 0 0 0.5rem 0;
 }
 
@@ -387,7 +387,7 @@
 }
 
 .no-packages {
-    color: #6a6b7c;
+    color: #272727;
     margin: 0;
 }
 
@@ -532,7 +532,7 @@
 .recommendation-card-role {
     display: block;
     font-size: 0.7rem;
-    color: #6a6b7c;
+    color: #272727;
     line-height: 1.3;
 }
 

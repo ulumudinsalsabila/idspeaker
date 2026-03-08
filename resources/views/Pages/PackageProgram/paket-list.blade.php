@@ -79,9 +79,6 @@
                                     ({{ $schedule['is_offline'] == true ? 'Offline' : 'Online' }})
                                 </p>
                                 @if($schedule['is_offline']) <p><i class="fa fa-map-marker" aria-hidden="true" title="Lokasi"></i> &nbsp; {{ $schedule['address'] }}</p> @endif
-                            </div>
-
-                            <div class="speaker">                    
                                 <p><i class="fa fa-user" title="Pembicara Utama"></i> &nbsp; {{ $schedule['main_speaker'] }}</p>
                                 <p><i class="fa fa-refresh" title="Pembicara Pengganti"></i> &nbsp; 
                                     @if(!empty($schedule['other_speakers']))
