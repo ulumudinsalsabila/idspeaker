@@ -57,38 +57,24 @@
             </div>
         </div>
         @php
-            $storyIcons = ['fa-rocket', 'fa-chart-line', 'fa-users', 'fa-lightbulb-o', 'fa-star', 'fa-trophy'];
+            $storyIcons = ['fa-rocket', 'fa-lightbulb-o', 'fa-users', 'fa-lightbulb-o', 'fa-star', 'fa-trophy'];
         @endphp
-        <div class="row about-story-row">
-            @php $half = (int) ceil($stories->count() / 2); $left = $stories->take($half); $right = $stories->skip($half); @endphp
-            <div class="col-lg-6">
-                <div class="story-left">
-                    @foreach($left as $idx => $s)
-                    <div class="story-item story-item-with-icon">
-                        <div class="story-item-icon"><i class="fa {{ $storyIcons[$idx % count($storyIcons)] }}" aria-hidden="true"></i></div>
-                        <h2>{{ $s->year }}</h2>
-                        <div class="si-text">
-                            <h4>{{ $s->title }}</h4>
-                            <p>{!! nl2br(e($s->description)) !!}</p>
+        <div class="row about-story-row" style="align-items: start;">
+            @php $half = (int) ceil($stories->count()); $left = $stories->take($half); $right = $stories->skip($half); @endphp
+            @foreach($left as $idx => $s)
+                <div class="col-lg-6">
+                    <div class="story-left">
+                        <div class="story-item story-item-with-icon">
+                            <div class="story-item-icon"><i class="fa {{ $storyIcons[$idx % count($storyIcons)] }}" aria-hidden="true"></i></div>
+                            <h2>{{ $s->year }}</h2>
+                            <div class="si-text">
+                                <h4>{{ $s->title }}</h4>
+                                <p>{!! nl2br(e($s->description)) !!}</p>
+                            </div>
                         </div>
                     </div>
-                    @endforeach
                 </div>
-            </div>
-            <div class="col-lg-6">
-                <div class="story-right">
-                    @foreach($right as $idx => $s)
-                    <div class="story-item story-item-with-icon">
-                        <div class="story-item-icon"><i class="fa {{ $storyIcons[($half + $idx) % count($storyIcons)] }}" aria-hidden="true"></i></div>
-                        <h2>{{ $s->year }}</h2>
-                        <div class="si-text">
-                            <h4>{{ $s->title }}</h4>
-                            <p>{!! nl2br(e($s->description)) !!}</p>
-                        </div>
-                    </div>
-                    @endforeach
-                </div>
-            </div>
+            @endforeach
         </div>
         @endif
 

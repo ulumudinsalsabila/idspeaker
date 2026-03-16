@@ -7912,7 +7912,7 @@ select.full-width + .select2-container {
 }
 .select2-selection--multiple .select2-selection__rendered .select2-selection__choice .select2-selection__choice__remove {
   color: #626262;
-  font-weight: 900;
+  font-weight: 700;
   margin-right: 4px;
 }
 .select2-selection--multiple.select2-container-active .select2-choices {
@@ -11264,7 +11264,7 @@ Main components
     left: 118%;
     top: -2px;
     font-size: 16px;
-    font-size: 1rem;
+    font-size: 1.22rem;
   }
   .timeline-container:not(.left) .timeline .timeline-content .event-date small {
     margin-top: 13px;
@@ -11454,7 +11454,7 @@ Main components
   left: 118%;
   top: -2px;
   font-size: 16px;
-  font-size: 1rem;
+  font-size: 1.22rem;
 }
 .timeline-container.center .timeline .timeline-content .event-date small {
   margin-top: 13px;

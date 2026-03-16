@@ -31,7 +31,7 @@
     /* Force readable hero text (some global CSS overrides heading colors). */
     .pay-confirm-hero h2 {
         margin: 0 0 6px 0;
-        font-weight: 800;
+        font-weight: 700;
         letter-spacing: -0.02em;
         color: #fff !important;
         text-shadow: 0 2px 10px rgba(0,0,0,.35);
@@ -74,7 +74,7 @@
     }
     .bank-num {
         font-size: 22px;
-        font-weight: 800;
+        font-weight: 700;
         letter-spacing: 0.04em;
         color: #0f172a;
         word-break: break-all;
@@ -191,13 +191,13 @@
                         <span class="step-pill">2</span> Detail & instruksi transfer
                     </div>
                     <div class="card-body">
-                        <div style="font-weight: 800; font-size: 16px; color:#0f172a;">{{ $event->event_name }}</div>
+                        <div style="font-weight: 700; font-size: 16px; color:#0f172a;">{{ $event->event_name }}</div>
                         <div class="pay-muted" style="margin-top: 4px;">Silakan transfer sesuai nominal yang diinformasikan oleh tim.</div>
 
                         @if(!empty($deadlineAt))
                             <div class="mt-3">
                                 <div class="pay-muted" style="font-size: 12px; text-transform: uppercase; letter-spacing: .12em; font-weight: 700;">Batas pembayaran</div>
-                                <div style="font-weight: 800; color:#0f172a;">{{ Carbon::parse($deadlineAt)->translatedFormat('d F Y') }}</div>
+                                <div style="font-weight: 700; color:#0f172a;">{{ Carbon::parse($deadlineAt)->translatedFormat('d F Y') }}</div>
                             </div>
                         @endif
 

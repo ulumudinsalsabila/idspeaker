@@ -8,7 +8,7 @@ return [
     |--------------------------------------------------------------------------
     */
 
-    'Website_Caption' => '"Akselerasi Transformasi Melalui Bimbingan Mentor Berpengalaman"',
+    'Website_Caption' => 'Akselerasi Transformasi Melalui Bimbingan Mentor Berpengalaman',
     'Website_Name' => 'IDSpeaker',
     'Sign_In' => 'Masuk',
     'Sign_Up' => 'Daftar',
@@ -208,6 +208,7 @@ return [
 
     'Get_Direction_To_Center' => 'Dapatkan petunjuk arah ke pusat acara kami',
     'Website' => 'Situs Web',
+    'Instagram' => 'Instagram',
     'Email' => 'Email',
 
     'Register' => 'Daftar',

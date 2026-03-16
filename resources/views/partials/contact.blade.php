@@ -22,10 +22,19 @@
 							{{ option('Email', '') }}
 						</li>
 					</ul>
-					<div class="ct-links">
-						<span>{{ __('main.Website') }}:</span>
-						<p>@if(option('Website'))<a href="{{ option('Website') }}" target="_blank" rel="noopener">{{ option('Website') }}</a>@endif</p>
-					</div>
+					<ul>
+						<li>
+							<span>{{ __('main.Website') }}:</span>
+							<p>@if(option('Website'))<a href="{{ option('Website') }}" target="_blank" rel="noopener">{{ option('Website') }}</a>@endif</p>
+						</li>
+						@if(option('Instagram'))
+						<li>
+							<span>{{ __('main.Instagram') }}:</span>
+							<p>@if(option('Instagram'))<a href="{{ option('Instagram') }}" target="_blank" rel="noopener">{{ option('Instagram') }}</a>@endif</p> 
+							-
+						</li>
+						@endif
+					</ul>
 				</div>
 			</div>
 			<div class="col-lg-6">

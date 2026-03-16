@@ -358,7 +358,7 @@ body:has(#epConfirmModal.show) .modal-backdrop:last-of-type {
 
 
 .ep-speakers-table-title {
-    font-size: 1rem;
+    font-size: 1.22rem;
     font-weight: 600;
     color: #334155;
     margin-bottom: 0.75rem;

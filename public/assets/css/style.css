@@ -975,7 +975,6 @@ ol {
 
 .latest-blog {
     background: #ffffff;
-    padding-bottom: 160px;
 }
 
 .latest-item {
@@ -3082,7 +3081,7 @@ h5 {
 
 .footer-partner-label {
     text-align: center;
-    font-size: 0.9rem;
+    font-size: 2rem;
     color: rgba(255, 255, 255, 0.8);
     margin-bottom: 0.75rem;
     font-weight: 500;

@@ -187,7 +187,7 @@
 .speakers-hero-title {
     font-family: "Plus Jakarta Sans", "Inter", "Work Sans", sans-serif;
     font-size: clamp(2.25rem, 5vw, 4.5rem);
-    font-weight: 800;
+    font-weight: 700;
     color: #FFFFFF;
     margin: 0 0 20px 0;
     line-height: 1.1;
@@ -196,7 +196,7 @@
 
 /* Baris kedua: warm pink / pudar untuk depth */
 .speakers-hero-accent {
-    font-weight: 800;
+    font-weight: 700;
     /* color: #FFB3B8; */
     color: #FFF;
 }
@@ -236,7 +236,7 @@
 
 .speakers-hero-stat-num {
     font-size: clamp(2rem, 3.5vw, 2.75rem);
-    font-weight: 800;
+    font-weight: 700;
     color: #FFFFFF;
     line-height: 1.2;
     display: block;
@@ -444,7 +444,7 @@
 .speaker-card-v2-name {
     font-family: "Plus Jakarta Sans", "Inter", sans-serif;
     font-size: 22px;
-    font-weight: 800;
+    font-weight: 700;
     color: #111111;
     letter-spacing: -0.01em;
     margin: 0 0 2px 0;
@@ -568,7 +568,7 @@
 
 .speaker-card-v2-price {
     font-size: 22px;
-    font-weight: 800;
+    font-weight: 700;
     color: #CC0000;
     letter-spacing: -0.01em;
 }
@@ -634,7 +634,7 @@
     grid-column: 1 / -1;
     padding: 3rem 1rem;
     margin: 0;
-    font-size: 1rem;
+    font-size: 1.22rem;
     color: var(--speakers-muted);
 }
 
@@ -826,7 +826,7 @@
     }
 
     .speaker-card-v2-name {
-        font-size: 1.25rem;
+        font-size: 1.22rem;
     }
 
     .speaker-card-v2-price {
@@ -856,7 +856,7 @@
 .page-about-us .story-item-icon {
     position: absolute;
     left: 0;
-    top: 0.1rem;
+    top: 0.6rem;
     width: 2rem;
     height: 2rem;
     display: flex;
@@ -865,7 +865,7 @@
     background: rgba(204, 0, 0, 0.12);
     color: #CC0000;
     border-radius: 50%;
-    font-size: 1rem;
+    font-size: 1.22rem;
 }
 .page-about-us .about-why-card {
     text-align: center;
@@ -890,7 +890,7 @@
 }
 .page-about-us .about-contact-minimal .about-contact-text {
     margin: 0;
-    font-size: 1rem;
+    font-size: 1.22rem;
 }
 .page-about-us .ta-role {
     font-weight: 600;

@@ -8,7 +8,7 @@ return [
     |--------------------------------------------------------------------------
     */
 
-    'Website_Caption' => '"Accelerating Transformation Through Experienced Mentor Guidance"',
+    'Website_Caption' => 'Accelerate Transformation Through Experienced Mentor Guidance',
     'Website_Name' => 'IDSpeaker',
     'Sign_In' => 'Sign In',
     'Sign_Up' => 'Sign Up',
@@ -208,6 +208,7 @@ return [
 
     'Get_Direction_To_Center' => 'Get Directions to Our Event Center',
     'Website' => 'Website',
+    'Instagram' => 'Instagram',
     'Email' => 'Email',
 
     'Register' => 'Register',

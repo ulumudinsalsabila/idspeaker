@@ -3,9 +3,9 @@
 @section('content')
 <!-- Hero Section (original) -->
 <section class="hero-section set-bg hero-home" data-setbg="{{ option('HeroImage', 'https://html.themegenix.com/evente/assets/img/hero/hero-3/slider-2.jpg') }}">
-	<div class="container header-trigger">
+	<div class="container header-trigger trust-home-section">
 		<div class="row align-items-center">
-			<div class="col-10">
+			<div class="col-11">
 				<div class="hero-text" data-aos="fade-up" data-aos-delay="400" data-aos-duration="2000">
 					<h2 class="hero-title">{{ __('main.Website_Caption') }}</h2>
 					<p class="hero-subtitle">{{ __('main.Lifeguru_Welcome') }}</p>
@@ -85,9 +85,9 @@
 							</button>
 						</div>
 
-						<p class="home-search-cta-micro">{{ __('main.CTA_Micro_Copy') }}</p>
+						<!-- <p class="home-search-cta-micro">{{ __('main.CTA_Micro_Copy') }}</p> -->
 						<div class="home-search-trending">
-							<span class="home-search-trending-label"><i class="fa fa-fire"></i> {{ __('main.Trending_Section_Title') }}</span>
+							<!-- <span class="home-search-trending-label"><i class="fa fa-fire"></i> {{ __('main.Trending_Section_Title') }}</span> -->
 							<div class="home-search-trending-tags">
 								@php
 									$searchTrendingTags = isset($popularTopics) ? $popularTopics->pluck('topic_name')->take(5)->toArray() : [];
@@ -137,7 +137,7 @@
 			</div>
 			<div class="home-trust-item" data-aos="fade-up" data-aos-duration="600" data-aos-easing="ease-out" data-aos-delay="200" data-aos-offset="60">
 				<span class="home-trust-icon"><i class="fa fa-building"></i></span>
-				<span class="home-trust-text"><span class="home-trust-label">{{ __('main.Trust_Corporate') }}</span></span>
+				<span class="home-trust-text"><span class="home-trust-number">{{ __('main.Trust_300_Number') }}</span> <span class="home-trust-label">{{ __('main.Trust_Corporate') }}</span></span>
 			</div>
 		</div>
 	</div>
@@ -161,7 +161,7 @@
 			</div>
 			<div class="col-lg-6">
 				<div class="ha-text">
-					<span class="section-eyebrow section-eyebrow--about">{{ __('main.Section_Label_About') }}</span>
+					<!-- <span class="section-eyebrow section-eyebrow--about">{{ __('main.Section_Label_About') }}</span> -->
 					<h2>{{ $aboutTitle }}</h2>
 					<p class="about-desc">{{ $aboutDesc }}</p>					
 					<!--<ul>-->
@@ -186,7 +186,7 @@
 		<div class="row">
 			<div class="col-lg-12">
 				<div class="section-title schedule-section-title">
-					<span class="section-eyebrow section-eyebrow--schedule">{{ __('main.Section_Label_Schedule') }}</span>
+					<!-- <span class="section-eyebrow section-eyebrow--schedule">{{ __('main.Section_Label_Schedule') }}</span> -->
 					<h2>{{ __('main.Popular_Program_Before') }}<span class="schedule-section-title-accent">{{ __('main.Popular_Program_Accent') }}</span>{{ __('main.Popular_Program_After') }}</h2>
 					<p>{{ __('main.Popular_Program_Description')}}</p>
 				</div>

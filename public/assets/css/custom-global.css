@@ -14,7 +14,8 @@ a,
 div,
 p,
 li {
-    font-family: "PublicSans", sans-serif !important;
+    /* font-family: "PublicSans", sans-serif !important; */
+    font-family: "Segoe UI",SegoeUI,"Helvetica Neue",Helvetica,Arial,sans-serif;
 }
 
 .text-uppercase {
@@ -277,7 +278,7 @@ a.primary-btn:not(.top-btn-login),
     border: none !important;
     border-radius: 50px;
     padding: 14px 28px;
-    font-size: 1rem;
+    font-size: 1.22rem;
     font-weight: 600;
     text-align: center;
     text-decoration: none;
@@ -318,8 +319,9 @@ a.primary-btn:not(.top-btn-login):hover,
     transition: opacity 0.5s ease, visibility 0.5s ease, background 0.25s ease, box-shadow 0.25s ease;
 }
 .whatsapp-float:hover {
-    background: #1f2937;
-    box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.2);
+    /* background: #1f2937; */
+    /* box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.2); */
+    transition: cubic-bezier(0.075, 0.82, 0.165, 1);
 }
 
 .whatsapp-float img {
@@ -350,7 +352,7 @@ a.primary-btn:not(.top-btn-login):hover,
 
 
 .whatsapp-text {
-    color: #fff;
+    color: #000;
     font-size: 12pt;
     font-weight: bold;
     position: absolute;
@@ -1010,7 +1012,7 @@ i.fa.fa-map-marker {
     background: white;
     border: none;
     border-radius: 50px;
-    font-size: 1rem;
+    font-size: 1.22rem;
     font-weight: bold;
     color: #f9488b;
     cursor: pointer;

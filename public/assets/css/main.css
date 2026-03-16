@@ -311,7 +311,7 @@ h3,
 }
 h4,
 .uk-h4 {
-  font-size: 1.25rem;
+  font-size: 1.22rem;
   line-height: 1.4;
 }
 h5,
@@ -339,7 +339,7 @@ h6,
     font-size: 2rem;
 }
 .uk-heading-xvsmall{
-    font-size: 1rem !important;
+    font-size: 1.22rem !important;
 }
 .Sponsors{
   border: 1px solid #eee;
@@ -420,7 +420,7 @@ address {
 ========================================================================== */
 blockquote {
   margin: 0 0 20px 0;
-  font-size: 1.25rem;
+  font-size: 1.22rem;
   line-height: 1.5;
   font-style: italic;
   color: #333;
@@ -1571,7 +1571,7 @@ button.uk-icon:not(:disabled) {
  * Large
  */
  .uk-form-large {
-  font-size: 1.25rem;
+  font-size: 1.22rem;
 }
 .uk-form-large:not(textarea):not([multiple]):not([size]) {
   height: 55px;
@@ -3598,7 +3598,7 @@ transition: all .25s ease-out;
 /* Title
 ========================================================================== */
 .uk-comment-title {
-  font-size: 1.25rem;
+  font-size: 1.22rem;
   line-height: 1.4;
 }
 /* Meta
@@ -4981,7 +4981,7 @@ cursor: pointer;
 ========================================================================== */
 .uk-accordion-title {
   display: block;
-  font-size: 1.25rem;
+  font-size: 1.22rem;
   line-height: 1.4;
   color: #333;
   overflow: hidden;
@@ -6081,7 +6081,7 @@ cursor: pointer;
   padding: 15px;
   background: #f8f8f8;
   color: #666;
-  font-size: 1.25rem;
+  font-size: 1.22rem;
   line-height: 1.4;
   cursor: pointer;
 }
@@ -6337,7 +6337,7 @@ cursor: pointer;
 /* Separator
 ========================================================================== */
 .uk-countdown-separator {
-  font-size: 1rem;
+  font-size: 1.22rem;
   line-height: 1.6;
 }
 /* Phone landscape and bigger */

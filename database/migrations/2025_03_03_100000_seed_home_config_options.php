@@ -24,6 +24,7 @@ class SeedHomeConfigOptions extends Migration
             ['key' => 'Address', 'value' => 'Jalan Pangkalan Jati 1 RT. 027 RW. 008 No. 45 Kelurahan Gandul, Kecamatan Cinere, Kota Depok, Jawa Barat 16512, Indonesia'],
             ['key' => 'PhoneNumber', 'value' => '+62 8954 1114 9046'],
             ['key' => 'Email', 'value' => 'hallo@life-coach.id'],
+            ['key' => 'Instagram', 'value' => 'https://www.instagram.com/lifecoach.id/'],
         ];
 
         foreach ($options as $option) {

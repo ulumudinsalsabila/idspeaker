@@ -240,12 +240,12 @@
                 <h5 class="modal-title" id="historyDetailModalLabel" style="font-size: 1.75rem; font-weight: 700;">
                     {{ __('History Detail') }}
                 </h5>
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close" style="color: white; font-size: 1.25rem;">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close" style="color: white; font-size: 1.22rem;">
                     <span aria-hidden="true">&times;</span>
                 </button>
             </div>
             <div class="modal-body" style="padding: 35px; background-color: #fafafa;">
-                <table class="table table-borderless" style="font-size: 1rem; line-height: 1.8;">
+                <table class="table table-borderless" style="font-size: 1.22rem; line-height: 1.8;">
                     <tbody>
                         <tr>
                             <th style="color: #0056b3; width: 30%; text-align: left; font-weight: 600;">{{ __('Event Name') }}</th>
@@ -299,7 +299,7 @@
                 </table>
             </div>
             <div class="modal-footer" style="background-color: #e9ecef; padding: 20px;">
-                <button type="button" class="btn btn-secondary" data-dismiss="modal" style="border-radius: 8px; padding: 10px 20px; font-size: 1rem;">{{ __('Close') }}</button>
+                <button type="button" class="btn btn-secondary" data-dismiss="modal" style="border-radius: 8px; padding: 10px 20px; font-size: 1.22rem;">{{ __('Close') }}</button>
             </div>
         </div>
     </div>

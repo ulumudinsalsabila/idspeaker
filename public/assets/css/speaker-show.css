@@ -181,7 +181,7 @@
 }
 
 .speaker-block-title {
-    font-size: 1.25rem;
+    font-size: 1.22rem;
     font-weight: 700;
     color: #171822;
     margin: 0 0 1rem 0;
@@ -192,7 +192,7 @@
 
 /* Tentang */
 .speaker-about-content {
-    font-size: 1rem;
+    font-size: 1.22rem;
     line-height: 1.75;
     color: #4a4b5c;
 }
@@ -226,7 +226,7 @@
 }
 
 .topic-card-title {
-    font-size: 1rem;
+    font-size: 1.22rem;
     font-weight: 600;
     color: #171822;
     margin: 0 0 0.4rem 0;
@@ -455,7 +455,7 @@
 }
 
 .sidebar-card-title {
-    font-size: 1rem;
+    font-size: 1.22rem;
     font-weight: 700;
     color: #171822;
     margin: 0 0 0.75rem 0;

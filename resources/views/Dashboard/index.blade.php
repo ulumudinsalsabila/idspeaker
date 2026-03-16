@@ -25,7 +25,7 @@
 .dash-stat { display: flex; align-items: center; padding: 16px 20px; border-radius: 12px; margin-bottom: 12px; color: #fff; text-decoration: none; transition: transform .15s, box-shadow .2s; }
 .dash-stat:hover { color: #fff; text-decoration: none; transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,.15); }
 .dash-stat:last-child { margin-bottom: 0; }
-.dash-stat-icon { width: 48px; height: 48px; border-radius: 10px; background: rgba(255,255,255,.25); display: flex; align-items: center; justify-content: center; font-size: 1.25rem; margin-right: 16px; flex-shrink: 0; }
+.dash-stat-icon { width: 48px; height: 48px; border-radius: 10px; background: rgba(255,255,255,.25); display: flex; align-items: center; justify-content: center; font-size: 1.22rem; margin-right: 16px; flex-shrink: 0; }
 .dash-stat-content { flex: 1; min-width: 0; }
 .dash-stat-value { font-size: 1.5rem; font-weight: 700; line-height: 1.2; }
 .dash-stat-label { font-size: 0.8rem; opacity: .9; margin-top: 2px; }

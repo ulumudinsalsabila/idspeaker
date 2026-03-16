@@ -120,7 +120,7 @@ body.page-login {
     padding: 0.65rem 1rem;
     border: 1px solid #e5e7eb;
     border-radius: 8px;
-    font-size: 1rem;
+    font-size: 1.22rem;
     transition: border-color 0.2s, box-shadow 0.2s;
 }
 .auth-split__input:focus {
@@ -181,7 +181,7 @@ body.page-login {
     border-radius: 8px;
     color: #fff !important;
     font-weight: 600;
-    font-size: 1rem;
+    font-size: 1.22rem;
     cursor: pointer;
     transition: background 0.2s;
 }
