@@ -86,7 +86,7 @@ return [
     'Sign_in_subtitle' => 'Masukkan email dan kata sandi Anda untuk masuk!',
     'Welcome_Back' => 'Selamat Datang Kembali',
     'Log_in_to_account' => 'Masuk ke akun IDSpeaker Anda',
-    'Auth_Back_To_Home' => 'Kembali ke beranda',
+    'Auth_Back_To_Home' => 'Kembali ke Beranda',
     'Auth_Back_To_Login' => 'Kembali ke login',
     'Continue_with_X' => 'Masuk dengan X',
     'Continue_with_Google' => 'Lanjutkan dengan Google',

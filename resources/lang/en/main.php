@@ -86,7 +86,7 @@ return [
     'Sign_in_subtitle' => 'Enter your email and password to sign in!',
     'Welcome_Back' => 'Welcome Back',
     'Log_in_to_account' => 'Log in to your IDSpeaker account',
-    'Auth_Back_To_Home' => 'Back to home',
+    'Auth_Back_To_Home' => 'Back to Home',
     'Auth_Back_To_Login' => 'Back to login',
     'Continue_with_X' => 'Sign in with X',
     'Continue_with_Google' => 'Continue with Google',

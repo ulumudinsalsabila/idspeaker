@@ -32,13 +32,13 @@
 				<input type="hidden" name="role" value="speaker-agent">
 
 				<div class="form-group">
-					<label for="email" class="auth-split__label">{{ __('main.Email') }} *</label>
+					<label for="email" class="auth-split__label">{{ __('main.Email') }} <span class="text-danger">*</span></label>
 					<input type="email" id="email" name="email" class="form-control auth-split__input @error('email') is-invalid @enderror" value="{{ old('email') }}" placeholder="{{ __('main.Placeholder_Email') }}" required autofocus>
 					@error('email')<div class="invalid-feedback d-block">{{ $message }}</div>@enderror
 				</div>
 
 				<div class="form-group">
-					<label for="password" class="auth-split__label">{{ __('main.Password') }} *</label>
+					<label for="password" class="auth-split__label">{{ __('main.Password') }} <span class="text-danger">*</span></label>
 					<div class="auth-split__password-wrap">
 						<input type="password" id="password" name="password" class="form-control auth-split__input @error('password') is-invalid @enderror" placeholder="{{ __('main.Enter_Password') }}" required>
 						<button type="button" class="auth-split__toggle-pwd" aria-label="Toggle password" data-target="#password">
