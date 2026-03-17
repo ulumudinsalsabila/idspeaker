@@ -16,7 +16,7 @@
 				<article class="home-speaker-card">
 					<a href="{{ !empty($speaker['slug']) ? route('speakers.show', $speaker['slug']) : url('/speakers') }}" class="home-speaker-card__photo">
 						<img src="{{ asset($speaker['image'] ?? 'assets/images/placeholder-speaker.jpg') }}" alt="{{ $speaker['name'] ?? 'Speaker' }}" loading="lazy">
-						<span class="home-speaker-card__badge"><i class="fa fa-certificate" aria-hidden="true"></i> Expert</span>
+						<!-- <span class="home-speaker-card__badge"><i class="fa fa-certificate" aria-hidden="true"></i> Expert</span> -->
 					</a>
 					<div class="home-speaker-card__body">
 						<h3 class="home-speaker-card__name">

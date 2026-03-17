@@ -502,6 +502,10 @@
   align-items: center;
 }
 
+.home-about-section .row {
+  align-items: center;
+}
+
 .hero-section.hero-home .hero-text .hero-title {
   margin-top: 5%;
 }
@@ -696,7 +700,6 @@ p{
     flex-wrap: wrap;
     margin-right: -15px;
     margin-left: -15px;
-    align-items: center;
 }
 /* new search */
 

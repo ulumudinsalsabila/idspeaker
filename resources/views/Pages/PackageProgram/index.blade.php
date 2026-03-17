@@ -70,48 +70,85 @@
                 </div>
                 <!-- Filter lainnya (collapse) -->
                 <div class="package-additional-filters-wrap">
-                    <a href="#" class="toggle-filters-link" id="togglePackageFilters"><i class="fa fa-chevron-down chevron-icon"></i> Filter lainnya</a>
-                    <div class="additional-filters" id="additional-filters" style="display: none;">
-                        <div class="filter-item">
-                            <label for="topicSelectDropdown">Topik</label>
-                            <select class="select2" id="topicSelectDropdown" disabled>
-                                <option value="all">{{ __('main.Select_All') }}</option>
-                            </select>
-                        </div>
-                        <div class="filter-item">
-                            <label for="typeSelect">Tipe</label>
-                            <select class="select2" name="tipe_event" id="typeSelect">
-                                <option value="all">{{ __('main.Select_All') }}</option>
-                                <option value="hybrid" {{ request('tipe_event') == 'hybrid' ? 'selected' : '' }}>Hybrid</option>
-                                <option value="offline" {{ request('tipe_event') == 'offline' ? 'selected' : '' }}>Offline</option>
-                                <option value="online" {{ request('tipe_event') == 'online' ? 'selected' : '' }}>Online</option>
-                            </select>
-                        </div>
-                        <div class="filter-item">
-                            <label for="eventCategorySelect">Jenis Acara</label>
-                            <select class="select2" name="event_category" id="eventCategorySelect">
-                                <option value="all">{{ __('main.Select_All') }}</option>
-                                @foreach($eventCategories as $eventCategory)
-                                <option value="{{ $eventCategory->event_category_name }}" {{ request('event_category') == $eventCategory->event_category_name ? 'selected' : '' }}>{{ $eventCategory->event_category_name }}</option>
-                                @endforeach
-                            </select>
-                        </div>
-                        <div class="filter-item price">
-                            <label for="priceRange">Harga</label>
-                            <div class="range_container">
-                                <div class="sliders_control">
-                                    <input id="fromSlider" type="range" value="{{ $minPrice }}" min="{{ $minPrice }}" max="{{ $maxPrice }}" step="50000" name="minPrice" />
-                                    <input id="toSlider" type="range" value="{{ $maxPrice }}" min="{{ $minPrice }}" max="{{ $maxPrice }}" step="50000" name="maxPrice" />
-                                </div>
-                                <div class="form_control">
-                                    <div class="form_control_container">
-                                        <input class="minmax" type="text" id="fromInput" value="Rp {{ number_format($minPrice, 0, ',', '.') }}" />
+
+                    <!-- Toggle -->
+                    <button type="button" class="toggle-filters-link" id="togglePackageFilters">
+                        <i class="fa fa-chevron-down chevron-icon"></i>
+                        <span>Filter lainnya</span>
+                    </button>
+
+                    <!-- Content -->
+                    <div class="additional-filters" id="additional-filters">
+                        <div class="filters-grid">
+
+                            <!-- Topik -->
+                            <div class="filter-item">
+                                <label for="topicSelectDropdown">Topik</label>
+                                <select class="select2" id="topicSelectDropdown" disabled>
+                                    <option value="all">{{ __('main.Select_All') }}</option>
+                                </select>
+                            </div>
+
+                            <!-- Tipe -->
+                            <div class="filter-item">
+                                <label for="typeSelect">Tipe</label>
+                                <select class="select2" name="tipe_event" id="typeSelect">
+                                    <option value="all">{{ __('main.Select_All') }}</option>
+                                    <option value="hybrid" {{ request('tipe_event') == 'hybrid' ? 'selected' : '' }}>Hybrid</option>
+                                    <option value="offline" {{ request('tipe_event') == 'offline' ? 'selected' : '' }}>Offline</option>
+                                    <option value="online" {{ request('tipe_event') == 'online' ? 'selected' : '' }}>Online</option>
+                                </select>
+                            </div>
+
+                            <!-- Jenis Acara -->
+                            <div class="filter-item">
+                                <label for="eventCategorySelect">Jenis Acara</label>
+                                <select class="select2" name="event_category" id="eventCategorySelect">
+                                    <option value="all">{{ __('main.Select_All') }}</option>
+                                    @foreach($eventCategories as $eventCategory)
+                                        <option value="{{ $eventCategory->event_category_name }}"
+                                            {{ request('event_category') == $eventCategory->event_category_name ? 'selected' : '' }}>
+                                            {{ $eventCategory->event_category_name }}
+                                        </option>
+                                    @endforeach
+                                </select>
+                            </div>
+
+                            <!-- Harga -->
+                            <div class="filter-item price">
+                                <label>Harga</label>
+
+                                <div class="range_container">
+
+                                    <div class="sliders_control">
+                                        <input id="fromSlider" type="range"
+                                            value="{{ $minPrice }}"
+                                            min="{{ $minPrice }}"
+                                            max="{{ $maxPrice }}"
+                                            step="50000"
+                                            name="minPrice" />
+
+                                        <input id="toSlider" type="range"
+                                            value="{{ $maxPrice }}"
+                                            min="{{ $minPrice }}"
+                                            max="{{ $maxPrice }}"
+                                            step="50000"
+                                            name="maxPrice" />
                                     </div>
-                                    <div class="form_control_container">
-                                        <input class="minmax" type="text" id="toInput" value="Rp {{ number_format($maxPrice, 0, ',', '.') }}" />
+
+                                    <div class="price-inputs">
+                                        <input type="text" id="fromInput"
+                                            value="Rp {{ number_format($minPrice, 0, ',', '.') }}" />
+
+                                        <span>-</span>
+
+                                        <input type="text" id="toInput"
+                                            value="Rp {{ number_format($maxPrice, 0, ',', '.') }}" />
                                     </div>
+
                                 </div>
                             </div>
+
                         </div>
                     </div>
                 </div>

@@ -292,7 +292,7 @@
 .page-speakers .home-search-trending-tags-speakers,
 .page-package-program .home-search-trending-tags-speakers {
     overflow-x: auto;
-    flex-wrap: nowrap;
+    /* flex-wrap: nowrap; */
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
     padding-bottom: 4px;
