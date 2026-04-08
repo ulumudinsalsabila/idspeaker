@@ -1171,7 +1171,7 @@ button.primary-btn-new {
 
     input#keyword {
         text-align: center;
-        height: 60px;              /* tinggi sama dengan input */
+        /* height: 60px;              tinggi sama dengan input */
     }    
     
     

@@ -8,7 +8,7 @@ return [
     |--------------------------------------------------------------------------
     */
 
-    'Website_Caption' => 'Accelerate Transformation Through Experienced Mentor Guidance',
+    'Website_Caption' => 'Empowering People to Accelerate Transformation through Experienced Guidance',
     'Website_Name' => 'IDSpeaker',
     'Sign_In' => 'Sign In',
     'Sign_Up' => 'Sign Up',
@@ -145,7 +145,7 @@ return [
     'payment' => 'Payment With Number ($20)',
     'pay_number' => 'Number',
 
-    'Lifeguru_Welcome' => 'IDSpeaker is a trusted platform that connects you with professional speakers, experienced trainers, and motivational experts from various fields to maximize the success of your events.',
+    'Lifeguru_Welcome' => 'IDSpeaker is a trusted platform that connects you with professional speakers, experienced trainers, and motivational experts from various fields to maximize the success of your programs and events.',
     'Dont_Miss_Out' => "Don't Miss Out!",
     'Countdown_Text' => 'Count Every Second Until the Launch Begins',
     'Days' => 'Days',

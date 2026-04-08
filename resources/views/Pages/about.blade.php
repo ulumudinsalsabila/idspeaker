@@ -162,7 +162,7 @@
         @php
             $contactEmail = option('Email', '');
             if ($contactEmail && (str_contains($contactEmail, 'life-coach') || str_contains($contactEmail, 'life_coach'))) {
-                $contactEmail = 'contact@idspeaker.id';
+                $contactEmail = 'halo@idspeaker.com';
             }
         @endphp
         <div class="row mt-5 about-contact-minimal">

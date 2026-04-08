@@ -56,7 +56,8 @@
 
 							<button type="submit" class="home-search-btn-new">
 								<span class="home-search-icon-new">
-									<i class="fa fa-search"></i>
+									<!-- <i class="fa fa-search"></i> -->
+									 Search
 								</span>
 							</button>
 						</div>
@@ -198,7 +199,7 @@
 					<div class="schedule-tab__toggle-wrap">
 						<ul class="nav nav-tabs" role="tablist">
 							<li class="nav-item">
-								<a class="nav-link" data-toggle="tab"
+								<a class="nav-link" data-toggle="tab" id="latest"
 									href="#tabs-terbaru" role="tab">
 									<h5>{{ __('main.Latest') }}</h5>
 								</a>
@@ -233,11 +234,13 @@
 										</span>
 									</div>
 									<div class="schedule-program-card__body">
-										<h3 class="schedule-program-card__title">{{ $data['event_name'] }}</h3>
-										<p class="schedule-program-card__instructor">
-											<i class="fa fa-user" aria-hidden="true"></i>
-											<span>{{ $data['speakers'] }}</span>
-										</p>
+										<div class="schedule-program-card__header">
+											<h3 class="schedule-program-card__title">{{ $data['event_name'] }}</h3>
+											<p class="schedule-program-card__instructor">
+												<i class="fa fa-user" aria-hidden="true"></i>
+												<span>{{ $data['speakers'] ?? 'TBA' }}</span>
+											</p>
+										</div>
 										<div class="schedule-program-card__meta">
 											<span class="schedule-program-card__meta-item" title="{{ __('main.Duration') }}">
 												<i class="fa fa-clock-o" aria-hidden="true"></i>
@@ -253,7 +256,11 @@
 												{{ $data['is_offline'] ? __('main.Mode_Offline') : __('main.Mode_Online') }}
 											</span>
 										</div>
-										<span class="schedule-program-card__cta btn primary-btn">
+										<!-- <span class="schedule-program-card__cta btn primary-btn">
+											{{ __('main.View_Detail') }}
+											<i class="fa fa-arrow-right" aria-hidden="true"></i>
+										</span> -->
+										<span class="schedule-program-card__cta_new btn primary-btn">
 											{{ __('main.View_Detail') }}
 											<i class="fa fa-arrow-right" aria-hidden="true"></i>
 										</span>
