@@ -51,7 +51,7 @@
     border-bottom: 1px solid #e5e5e5 !important;
 }
 
-.page-speakers .header-section .nav-menu .mainmenu ul li a,
+/* .page-speakers .header-section .nav-menu .mainmenu ul li a,
 .page-speakers .header-section .logo a,
 .page-speakers .header-section .nav-menu .mainmenu ul li a span,
 .page-about-us .header-section .nav-menu .mainmenu ul li a,
@@ -63,7 +63,7 @@
     color: rgba(255, 255, 255, 0.8) !important;
     font-size: 14px;
     font-weight: 500;
-}
+} */
 
 .page-speakers .header-section .nav-menu .mainmenu ul li.active a,
 .page-speakers .header-section .nav-menu .mainmenu ul li a:hover,

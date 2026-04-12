@@ -327,10 +327,15 @@ ol {
     color: #171822;
 }
 
+/* Navbar Logo - Standardized */
 .logo {
     float: left;
-    padding-top: 30px;
-    padding-bottom: 16px;
+    padding-top: var(--padding-lg); /* 24px - standardized */
+    padding-bottom: var(--padding-md); /* 16px - standardized */
+}
+
+.logo a {
+    font-family: 'Segoe UI', 'Arial', 'sans-serif';
 }
 
 .logo a {
@@ -405,14 +410,43 @@ ol {
     top: 100px;
 }
 
+/* Navbar Menu - Standardized */
 .nav-menu .mainmenu ul li a {
-    font-size: 1rem;
+    font-size: 1rem; /* 16px - standardized */
     color: #ffffff;
     text-transform: capitalize;
     font-weight: 600;
     padding: 42px 0;
     position: relative;
     display: inline-block;
+    font-family: 'Segoe UI', 'Arial', 'sans-serif';
+}
+
+.nav-menu .mainmenu ul li .dropdown li a {
+    padding: var(--padding-sm) var(--padding-sm); /* 12px 12px - standardized */
+    display: block;
+    -webkit-transition: all 0.3s;
+    -o-transition: all 0.3s;
+    transition: all 0.3s;
+    font-family: 'Segoe UI', 'Arial', 'sans-serif';
+    font-size: 0.875rem; /* 14px - standardized */
+}
+
+.nav-menu .mainmenu ul li .dropdown li a:hover {
+    color: #f44949;
+    font-family: 'Segoe UI', 'Arial', 'sans-serif';
+}
+
+.nav-menu .mainmenu ul li .dropdown li a:after {
+    display: none;
+}
+
+.nav-menu .mainmenu ul li.active a:after {
+    opacity: 1;
+}
+
+.nav-menu .mainmenu ul li:hover > a:after {
+    opacity: 1;
 }
 
 .nav-menu .mainmenu ul li a:after {
@@ -1350,29 +1384,33 @@ ol {
     margin-bottom: 40px;
 }
 
+/* Contact Section Typography - Standardized */
 .cs-text .ct-address span {
-    font-size: 16px;
+    font-size: 1rem; /* 16px - standardized */
     color: #272727;
+    font-family: 'Segoe UI', 'Arial', 'sans-serif';
 }
 
 .cs-text .ct-address p {
-    font-size: 18px;
+    font-size: 1.125rem; /* 18px - standardized */
     color: #171822;
-    line-height: 30px;
-    margin-top: 8px;
+    line-height: 1.5;
+    margin-top: 0.5rem;
+    font-family: 'Segoe UI', 'Arial', 'sans-serif';
 }
 
 .cs-text ul {
-    margin-bottom: 22px;
+    margin-bottom: 1.375rem; /* 22px - standardized */
 }
 
 .cs-text ul li {
-    font-size: 18px;
+    font-size: 1.125rem; /* 18px - standardized */
     color: #171822;
-    line-height: 36px;
-    list-style-type: none;
+    line-height: 1.5; /* 27px → 24px - better readability */
+    list-style: none;
     display: inline-block;
-    margin-right: 42px;
+    margin-right: 2.625rem; /* 42px - standardized */
+    font-family: 'Segoe UI', 'Arial', 'sans-serif';
 }
 
 .cs-text ul li:last-child {
@@ -1380,21 +1418,23 @@ ol {
 }
 
 .cs-text ul li span {
-    font-size: 16px;
+    font-size: 1rem; /* 16px - standardized */
     color: #272727;
     display: block;
+    font-family: 'Segoe UI', 'Arial', 'sans-serif';
 }
 
 .cs-text .ct-links span {
-    font-size: 16px;
+    font-size: 1rem; /* 16px - standardized */
     color: #272727;
+    font-family: 'Segoe UI', 'Arial', 'sans-serif';
 }
 
 .cs-text .ct-links p {
-    font-size: 18px;
+    font-size: 1.125rem; /* 18px - standardized */
     color: #171822;
-    line-height: 30px;
-    margin-top: 8px;
+    line-height: 1.5; /* 30px → 24px - better readability */
+    font-family: 'Segoe UI', 'Arial', 'sans-serif';
 }
 
 .cs-map {
@@ -1781,7 +1821,6 @@ ol {
     font-size: 20px;
     color: #171822;
     line-height: 32px;
-    font-weight: 500;
 }
 
 /*---------------------

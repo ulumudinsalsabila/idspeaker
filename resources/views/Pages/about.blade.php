@@ -170,7 +170,7 @@
                 <p class="about-contact-text">
                     <span>{{ __('main.phone') }}: {{ option('PhoneNumber', '') }}</span>
                     <span class="mx-2">|</span>
-                    <span>{{ __('main.Email') }}: <a href="mailto:{{ $contactEmail }}">{{ $contactEmail }}</a></span>
+                    <span>{{ __('main.Email') }}: <a href="mailto:{{ $contactEmail }}" style="color:black">{{ $contactEmail }}</a></span>
                 </p>
             </div>
         </div>
