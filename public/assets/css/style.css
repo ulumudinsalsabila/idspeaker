@@ -441,8 +441,25 @@ ol {
   Hero
 -----------------------*/
 
+/* CSS Variables for Consistent Padding */
+:root {
+    --padding-xs: 0.5rem;    /* 8px */
+    --padding-sm: 0.75rem;   /* 12px */
+    --padding-md: 1rem;      /* 16px */
+    --padding-lg: 1.5rem;    /* 24px */
+    --padding-xl: 2rem;     /* 32px */
+    --padding-2xl: 2.5rem;  /* 40px */
+    --padding-3xl: 3rem;     /* 48px */
+    --padding-4xl: 4rem;     /* 64px */
+    --padding-5xl: 6.25rem;  /* 100px */
+}
+
 .hero-section {
-    padding-top: 100px;
+    padding-top: var(--padding-5xl); /* 100px */
+}
+
+.hero-text {
+    padding: var(--padding-md) var(--padding-lg); /* 16px 24px */
 }
 
 .hero-section .hero-text {
@@ -463,6 +480,92 @@ ol {
     font-weight: 600;
     margin-top: 24px;
     margin-bottom: 35px;
+}
+
+/* Responsive Hero Section */
+@media (max-width: 768px) {
+    .hero-section .hero-text h2 {
+        font-size: 2.5rem; /* 40px - better for mobile */
+        line-height: 1.2;
+        margin-top: 1rem;
+        margin-bottom: 1.5rem;
+    }
+    .hero-section .hero-text p {
+        font-size: 1rem;
+        margin-bottom: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-section .hero-text h2 {
+        font-size: 2rem; /* 32px - better for small mobile */
+        line-height: 1.1;
+        margin-top: 0.75rem;
+        margin-bottom: 1.25rem;
+    }
+    .hero-section .hero-text span {
+        font-size: 0.875rem; /* 14px */
+    }
+    .hero-section .hero-text p {
+        font-size: 0.875rem; /* 14px */
+    }
+}
+
+/* Responsive Search Section */
+@media (max-width: 768px) {
+    .home-hero-search {
+        padding: 2rem 0;
+    }
+    .home-hero-search-container {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+    .home-hero-search-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+    .home-search-card {
+        padding: 1rem;
+    }
+    .home-search-form {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+    }
+    .home-search-input {
+        font-size: 1rem;
+        padding: 0.75rem;
+    }
+    .home-search-btn {
+        font-size: 0.875rem;
+        padding: 0.75rem 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .home-hero-search {
+        padding: 1.5rem 0;
+    }
+    .home-hero-search-container {
+        padding-left: 0.75rem;
+        padding-right: 0.75rem;
+    }
+    .home-hero-search-grid {
+        gap: 1rem;
+    }
+    .home-search-card {
+        padding: 0.75rem;
+    }
+    .home-search-input {
+        font-size: 0.875rem;
+        padding: 0.625rem;
+    }
+    .home-search-btn {
+        font-size: 0.875rem;
+        padding: 0.625rem 0.875rem;
+    }
+    .home-search-trending {
+        margin-top: 1rem;
+    }
 }
 
 .start-search-text {
@@ -2680,9 +2783,9 @@ h5 {
     }
 }
 
-/* Tablet Device: 768px */
+/* Tablet Device: 768px - 1023px */
 
-@media only screen and (min-width: 768px) and (max-width: 991px) {
+@media only screen and (min-width: 768px) and (max-width: 1023px) {
     .nav-menu .primary-btn.top-btn {
         display: none;
     }
@@ -2690,7 +2793,7 @@ h5 {
         margin-right: 20px;
     }
     .bh-text h2 {
-        font-size: 45px;
+        font-size: 2.5rem; /* 40px - better scaling */
     }
     .nav-menu .mainmenu ul li:last-child {
         margin-right: 0;
@@ -2867,6 +2970,47 @@ h5 {
 
 .preview-container-poster img {
     border-radius: 5px;
+}
+
+/* Small Mobile: 375px */
+@media only screen and (max-width: 375px) {
+    .hero-section .hero-text h2 {
+        font-size: 2rem !important; /* 24px - optimal for 375px */
+        line-height: 1.2;
+        margin-top: 0.5rem;
+        margin-bottom: 1rem;
+    }
+    .hero-section .hero-text p {
+        font-size: 1em !important; /* 12px */
+        margin-bottom: 0.75rem;
+    }
+    .hero-section .hero-text span {
+        font-size: 1em !important; /* 12px */
+    }
+    .home-hero-search {
+        padding: 1rem 0;
+    }
+    .home-hero-search-container {
+        padding-left: 0.5rem;
+        padding-right: 0.5rem;
+    }
+    .home-search-card {
+        padding: 0.5rem;
+    }
+    .home-search-input {
+        font-size: 1em !important;
+        padding: 0.5rem;
+    }
+    .home-search-btn {
+        font-size: 1em !important;
+        padding: 0.5rem 0.75rem;
+    }
+    .partner-logo img {
+        width: 100px;
+    }
+    .partner-logo .item img {
+        height: 50px;
+    }
 }
 
 /* Small Mobile: 320px */
@@ -3090,18 +3234,49 @@ h5 {
     margin: 0 auto;
     display: block;
     filter: brightness(0) invert(1);
-  }
-  
+}
 
-  .splide__slide {
+.splide__slide {
     margin-right: 20px; /* Jarak antar slide */
-  }
-  /* Atur tinggi item (misalnya gambar) di dalam slide */
-  .splide__slide img {
-    height: 10px;      /* Tinggi gambar disesuaikan */
-    object-fit: cover;  /* Pastikan gambar tetap rapi */
-  }
-  
+}
+
+/* Responsive Partner Carousel */
+@media (max-width: 768px) {
+    #partner-carousel .splide__slide img {
+        height: 25px;
+    }
+    .splide__slide {
+        margin-right: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    #partner-carousel .splide__slide img {
+        height: 20px;
+    }
+    .splide__slide {
+        margin-right: 12px;
+    }
+}
+
+@media (max-width: 360px) {
+    #partner-carousel .splide__slide img {
+        height: 18px;
+    }
+    .splide__slide {
+        margin-right: 10px;
+    }
+}
+
+/* Remove duplicate and conflicting rules */
+.splide__slide img {
+    height: 30px; /* Default height */
+    width: auto;
+    object-fit: contain;
+    margin: 0 auto;
+    display: block;
+    filter: brightness(0) invert(1);
+}
 
 
 .round-image {
