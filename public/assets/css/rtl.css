@@ -5,10 +5,10 @@ RIGHT TO LEFT - RTL
 ==============================
 */
 body{
-    font-family: 'Almarai', sans-serif  !important;
+    font-family: 'Segoe UI', 'Arial', 'sans-serif' !important;
 }
 header a{
-   font-family: 'Almarai', sans-serif   !important;
+   font-family: 'Segoe UI', 'Arial', 'sans-serif' !important;
     font-size: 14px;
 }
 h2,
@@ -21,27 +21,27 @@ related-title,
 texttitle-home-3,
 p
 {
-   font-family: 'Almarai', sans-serif   !important;
+   font-family: 'Segoe UI', 'Arial', 'sans-serif' !important;
 }
 
 .uk-navbar-nav a{
- font-family: 'Almarai', sans-serif   !important;
+ font-family: 'Segoe UI', 'Arial', 'sans-serif' !important;
 }
 .uk-button{
-  font-family: 'Almarai', sans-serif   !important;
+  font-family: 'Segoe UI', 'Arial', 'sans-serif' !important;
 }
 
 .sidebar .nav-item .nav-link{
-	font-family: 'Almarai', sans-serif  !important;
+	font-family: 'Segoe UI', 'Arial', 'sans-serif' !important;
 }
 .social{
 	float: left;
 }
 .video-title a{
-	font-family: 'Almarai', sans-serif   !important;
+	font-family: 'Segoe UI', 'Arial', 'sans-serif' !important;
 }
 .channels-title a{
-	font-family: 'Almarai', sans-serif  !important;
+	font-family: 'Segoe UI', 'Arial', 'sans-serif' !important;
 }
 .box{
 	text-align: right;

@@ -19,10 +19,19 @@
 	<link rel="icon" type="image/png" sizes="96x96" href="{{ asset('assets/images/icon.png') }}">
 	<link rel="icon" type="image/png" sizes="16x16" href="{{ asset('assets/images/icon.png') }}">
 
-	<!-- Google Font -->
-	<link href="https://fonts.googleapis.com/css?family=Work+Sans:400,500,600,700,800,900&display=swap" rel="stylesheet">
-	<link href="https://fonts.googleapis.com/css?family=Poppins:400,500,600,700&display=swap" rel="stylesheet">
-	<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet">
+	<!-- Microsoft System Fonts -->
+	<style>
+		body {
+			font-family: 'Segoe UI', 'Arial', 'sans-serif';
+		}
+		h1, h2, h3, h4, h5, h6 {
+			font-family: 'Segoe UI', 'Arial', 'sans-serif';
+			font-weight: 600;
+		}
+		.font-display {
+			font-family: 'Segoe UI', 'Arial', 'sans-serif';
+		}
+	</style>
 
 	<!-- Css Styles  -->
 	<link rel="stylesheet" href="{{ asset('assets/css/bootstrap.min.css') }}" type="text/css">

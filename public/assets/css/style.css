@@ -35,15 +35,13 @@
 html,
 body {
     /* height: 100%;
-	font-family: "Work Sans", sans-serif;
+	font-family: 'Segoe UI', 'Arial', 'sans-serif';
 	-webkit-font-smoothing: antialiased;
 	font-smoothing: antialiased; */
 
     margin: 0;
-    font-family: "Open+Sans", -apple-system, BlinkMacSystemFont, "Segoe UI",
-        Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji",
-        "Segoe UI Emoji", "Segoe UI Symbol";
-    font-size: 0.875rem;
+    font-family: 'Segoe UI', 'Arial', 'sans-serif';
+    font-size: 1rem;
     font-weight: 400;
     line-height: 1.5;
     color: #5e6e82;
@@ -60,39 +58,39 @@ h6 {
     margin: 0;
     color: #111111;
     font-weight: 400;
-    font-family: "Work Sans", sans-serif;
+    font-family: 'Segoe UI', 'Arial', 'sans-serif';
 }
 
 h1 {
-    font-size: 70px;
+    font-size: 3rem;
 }
 
 h2 {
-    font-size: 36px;
+    font-size: 2.25rem;
 }
 
 h3 {
-    font-size: 30px;
+    font-size: 1.875rem;
 }
 
 h4 {
-    font-size: 24px;
+    font-size: 1.5rem;
 }
 
 h5 {
-    font-size: 18px;
+    font-size: 1.25rem;
 }
 
 h6 {
-    font-size: 16px;
+    font-size: 1.125rem;
 }
 
 p {
-    font-size: 18px;
-    font-family: "Work Sans", sans-serif;
+    font-size: 1rem;
+    font-family: 'Segoe UI', 'Arial', 'sans-serif';
     color: #272727;
     font-weight: 400;
-    line-height: 28px;
+    line-height: 1.5;
     margin: 0 0 15px 0;
 }
 
@@ -130,14 +128,14 @@ ol {
 }
 
 .section-title h2 {
-    font-size: 40px;
+    font-size: 2.5rem;
     font-weight: 700;
     color: #171822;
     margin-bottom: 10px;
 }
 
 .section-title p {
-    font-size: 18px;
+    font-size: 1rem;
     color: #272727;
     margin-bottom: 0;
 }
@@ -212,19 +210,21 @@ ol {
         linear-gradient(to right, #ee8425 0%, #f9488b 100%);
 } */
 
-
 .primary-btn {
     background-image: linear-gradient(to right, #ee2525 0%, #f9488b 100%), linear-gradient(to right, #ee8425 0%, #f94881 100%);
     display: inline-block;
-    font-size: 16px;
+    font-size: 1rem;
     font-weight: 600;
     padding: 12px 40px;
     color: #ffffff;
     text-align: center;
+    cursor: pointer;
+    border: none;
     border-radius: 50px;
-    background-image: -webkit-gradient(linear, left top, right top, from(#ee8425), to(#f94848)), -webkit-gradient(linear, left top, right top, from(#ee8425), to(#f9488b));
-    background-image: linear-gradient(to right, #ee2525 0%, #f9488b 100%), linear-gradient(to right, #ee8425 0%, #f94848 100%);
-    background-image: linear-gradient(to right, #ee2525 0%, #f9488b 100%), linear-gradient(to right, #ee8425 0%, #f9488b 100%);
+    text-transform: uppercase;
+    position: relative;
+    transition: all 0.3s;
+    z-index: 1;
 }
 
 .primary-btn:hover {
@@ -406,7 +406,7 @@ ol {
 }
 
 .nav-menu .mainmenu ul li a {
-    font-size: 16px;
+    font-size: 1rem;
     color: #ffffff;
     text-transform: capitalize;
     font-weight: 600;
@@ -910,7 +910,7 @@ ol {
 .price-item .pi-price h2 {
     font-size: 40px;
     color: #ffffff;
-    font-family: "Poppins", sans-serif;
+    font-family: 'Segoe UI', 'Arial', 'sans-serif';
     font-weight: 600;
     display: inline-block;
     position: relative;
@@ -1356,7 +1356,7 @@ ol {
     right: -17px;
     top: 2px;
     content: "Ã¯â€žâ€¦";
-    font-family: "FontAwesome";
+    font-family: 'Segoe UI', 'Arial', 'sans-serif';
 }
 
 .breadcrumb-text .bt-option span {

@@ -5,7 +5,7 @@
 
    html {
     /* 1 */
-    font-family: "Montserrat", san-serif;
+    font-family: 'Segoe UI', 'Arial', 'sans-serif';
     font-size: 16px;
     font-weight: normal;
     line-height: 1.5;
@@ -19,7 +19,7 @@
  */
  body {
   margin: 0;
-  font-family: "Montserrat", san-serif;
+  font-family: 'Segoe UI', 'Arial', 'sans-serif';
 
 }
 /* Selection pseudo-element
@@ -266,7 +266,7 @@ h6,
 .uk-heading-xlarge,
 .uk-heading-2xlarge {
   margin: 0 0 20px 0;
-  font-family: 'Staatliches', cursive;
+  font-family: 'Segoe UI', 'Arial', 'sans-serif';
   font-weight: normal;
   color: #333;
   text-transform: none;
@@ -1949,7 +1949,7 @@ select.uk-form-width-xsmall {
   margin: 0;
   /* 2 */
   border: none;
-  font-family: "Montserrat", san-serif;
+  font-family: 'Segoe UI', 'Arial', 'sans-serif';
   font-weight: 400;
   /* 3 */
   overflow: visible;
@@ -4160,7 +4160,7 @@ transition: all .25s ease-out;
   padding: 0 15px;
   /* 3 */
   font-size: .9375rem;
-  font-family: "Montserrat", san-serif;
+  font-family: 'Segoe UI', 'Arial', 'sans-serif';
   font-weight: 600;
   /* 4 */
   text-decoration: none;

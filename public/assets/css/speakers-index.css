@@ -185,7 +185,7 @@
 
 /* Heading: 64–72px, weight 800, letter-spacing -0.02em, line-height 1.1 */
 .speakers-hero-title {
-    font-family: "Plus Jakarta Sans", "Inter", "Work Sans", sans-serif;
+    font-family: 'Segoe UI', 'Arial', 'sans-serif';
     font-size: clamp(2.25rem, 5vw, 4.5rem);
     font-weight: 700;
     color: #FFFFFF;
