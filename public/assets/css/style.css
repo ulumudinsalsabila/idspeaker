@@ -649,14 +649,108 @@ ol {
     box-shadow: 0px 0px 30px rgba(11, 12, 48, 0.15);
     margin-right: 30px;
     border-radius: 40px;
-    
+    overflow: hidden;
+}
+
+/* Responsive About Section Layout */
+@media (max-width: 768px) {
+    .home-about-section .row {
+        flex-direction: column;
+        gap: 2rem;
+    }
+    .ha-pic {
+        margin-right: 0;
+        margin-bottom: 1.5rem;
+        text-align: center;
+    }
+    .ha-text {
+        text-align: center;
+        padding: 0 1rem;
+    }
+    .ha-text h2 {
+        font-size: 2rem;
+        margin-bottom: 1rem;
+    }
+    .ha-text p {
+        font-size: 1rem;
+        margin-bottom: 1.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .home-about-section .row {
+        gap: 1.5rem;
+    }
+    .ha-pic {
+        margin-bottom: 1rem;
+    }
+    .ha-text {
+        padding: 0 0.75rem;
+    }
+    .ha-text h2 {
+        font-size: 1.75rem;
+        margin-bottom: 0.75rem;
+    }
+    .ha-text p {
+        font-size: 0.875rem;
+        margin-bottom: 1.25rem;
+    }
+}
+
+@media (max-width: 360px) {
+    .home-about-section .row {
+        gap: 1rem;
+    }
+    .ha-pic {
+        margin-bottom: 0.75rem;
+    }
+    .ha-text {
+        padding: 0 0.5rem;
+    }
+    .ha-text h2 {
+        font-size: 1.5rem;
+        margin-bottom: 0.5rem;
+    }
+    .ha-text p {
+        font-size: 0.8rem;
+        margin-bottom: 1rem;
+    }
 }
 
 .ha-pic img {
-    min-width: 100%;
-    border-radius: 2px;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
     border-radius: 40px;
-    
+    object-fit: cover;
+}
+
+/* Responsive About Section Image */
+@media (max-width: 768px) {
+    .ha-pic img {
+        max-height: 300px;
+        width: 100%;
+        object-fit: cover;
+        border-radius: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .ha-pic img {
+        max-height: 250px;
+        width: 100%;
+        object-fit: cover;
+        border-radius: 15px;
+    }
+}
+
+@media (max-width: 360px) {
+    .ha-pic img {
+        max-height: 200px;
+        width: 100%;
+        object-fit: cover;
+        border-radius: 12px;
+    }
 }
 
 .ha-text h2 {
