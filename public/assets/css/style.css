@@ -1382,6 +1382,22 @@ ol {
 .contact-section .section-title {
     text-align: left;
     margin-bottom: 40px;
+    font-family: 'Segoe UI', 'Arial', 'sans-serif';
+}
+
+.contact-section .section-title h2 {
+    font-family: 'Segoe UI', 'Arial', 'sans-serif';
+    font-size: 2.25rem; /* 36px - standardized */
+    font-weight: 700;
+    color: #171822;
+}
+
+.contact-section .section-title p {
+    font-family: 'Segoe UI', 'Arial', 'sans-serif';
+    font-size: 1rem; /* 16px - standardized */
+    font-weight: 400;
+    color: #272727;
+    line-height: 1.5;
 }
 
 /* Contact Section Typography - Standardized */
@@ -1446,6 +1462,34 @@ ol {
 
 .cs-map iframe {
     width: 100%;
+    font-family: 'Segoe UI', 'Arial', 'sans-serif';
+}
+
+/* Contact Section Links - Standardized */
+.cs-text ul li a {
+    font-family: 'Segoe UI', 'Arial', 'sans-serif';
+    font-size: 1.125rem; /* 18px - standardized */
+    color: #171822;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.cs-text ul li a:hover {
+    color: #f44949;
+    text-decoration: underline;
+}
+
+.cs-text .ct-links p a {
+    font-family: 'Segoe UI', 'Arial', 'sans-serif';
+    font-size: 1.125rem; /* 18px - standardized */
+    color: #171822;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.cs-text .ct-links p a:hover {
+    color: #f44949;
+    text-decoration: underline;
 }
 
 /*---------------------
