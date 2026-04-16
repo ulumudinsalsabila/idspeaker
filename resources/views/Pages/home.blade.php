@@ -260,7 +260,7 @@
 											{{ __('main.View_Detail') }}
 											<i class="fa fa-arrow-right" aria-hidden="true"></i>
 										</span> -->
-										<span class="schedule-program-card__cta_new btn primary-btn">
+										<span class="home-speaker-card__link">
 											{{ __('main.View_Detail') }}
 											<i class="fa fa-arrow-right" aria-hidden="true"></i>
 										</span>

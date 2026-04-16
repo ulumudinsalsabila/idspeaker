@@ -27,7 +27,9 @@
 							@endif
 						</h3>
 						<p class="home-speaker-card__role">{{ $speaker['role'] ?? 'Speaker' }}</p>
-						<a href="{{ !empty($speaker['slug']) ? route('speakers.show', $speaker['slug']) : url('/speakers') }}" class="home-speaker-card__link">Lihat Detail <i class="fa fa-arrow-right" aria-hidden="true"></i></a>
+						<a href="{{ !empty($speaker['slug']) ? route('speakers.show', $speaker['slug']) : url('/speakers') }}" class="home-speaker-card__link">
+								{{ __('main.View_Detail') }}
+							 <i class="fa fa-arrow-right" aria-hidden="true"></i></a>
 					</div>
 				</article>
 			</div>
