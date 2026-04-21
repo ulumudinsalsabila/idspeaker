@@ -13,6 +13,7 @@
         "barryvdh/laravel-dompdf": "^2.2",
         "cviebrock/eloquent-sluggable": "^8.0",
         "davmixcool/laravel-meta-manager": "^1.2",
+        "doctrine/dbal": "^3.10",
         "fideloper/proxy": "^4.2",
         "fruitcake/laravel-cors": "^2.0",
         "guzzlehttp/guzzle": "^7.0.1",
