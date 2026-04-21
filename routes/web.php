@@ -50,6 +50,9 @@ use App\Http\Controllers\Dashboard\EventControllers;
 use App\Http\Controllers\Dashboard\CategoryControllers;
 use App\Http\Controllers\Dashboard\TopicControllers;
 use App\Http\Controllers\Dashboard\HistoryControllers;
+use Illuminate\Support\Facades\Auth;
+use Mcamara\LaravelLocalization\Facades\LaravelLocalization;
+
 /*
 |--------------------------------------------------------------------------
 | ImageUploadController
@@ -89,61 +92,62 @@ Route::get('/payment/confirm/quotation', [Payment::class, 'confirmQuotationPdf']
 |
 */
 Route::group([
-'prefix' => LaravelLocalization::setLocale(),
-'middleware' => [ 'localeSessionRedirect', 'localizationRedirect', 'localeViewPath' ]
+    'prefix' => LaravelLocalization::setLocale(),
+    'middleware' => [ 'localeSessionRedirect', 'localizationRedirect', 'localeViewPath' ]
 ],
 function () {
-Route::get('/register', [RegisterController::class, 'chooseRole'])->name('register');
-Auth::routes();
-Route::get('/', [HomeController::class, 'index'])->name('home');
-Route::get('/about-us', [HomeController::class, 'aboutUs']);
-Route::get('/articles', [HomeController::class, 'articles'])->name('articles.index');
-Route::get('/articles/{slug}', [HomeController::class, 'articleShow'])->name('articles.show');
+    Route::get('/register', [RegisterController::class, 'chooseRole'])->name('register');
+    Auth::routes();
 
-Route::get('search', [SearchController::class, 'search']);
-Route::get('speakers', [Speakers::class, 'index']);
-Route::post('/speakers', [Speakers::class, 'index'])->name('speakers');
+    Route::get('/', [HomeController::class, 'index'])->name('home');
+    Route::get('/about-us', [HomeController::class, 'aboutUs']);
+    Route::get('/articles', [HomeController::class, 'articles'])->name('articles.index');
+    Route::get('/articles/{slug}', [HomeController::class, 'articleShow'])->name('articles.show');
 
-Route::get('/speakers', [Speakers::class, 'index'])->name('speakers');
-Route::post('/speakers', [Speakers::class, 'search'])->name('speakers.search');
-Route::get('/speakers/{slug}', [Speakers::class, 'show'])->name('speakers.show');
-Route::get('/topics-by-category/{categoryId}', [Speakers::class, 'getTopicsByCategory']);
-Route::get('/package-program', [PackageProgram::class, 'index'])->name('package-programs');
-Route::get('/package-program/{slug}', [PackageProgram::class, 'detail'])->name('package-program');
-Route::get('/package-program/speaker/{speakerName}', [PackageProgram::class, 'listBySpeaker'])->name('package-program.speaker');
-Route::get('/get-package/{eventId}', [PackageProgram::class, 'getPackage']);
-Route::get('/event-planner', [EventPlanner::class, 'index'])->name('event-planner.index');
-Route::post('/validate', [EventPlanner::class, 'validateData'])->name('event-planner.validate');
-Route::post('/store', [EventPlanner::class, 'store'])->name('event-planner.store');
-Route::get('/template-email', [EventPlanner::class, 'templateEmail']);
+    Route::get('search', [SearchController::class, 'search']);
+    Route::get('speakers', [Speakers::class, 'index']);
+    Route::post('/speakers', [Speakers::class, 'index'])->name('speakers');
 
-Route::get('Contact_us', [HomeController::class, 'Contacts']);
-Route::get('FAQ', [HomeController::class, 'FAQ']);
+    Route::get('/speakers', [Speakers::class, 'index'])->name('speakers');
+    Route::post('/speakers', [Speakers::class, 'search'])->name('speakers.search');
+    Route::get('/speakers/{slug}', [Speakers::class, 'show'])->name('speakers.show');
+    Route::get('/topics-by-category/{categoryId}', [Speakers::class, 'getTopicsByCategory']);
+    Route::get('/package-program', [PackageProgram::class, 'index'])->name('package-programs');
+    Route::get('/package-program/{slug}', [PackageProgram::class, 'detail'])->name('package-program');
+    Route::get('/package-program/speaker/{speakerName}', [PackageProgram::class, 'listBySpeaker'])->name('package-program.speaker');
+    Route::get('/get-package/{eventId}', [PackageProgram::class, 'getPackage']);
+    Route::get('/event-planner', [EventPlanner::class, 'index'])->name('event-planner.index');
+    Route::post('/validate', [EventPlanner::class, 'validateData'])->name('event-planner.validate');
+    Route::post('/store', [EventPlanner::class, 'store'])->name('event-planner.store');
+    Route::get('/template-email', [EventPlanner::class, 'templateEmail']);
 
-Route::get('/register/personal', [RegisterController::class, 'showPersonalForm'])->name('register.personal');
-Route::get('/register/agent', [RegisterController::class, 'showAgentForm'])->name('register.agent');
-Route::get('/register/company', [RegisterController::class, 'showCompanyForm'])->name('register.company');
-Route::get('/register/admin', [RegisterController::class, 'showAdminForm'])->name('register.admin');
+    Route::get('Contact_us', [HomeController::class, 'Contacts']);
+    Route::get('FAQ', [HomeController::class, 'FAQ']);
 
-Route::post('/register/user', [RegisterController::class, 'registerUser'])->name('register.user.submit');
-Route::post('/register/personal', [RegisterController::class, 'registerPersonal'])->name('register.personal.submit');
-Route::post('/register/agent', [RegisterController::class, 'registerAgent'])->name('register.agent.submit');
-Route::post('/register/company', [RegisterController::class, 'registerCompany'])->name('register.company.submit');
-Route::post('/register/admin', [RegisterController::class, 'registerAdmin'])->name('register.admin.submit');
+    Route::get('/register/personal', [RegisterController::class, 'showPersonalForm'])->name('register.personal');
+    Route::get('/register/agent', [RegisterController::class, 'showAgentForm'])->name('register.agent');
+    Route::get('/register/company', [RegisterController::class, 'showCompanyForm'])->name('register.company');
+    Route::get('/register/admin', [RegisterController::class, 'showAdminForm'])->name('register.admin');
 
-Route::get('/profile', [UserProfile::class, 'profile'])->middleware(['auth', 'redirectAdminFromProfile', 'customRole:user'])->name('user.profile');
-Route::post('/update-profile', [UserProfile::class, 'updateProfile'])->middleware('customRole:user')->name('user.update-profile');
-Route::post('/update-photo', [UserProfile::class, 'updatePhoto'])->middleware('customRole:user')->name('user.update-photo');
-Route::get('/my-reservation', [UserProfile::class, 'myReservation'])->middleware('customRole:user')->name('user.reservation');
-Route::get('/reservation-detail/{eventId}', [UserProfile::class, 'reservationDetail'])->middleware('customRole:user')->name('user.reservation-detail');
-Route::get('/update-reservation/{eventId}', [UserProfile::class, 'updateReservation'])->middleware('customRole:user')->name('user.update-reservation');
-Route::post('/save-update', [EventPlanner::class, 'saveUpdate'])->middleware('customRole:user')->name('event-planner.save-update');
+    Route::post('/register/user', [RegisterController::class, 'registerUser'])->name('register.user.submit');
+    Route::post('/register/personal', [RegisterController::class, 'registerPersonal'])->name('register.personal.submit');
+    Route::post('/register/agent', [RegisterController::class, 'registerAgent'])->name('register.agent.submit');
+    Route::post('/register/company', [RegisterController::class, 'registerCompany'])->name('register.company.submit');
+    Route::post('/register/admin', [RegisterController::class, 'registerAdmin'])->name('register.admin.submit');
 
-Route::get('/payment/transfer/{eventId}', [Payment::class, 'transferMethod'])->middleware('customRole:user')->name('payment.transfer');
-Route::post('/payment/upload', [Payment::class, 'uploadPayment'])->middleware('customRole:user')->name('payment.upload');
-Route::get('/payment/quotation/{eventId}', [Payment::class, 'quotationMethod'])->middleware('customRole:user')->name('payment.quotation');
-Route::post('/payment/generate-quotation', [Payment::class, 'generateQuotation'])->middleware('customRole:user')->name('payment.generate-quotation');
-Route::get('/download/quotation/{eventId}', [Payment::class, 'downloadQuotation'])->middleware('customRole:user')->name('download.quotation');
+    Route::get('/profile', [UserProfile::class, 'profile'])->middleware(['auth', 'redirectAdminFromProfile', 'customRole:user'])->name('user.profile');
+    Route::post('/update-profile', [UserProfile::class, 'updateProfile'])->middleware('customRole:user')->name('user.update-profile');
+    Route::post('/update-photo', [UserProfile::class, 'updatePhoto'])->middleware('customRole:user')->name('user.update-photo');
+    Route::get('/my-reservation', [UserProfile::class, 'myReservation'])->middleware('customRole:user')->name('user.reservation');
+    Route::get('/reservation-detail/{eventId}', [UserProfile::class, 'reservationDetail'])->middleware('customRole:user')->name('user.reservation-detail');
+    Route::get('/update-reservation/{eventId}', [UserProfile::class, 'updateReservation'])->middleware('customRole:user')->name('user.update-reservation');
+    Route::post('/save-update', [EventPlanner::class, 'saveUpdate'])->middleware('customRole:user')->name('event-planner.save-update');
+
+    Route::get('/payment/transfer/{eventId}', [Payment::class, 'transferMethod'])->middleware('customRole:user')->name('payment.transfer');
+    Route::post('/payment/upload', [Payment::class, 'uploadPayment'])->middleware('customRole:user')->name('payment.upload');
+    Route::get('/payment/quotation/{eventId}', [Payment::class, 'quotationMethod'])->middleware('customRole:user')->name('payment.quotation');
+    Route::post('/payment/generate-quotation', [Payment::class, 'generateQuotation'])->middleware('customRole:user')->name('payment.generate-quotation');
+    Route::get('/download/quotation/{eventId}', [Payment::class, 'downloadQuotation'])->middleware('customRole:user')->name('download.quotation');
 });
 /*
 |--------------------------------------------------------------------------
@@ -162,7 +166,7 @@ Route::group(['middleware' => ['isVerified']], function () {
 |
 */
 Route::get('missing', function () {
-return view('404');
+    return view('404');
 });
 /*
 |--------------------------------------------------------------------------
@@ -222,5 +226,3 @@ Route::group(['middleware' => ['auth', 'customRole:Personal,Agent,Company,Admin'
     Route::resource('Dashboard/TopicControllers','Dashboard\TopicControllers');
     Route::resource('Dashboard/CategoryControllers','Dashboard\CategoryControllers');
 });
-
-
