@@ -2,6 +2,7 @@
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 class CreateAboutTables extends Migration
@@ -39,7 +40,7 @@ class CreateAboutTables extends Migration
             $table->timestamps();
         });
 
-        \DB::table('tbl_about_main')->insert([
+        DB::table('tbl_about_main')->insert([
             'breadcrumb_title' => 'Tentang Kami',
             'section_title' => 'Semuanya Tentang Kami',
             'section_content' => "IDSpeaker adalah sebuah platform yang menjadi wadah bagi pencarian pembicara terpercaya dan profesional di berbagai bidang. Mereka menyediakan layanan untuk menghubungkan event organizer dengan pembicara yang memiliki keahlian dan pengalaman yang sesuai dengan kebutuhan acara.\n\nDengan menggunakan IDSpeaker, pengguna dapat dengan mudah menemukan pembicara yang dapat menginspirasi, memberikan wawasan, dan menyampaikan konten yang relevan dan bermutu tinggi. Platform ini tidak hanya memudahkan pencarian, tetapi juga memastikan bahwa setiap pembicara yang terdaftar telah melewati proses verifikasi untuk memastikan kualitas dan profesionalisme mereka dalam memberikan presentasi publik.",
@@ -57,7 +58,7 @@ class CreateAboutTables extends Migration
             ['year' => '2022', 'title' => 'Peningkatan Dukungan Pengguna', 'description' => 'Kami meningkatkan dukungan pengguna dengan menambahkan layanan chat langsung dan pusat bantuan yang lebih komprehensif.', 'sort_order' => 3, 'created_at' => now(), 'updated_at' => now()],
             ['year' => '2024', 'title' => 'Inovasi Berkelanjutan', 'description' => 'Kami terus berkomitmen untuk inovasi dengan memperkenalkan teknologi terbaru dan solusi yang semakin maju.', 'sort_order' => 4, 'created_at' => now(), 'updated_at' => now()],
         ];
-        \DB::table('tbl_about_story')->insert($story);
+        DB::table('tbl_about_story')->insert($story);
 
         $testimonials = [
             ['name' => 'Emma Sandoval', 'role' => 'Pembicara', 'image' => 'assets/images/testimonial/testimonial-1.jpg', 'quote' => 'Bergabung dengan IDSpeaker.com telah membuka banyak peluang baru untuk saya. Platform ini tidak hanya membantu saya menghubungkan dengan audiens yang tepat tetapi juga meningkatkan visibilitas saya sebagai pembicara profesional.', 'sort_order' => 1, 'created_at' => now(), 'updated_at' => now()],
@@ -65,7 +66,7 @@ class CreateAboutTables extends Migration
             ['name' => 'Sophie Johnson', 'role' => 'Pembicara', 'image' => 'assets/images/testimonial/testimonial-3.jpg', 'quote' => 'Menjadi bagian dari IDSpeaker.com telah membawa karir saya ke level berikutnya. Saya mendapatkan banyak kesempatan berbicara di acara-acara penting.', 'sort_order' => 3, 'created_at' => now(), 'updated_at' => now()],
             ['name' => 'Michael Brown', 'role' => 'Pembicara', 'image' => 'assets/images/testimonial/testimonial-4.jpg', 'quote' => 'IDSpeaker.com tidak hanya membantu saya memperluas jangkauan audiens tetapi juga memberikan dukungan yang sangat baik untuk setiap acara yang saya hadiri.', 'sort_order' => 4, 'created_at' => now(), 'updated_at' => now()],
         ];
-        \DB::table('tbl_about_testimonial')->insert($testimonials);
+        DB::table('tbl_about_testimonial')->insert($testimonials);
     }
 
     public function down()

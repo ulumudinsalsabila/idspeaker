@@ -188,20 +188,24 @@ Route::group(['middleware' => ['auth', 'customRole:Admin']], function () {
     Route::post('Dashboard/Reservations/{id}/complete', [Reservations::class, 'complete'])->name('Reservations.complete');
     Route::post('Dashboard/Reservations/{id}/reject', [Reservations::class, 'reject'])->name('Reservations.reject');
     Route::resource('Dashboard/Reservations', 'Dashboard\Reservations')->names('Reservations');
-    Route::resource('Dashboard/Statuses','Dashboard\Statuses');
+    // Route::resource('Dashboard/Statuses','Dashboard\Statuses');
     Route::resource('Dashboard/Settings', 'Dashboard\Settings')->names('Settings');
     Route::resource('Dashboard/Users', 'Dashboard\Users')->names('Users');
     Route::resource('Dashboard/Messages', Messages::class)->names('Messages');
     Route::resource('Dashboard/AdSense', AdSenses::class)->names('AdSense');
     Route::resource('Dashboard/Instagrams', Instagrams::class)->names('Instagrams');
     Route::resource('Dashboard/Testimonials', 'Dashboard\Testimonials')->names('Testimonials');
+
     Route::resource('Dashboard/Articles', 'Dashboard\Articles')->names('Articles');
+
     Route::get('Dashboard/About', [AboutController::class, 'edit'])->name('About.edit');
     Route::put('Dashboard/About', [AboutController::class, 'updateMain'])->name('About.updateMain');
+
     Route::post('Dashboard/About/story', [AboutController::class, 'storeStory'])->name('About.storeStory');
     Route::get('Dashboard/About/story/{id}/edit', [AboutController::class, 'editStory'])->name('About.editStory');
     Route::put('Dashboard/About/story/{id}', [AboutController::class, 'updateStory'])->name('About.updateStory');
     Route::delete('Dashboard/About/story/{id}', [AboutController::class, 'destroyStory'])->name('About.destroyStory');
+
     Route::post('Dashboard/About/testimonial', [AboutController::class, 'storeTestimonial'])->name('About.storeTestimonial');
     Route::get('Dashboard/About/testimonial/{id}/edit', [AboutController::class, 'editTestimonial'])->name('About.editTestimonial');
     Route::put('Dashboard/About/testimonial/{id}', [AboutController::class, 'updateTestimonial'])->name('About.updateTestimonial');
